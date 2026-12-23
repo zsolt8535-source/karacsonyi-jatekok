@@ -2,6 +2,7 @@
 import {telefonHalo} from './halo.js';
 import torony from './jatekok/torony-telefon.js';import hovar from './jatekok/hovar-telefon.js';import leghoki from './jatekok/leghoki-telefon.js';import renszarvas from './jatekok/renszarvas-telefon.js';import hobuli from './jatekok/hobuli-telefon.js';import mikulas from './jatekok/mikulas-telefon.js';import grincs from './jatekok/grincs-telefon.js';import {szokeresoNezetek} from './jatekok/szokereso-telefon.js';
 import {minigolf} from './jatekok/minigolf-telefon.js';
+import {manocsuzli} from './jatekok/manocsuzli-telefon.js';
 import {rajzNezetek} from './jatekok/rajz-telefon.js';import hogolyo from './jatekok/hogolyo-telefon.js';import {Kormany,Irany} from './huzokar.js';import vezeto from './vezeto.js';
 const lap=document.getElementById('lap'),vonal=document.getElementById('vonal');
 const el=(t,o={},...gy)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(o))k in e&&k!=='style'?e[k]=v:e.setAttribute(k,v);e.append(...gy.filter(x=>x!=null&&x!==false));return e};
@@ -95,6 +96,7 @@ N.mikulas=mikulas({el,fejlec,rajzol,kormanyoz,rezeg,idozit,veg,ebren,lap});
 N.renszarvas=renszarvas({el,fejlec,rajzol,kormanyoz,rezeg,idozit,veg,ebren,lap});
 Object.assign(N,szokeresoNezetek({el,rajzol,fejlec,be,rezeg,idozit,veg,ebren}));
 N.minigolf=minigolf({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren,lap});
+N.manocsuzli=manocsuzli({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren,lap});
 let friss=null;const vezerlo=vezeto({el,kuld,rezeg,ebren});// az elsőként belépő telefonján: játékválasztás, indítás, továbblépés
 function uz(m){
   if(m.t==='vez'){vezerlo.uz(m);return}

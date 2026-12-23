@@ -122,6 +122,7 @@ export const NARRACIO={
   'dijcim-hovar':['Hóvárépítő nagymester!'],
   'dijcim-torony':['Ajándéktorony-mérnök!'],
   'dijcim-minigolf':['Cukorbotos golfművész!'],
+  'dijcim-manocsuzli':['Csúzlis várromboló!'],
   'dijcim-kiaz':['A család szeme fénye!'],
   'dijcim-rajz':['A család rajzművésze!'],
   'dijcim-szokereso':['Mézeskalács-szótudós!'],

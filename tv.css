@@ -114,7 +114,7 @@ body:has(#sik) #vaszon{visibility:hidden}
 body:has(#jatekui .kerdes) #bemondo:not(.nev){top:auto;bottom:calc(6.4*var(--u))}
 
 /* súgó (nyilvános változat) */
-#kezdo #b-sugo-nyit{background:var(--krem);color:var(--tinta);font-size:max(14px,calc(1.7*var(--u)));font-weight:900;padding:.55em 1.3em;border-radius:9em;box-shadow:none}
+#kezdo #b-sugo-nyit{bottom:calc(10.4*var(--u));background:var(--krem);color:var(--tinta);font-size:max(14px,calc(1.7*var(--u)));font-weight:900;padding:.55em 1.3em;border-radius:9em;box-shadow:none}
 body.jatekban #b-sugo{display:none}
 #sugo{position:fixed;inset:0;z-index:60;overflow:auto;background:#0d1b45f2;padding:calc(2*var(--u));font-size:max(14px,calc(1.2*var(--u)));font-weight:600;line-height:1.4;text-align:left}
 #sugo .lap{max-width:calc(92*var(--u));min-width:0;margin:0 auto;background:var(--krem);color:var(--tinta);border-radius:calc(1.6*var(--u));padding:1.2em 1.4em 1.4em}

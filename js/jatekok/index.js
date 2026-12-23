@@ -4,5 +4,6 @@ import hovar from './hovar.js';import leghoki from './leghoki.js';import szokere
 import mikulas from './mikulas.js';
 import minigolf from './minigolf.js';
 import grincs from './grincs.js';
-// A menüben az első 8 az „Ügyességi” sor, a többi a „Nevetős, fejtörős” sor: új játék a végére.
-export const JATEKOK=[verseny,kigyo,hogolyo,leghoki,renszarvas,hovar,torony,minigolf,kiaz,rajz,szokereso,hobuli,mikulas,grincs];
+import manocsuzli from './manocsuzli.js';
+// A menüben az első 9 az „Ügyességi” sor, a többi a „Nevetős, fejtörős” sor: új játék a végére.
+export const JATEKOK=[verseny,kigyo,hogolyo,leghoki,renszarvas,hovar,torony,minigolf,manocsuzli,kiaz,rajz,szokereso,hobuli,mikulas,grincs];

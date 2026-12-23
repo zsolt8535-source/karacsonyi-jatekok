@@ -1,0 +1,12 @@
+/* A nyitókép feliratai: a cím fent az égen, a gomb lent, hogy a falu és a figurák szabadon látsszanak. A tv.css után töltődik be. */
+#kezdo{display:block;background:linear-gradient(#0a1650a0,#0a165040 13%,#0a165000 22%,#0a165000 88%,#0a165066)}
+#kezdo h1{position:absolute;left:0;right:0;top:calc(1.5*var(--u));text-align:center;font-size:calc(6*var(--u));color:#fff;text-shadow:0 .05em 0 var(--piros),0 .09em 0 #93192b,0 .16em .3em #000b,0 0 .7em #ffb34766}
+#kezdo button{position:absolute;left:50%;bottom:calc(3*var(--u));transform:translateX(-50%);font-size:calc(2.6*var(--u));padding:.36em 1.5em;border:calc(.22*var(--u)) solid #fff3d6;box-shadow:0 .16em 0 #93192b,0 0 1.1em #ffb347aa;white-space:nowrap}
+#kezdo button:not(:disabled):hover{background:#ea4159}#kezdo button:disabled{opacity:1;background:#7d3a55}
+#kezdo p{position:absolute;left:0;right:0;bottom:calc(1.1*var(--u));text-align:center;font-size:calc(1.15*var(--u));opacity:1;text-shadow:0 .08em .4em #000,0 0 .2em #000}
+#kezdo a{position:absolute;left:calc(1.4*var(--u));bottom:calc(1*var(--u));padding:.4em .9em;border-radius:calc(1*var(--u));background:#0d1b45cc;color:var(--krem);text-decoration:none;font-size:calc(1*var(--u));font-weight:600;line-height:1.3}
+#kezdo a u{display:block;color:var(--arany);font-weight:900;text-decoration:none}
+/* a sarokgombok a nyitóképen is olvashatók */
+/* Betöltés közben a játékok előre kirajzolása ne villogjon át: amíg a gomb tiltott, a háttér teljesen takar */
+#kezdo:has(#indul:disabled){background:radial-gradient(circle at 50% 40%,#1c3380,#0d1b45)}
+body:has(#kezdo) #eszkoz{opacity:.95;z-index:51}

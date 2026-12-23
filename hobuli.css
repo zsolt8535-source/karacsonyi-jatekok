@@ -1,0 +1,25 @@
+/* Hóbuli: a tévén csak egy rövid cím, a telefonon hét nagy képes gomb (a nyolcadik helyen a saját figura) */
+.hobuli .hbcim{position:fixed;left:50%;top:calc(3*var(--u));transform:translateX(-50%);font-size:calc(8*var(--u));font-weight:900;color:#fff;white-space:nowrap;text-shadow:0 .08em 0 var(--piros),0 .2em .4em #0008;pointer-events:none;animation:hbcim 3.2s forwards}
+@keyframes hbcim{0%{opacity:0;transform:translateX(-50%) scale(.4)}14%{opacity:1;transform:translateX(-50%) scale(1.12)}22%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;visibility:hidden}}
+
+.hbracs{flex:1;min-height:0;display:grid;gap:12px;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}
+.hbracs button{position:relative;min-width:0;min-height:0;padding:8px;border-radius:28px;display:grid;place-items:center;background:var(--hb);box-shadow:0 7px 0 #0005,inset 0 0 0 4px #ffffff55;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none}
+.hbracs button>svg:first-child{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);pointer-events:none}
+.hbracs button.nyom{animation:hbnyom .28s}
+.hbracs button:active{filter:brightness(1.12)}
+@keyframes hbnyom{35%{transform:translateY(5px) scale(.92);box-shadow:0 1px 0 #0005,inset 0 0 0 7px #fff}}
+/* a tilos gomb: villogó sárga keret és ugráló nyíl */
+.hbnyil{position:absolute;right:-6px;top:-14px;width:min(46px,34%);height:auto;display:none;pointer-events:none;filter:drop-shadow(0 3px 3px #0008)}
+.hbracs button.tilos{animation:hbvillog .8s ease-in-out infinite;z-index:1}
+.hbracs button.tilos .hbnyil{display:block;animation:hbmutat .5s ease-in-out infinite alternate}
+.hbracs button.tilos.nyom{animation:hbnyom .28s}
+@keyframes hbvillog{0%,100%{box-shadow:0 7px 0 #0005,0 0 0 0 #ffd814,inset 0 0 0 4px #ffd814;filter:brightness(1)}50%{box-shadow:0 7px 0 #0005,0 0 0 8px #ffd814,inset 0 0 0 7px #fff;filter:brightness(1.35)}}
+@keyframes hbmutat{from{transform:translate(4px,-6px) rotate(32deg)}to{transform:translate(-8px,10px) rotate(32deg) scale(1.15)}}
+.hbfej{min-width:0;min-height:0;position:relative}
+.hbfej img{position:absolute;left:50%;top:50%;translate:-50% -50%;height:min(100%,120px);aspect-ratio:1;border-radius:50%;background:#ffffff1f;border:5px solid var(--sz)}
+.hbfej.talalt img{animation:hbau .32s}
+@keyframes hbau{35%{transform:rotate(-16deg) scale(1.15)}70%{transform:rotate(16deg) scale(1.15)}}
+.hb-vonat{--hb:#2f8fe8}.hb-ajandek{--hb:#7c4fe0}.hb-fa{--hb:#b9283e}.hb-hoember{--hb:#1f9fb8}.hb-mezes{--hb:#f4a11f}.hb-ugras{--hb:#3f9f34}.hb-tusszentes{--hb:#e8458c}
+@media (orientation:landscape){
+  .hbracs{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr}
+}

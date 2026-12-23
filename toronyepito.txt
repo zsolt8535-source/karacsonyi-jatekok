@@ -1,0 +1,13 @@
+# Toronyépítő: beállítások. A # jellel kezdődő sorokat a játék nem olvassa.
+# Mentés után töltsd újra a tévé oldalát.
+
+# Ennyi másodpercig tart egy kör (30 és 300 között)
+köridő: 90
+
+# Ennyi másodperc múlva esik le magától a doboz, ha valaki nem nyomja meg a gombot (4 és 20 között).
+# Magasabb toronynál ez magától rövidül.
+várakozás: 8
+
+# Ennyi ezredmásodpercet késik a tévé képe a géphez képest (0 és 200 között).
+# Ha úgy érzitek, hogy a doboz mindig kicsit később esik, mint ahogy nyomjátok, írj be nagyobb számot.
+tévé késése: 40

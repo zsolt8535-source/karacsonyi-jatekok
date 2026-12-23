@@ -1,0 +1,350 @@
+[
+ {
+  "fajta": "kezdo",
+  "targy": "mind",
+  "fajl": "kezdo-mind-1.mp3",
+  "szoveg": "Figyelj jól! Karácsony van, és itt most semmihez, de semmihez nem szabad hozzányúlni!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "vonat",
+  "fajl": "ne-vonat-1.mp3",
+  "szoveg": "Ne játssz a vonattal!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "ajandek",
+  "fajl": "ne-ajandek-1.mp3",
+  "szoveg": "Ne nyisd ki az ajándékot!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "fa",
+  "fajl": "ne-fa-1.mp3",
+  "szoveg": "Ne rázd meg a karácsonyfát!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "hoember",
+  "fajl": "ne-hoember-1.mp3",
+  "szoveg": "Ne dobd meg a hóembert!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "mezes",
+  "fajl": "ne-mezes-1.mp3",
+  "szoveg": "Ne edd meg a mézeskalácsot!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "ugras",
+  "fajl": "ne-ugras-1.mp3",
+  "szoveg": "Nehogy ugrálni kezdj!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "vonat",
+  "fajl": "reakcio-vonat-1.mp3",
+  "szoveg": "Hééé! Mondtam, hogy ne! A vonat elvitte a Mikulás sapkáját!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "vonat",
+  "fajl": "reakcio-vonat-2.mp3",
+  "szoveg": "Jaj, a vonat kisiklott! Csihu-puff, bele a bejglibe!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "ajandek",
+  "fajl": "reakcio-ajandek-1.mp3",
+  "szoveg": "Jaj, ne! Egy béka volt benne! Brekeke, boldog karácsonyt!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "ajandek",
+  "fajl": "reakcio-ajandek-2.mp3",
+  "szoveg": "Kinyitottad! Egy óriási zokni ugrott ki! Fúj, de büdös!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "fa",
+  "fajl": "reakcio-fa-1.mp3",
+  "szoveg": "Hullik a dísz! Egy gömb pont a Mikulás orrára esett!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "fa",
+  "fajl": "reakcio-fa-2.mp3",
+  "szoveg": "Hó-hó-hó, ne rázd! Most a csillag a Mikulás fenekébe szúrt!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "hoember",
+  "fajl": "reakcio-hoember-1.mp3",
+  "szoveg": "Placcs! A hóember feje elrepült! Most keresi a répaorrát!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "hoember",
+  "fajl": "reakcio-hoember-2.mp3",
+  "szoveg": "Telibe! A hóember azt mondja: hé, ez csiklandozott!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "mezes",
+  "fajl": "reakcio-mezes-1.mp3",
+  "szoveg": "Befaltad az egész mézeskalács házat! Böööfff! Egészségedre!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "mezes",
+  "fajl": "reakcio-mezes-2.mp3",
+  "szoveg": "Nyam-nyam! Most akkora a pocakod, mint a Mikulásé!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "ugras",
+  "fajl": "reakcio-ugras-1.mp3",
+  "szoveg": "Bumm! Az egész ház beleremegett! A nagyi leejtette a fakanalat!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "ugras",
+  "fajl": "reakcio-ugras-2.mp3",
+  "szoveg": "Hű, de magasra! Majdnem leverted a Mikulást a szánról!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "tusszentes",
+  "fajl": "ne-tusszentes-1.mp3",
+  "szoveg": "Nehogy eltüsszentsd magad!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "tusszentes",
+  "fajl": "reakcio-tusszentes-1.mp3",
+  "szoveg": "Ha-ha-hapciii! Lefújtad a Mikulás szakállát!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "tusszentes",
+  "fajl": "reakcio-tusszentes-2.mp3",
+  "szoveg": "Hapci! Az egész havat ráfújtad a nagypapára! Egészségedre!"
+ },
+ {
+  "fajta": "reakcio",
+  "targy": "puki",
+  "fajl": "reakcio-puki-1.mp3",
+  "szoveg": "Fúúúj! Ablakot kell nyitni!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "csuszas",
+  "fajl": "meglepetes-csuszas-1.mp3",
+  "szoveg": "Jaj, a Mikulás elcsúszott! Huss, a fenekén szánkázik!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "lapitas",
+  "fajl": "meglepetes-lapitas-1.mp3",
+  "szoveg": "Vigyázz! Óriás hógolyó gurul! Puff! Mindenki lapos lett, mint a palacsinta!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "torta",
+  "fajl": "meglepetes-torta-1.mp3",
+  "szoveg": "Placcs! Torta a Mikulás képében! Csupa hab a szakálla!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "nagyi",
+  "fajl": "meglepetes-nagyi-1.mp3",
+  "szoveg": "Jön a nagyi a fakanállal! Fusson, aki tud!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "szakall",
+  "fajl": "meglepetes-szakall-1.mp3",
+  "szoveg": "Nézd már! A hóember ellopta a Mikulás szakállát!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "finale",
+  "fajl": "meglepetes-finale-1.mp3",
+  "szoveg": "Na, ez már sok! Te vagy a világ legnagyobb rosszcsontja! Jöhet a tűzijáték!"
+ },
+ {
+  "fajta": "ujra",
+  "targy": "mind",
+  "fajl": "ujra-mind-1.mp3",
+  "szoveg": "Na, de most már tényleg ne!"
+ },
+ {
+  "fajta": "ujra",
+  "targy": "mind",
+  "fajl": "ujra-mind-2.mp3",
+  "szoveg": "Te kis rosszcsont! Ezt a Mikulás is látta!"
+ },
+ {
+  "fajta": "ujra",
+  "targy": "mind",
+  "fajl": "ujra-mind-3.mp3",
+  "szoveg": "Utoljára mondom! Jaj, nem bírok veled!"
+ },
+ {
+  "fajta": "ujra",
+  "targy": "mind",
+  "fajl": "ujra-mind-4.mp3",
+  "szoveg": "Megint? Hihihi, de vicces vagy!"
+ },
+ {
+  "fajta": "mas",
+  "targy": "mind",
+  "fajl": "mas-mind-1.mp3",
+  "szoveg": "Hé! Nem is azt mondtam... de azt se szabad!"
+ },
+ {
+  "fajta": "mas",
+  "targy": "mind",
+  "fajl": "mas-mind-2.mp3",
+  "szoveg": "Ejnye! Mindent össze kell fogdosni?"
+ },
+ {
+  "fajta": "mas",
+  "targy": "mind",
+  "fajl": "mas-mind-3.mp3",
+  "szoveg": "Jaj, most meg azt! Mi lesz itt a renddel?"
+ },
+ {
+  "fajta": "csabito",
+  "targy": "mind",
+  "fajl": "csabito-mind-1.mp3",
+  "szoveg": "Jaj, de nagy itt a csend... Csak nehogy eszedbe jusson megnyomni!"
+ },
+ {
+  "fajta": "csabito",
+  "targy": "mind",
+  "fajl": "csabito-mind-2.mp3",
+  "szoveg": "Én most nem is nézek oda. De te azért ne nyúlj hozzá!"
+ },
+ {
+  "fajta": "csabito",
+  "targy": "mind",
+  "fajl": "csabito-mind-3.mp3",
+  "szoveg": "Az a gomb, ami villog? Azt aztán végképp ne!"
+ },
+ {
+  "fajta": "ujra",
+  "targy": "mind",
+  "fajl": "ujra-mind-5.mp3",
+  "szoveg": "Megint te voltál? Én láttam ám!"
+ },
+ {
+  "fajta": "ujra",
+  "targy": "mind",
+  "fajl": "ujra-mind-6.mp3",
+  "szoveg": "Nem hiszem el! Már megint!"
+ },
+ {
+  "fajta": "ujrakezd",
+  "targy": "mind",
+  "fajl": "ujrakezd-mind-1.mp3",
+  "szoveg": "Hűha, ez nagy volt! Mindent visszateszünk. És most tényleg ne nyúljatok semmihez!"
+ },
+ {
+  "fajta": "ujrakezd",
+  "targy": "mind",
+  "fajl": "ujrakezd-mind-2.mp3",
+  "szoveg": "Na jó, kezdjük elölről. De most legyetek jók! Jó?"
+ },
+ {
+  "fajta": "kezdo",
+  "targy": "mind",
+  "fajl": "kezdo-mind-2.mp3",
+  "szoveg": "Na, megint ti vagytok? Jól figyeljetek: ma semmit, de tényleg semmit nem szabad!"
+ },
+ {
+  "fajta": "kezdo",
+  "targy": "mind",
+  "fajl": "kezdo-mind-3.mp3",
+  "szoveg": "Pszt! A Mikulás rendet rakott. Egy ujjal se nyúljatok semmihez!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "vonat",
+  "fajl": "ne-vonat-2.mp3",
+  "szoveg": "A vonathoz nehogy hozzányúlj!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "ajandek",
+  "fajl": "ne-ajandek-2.mp3",
+  "szoveg": "Abba az ajándékba tilos belekukucskálni!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "fa",
+  "fajl": "ne-fa-2.mp3",
+  "szoveg": "A karácsonyfát hagyd békén!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "hoember",
+  "fajl": "ne-hoember-2.mp3",
+  "szoveg": "A hóembert ne bántsd, épp szundikál!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "mezes",
+  "fajl": "ne-mezes-2.mp3",
+  "szoveg": "A mézeskalács ház nem nasi!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "ugras",
+  "fajl": "ne-ugras-2.mp3",
+  "szoveg": "Most mindenki nyugton marad! Nincs ugrálás!"
+ },
+ {
+  "fajta": "ne",
+  "targy": "tusszentes",
+  "fajl": "ne-tusszentes-2.mp3",
+  "szoveg": "A borsot ne szagold meg!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "csuszas",
+  "fajl": "meglepetes-csuszas-2.mp3",
+  "szoveg": "Hoppá! Csúszik a Mikulás! Állítsa meg valaki!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "lapitas",
+  "fajl": "meglepetes-lapitas-2.mp3",
+  "szoveg": "Gurul, gurul, akkora, mint egy ház! Lapos a Mikulás, lapos a nagyi, lapos mindenki!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "torta",
+  "fajl": "meglepetes-torta-2.mp3",
+  "szoveg": "Repül a torta! Hova repül? Egyenesen a Mikulás orrára!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "nagyi",
+  "fajl": "meglepetes-nagyi-2.mp3",
+  "szoveg": "Ajjaj, a nagyi mérges lett! Körbe-körbe, mindenki szalad!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "szakall",
+  "fajl": "meglepetes-szakall-2.mp3",
+  "szoveg": "Hé, hóember! Add vissza azt a szakállat! Fázik a Mikulás álla!"
+ },
+ {
+  "fajta": "meglepetes",
+  "targy": "finale",
+  "fajl": "meglepetes-finale-2.mp3",
+  "szoveg": "Durr! Puff! Tűzijáték a világ legvidámabb rosszcsontjainak!"
+ }
+]

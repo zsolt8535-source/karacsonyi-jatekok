@@ -1,0 +1,1 @@
+three 0.188.0 (MIT) és peerjs 1.5.5 (MIT), a hivatalos npm-csomagokból, változtatás nélkül.

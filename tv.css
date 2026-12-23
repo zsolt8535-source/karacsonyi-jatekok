@@ -1,0 +1,111 @@
+:root{--ej:#0d1b45;--ej2:#16296a;--arany:#ffc83d;--piros:#d8344a;--krem:#fff8ea;--tinta:#1a2550;--u:min(1vw,1.7778vh)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--ej);color:var(--krem);font:700 calc(1.25*var(--u))/1.25 'Avenir Next','Nunito','Segoe UI',system-ui,sans-serif}
+canvas#vaszon,canvas#sik{position:fixed;inset:0;width:100%;height:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:calc(.8*var(--u))}button:focus-visible{outline:calc(.3*var(--u)) solid #fff;outline-offset:calc(.2*var(--u))}
+#cimkek,#jatekui{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.cimke{position:absolute;left:0;top:0;padding:calc(.12*var(--u)) calc(.7*var(--u));border-radius:9em;background:var(--sz);color:#141b38;font-weight:800;font-size:calc(1.25*var(--u));white-space:nowrap;box-shadow:0 .15em .5em #0006;border:calc(.14*var(--u)) solid #fff;will-change:transform}
+.cimke.ki{opacity:.45}.cimke.nagy{font-size:calc(1.5*var(--u))}.cimke i{font-style:normal;color:#c01530;letter-spacing:-.05em;margin-left:.35em}
+#menu header{position:fixed;top:max(calc(3*var(--u)),42px);left:0;right:0;text-align:center;pointer-events:none}
+h1{font-weight:900;font-size:calc(4.4*var(--u));line-height:1.05;letter-spacing:-.01em;color:#fff;text-shadow:0 .06em 0 var(--piros),0 .14em .35em #000a}
+#belepo{position:fixed;left:calc(2*var(--u));top:calc(9*var(--u));width:calc(20*var(--u));padding:calc(1.2*var(--u));background:var(--krem);color:var(--tinta);border-radius:calc(1.6*var(--u));text-align:center;display:grid;gap:calc(.35*var(--u));box-shadow:0 1em 3em #0007}
+#belepo::before{content:"";height:calc(.9*var(--u));border-radius:9em;background:repeating-linear-gradient(115deg,var(--piros) 0 1em,#fff 1em 2em)}
+#qr{cursor:pointer}#qr canvas{width:100%;display:block;image-rendering:pixelated}#belepo b{font-size:calc(1.55*var(--u));font-weight:900}#cimszoveg{font-size:calc(1.12*var(--u));overflow-wrap:anywhere}#halozat{font-size:calc(.95*var(--u));font-weight:600;opacity:.75}
+#tabla{position:fixed;right:calc(2*var(--u));top:calc(9*var(--u));width:calc(20*var(--u));padding:calc(1*var(--u)) calc(1.1*var(--u));background:#0d1b45d9;border-radius:calc(1.6*var(--u));box-shadow:0 1em 3em #0007}
+#tabla h2{font-size:calc(1.6*var(--u));font-weight:900;display:flex;justify-content:space-between}#letszam{color:var(--arany)}
+#sorok{list-style:none;padding:0;margin:calc(.5*var(--u)) 0;display:grid;gap:calc(.22*var(--u))}#sorok li{display:grid;grid-template-columns:calc(2.3*var(--u)) 1fr auto auto;gap:calc(.6*var(--u));align-items:center;height:calc(2.24*var(--u));font-size:calc(1.28*var(--u))}#sorok img{width:100%;border-radius:50%;background:var(--sz)}#sorok li.ki{opacity:.5}#sorok b{font-weight:900;font-variant-numeric:tabular-nums}#sorok button{background:none;opacity:.35;padding:0 .3em}#sorok button:hover{opacity:1}#sorok p{opacity:.8;font-weight:600}
+#tabla:has(li:nth-child(9)){width:calc(33*var(--u))}#sorok:has(li:nth-child(9)){display:block;columns:2;column-gap:calc(1.4*var(--u))}#sorok:has(li:nth-child(9)) li{break-inside:avoid;margin-bottom:calc(.22*var(--u));grid-template-columns:calc(2.3*var(--u)) minmax(0,1fr) auto auto}#sorok:has(li:nth-child(9)) span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kicsi{background:#ffffff1f;padding:.3em .8em;font-size:calc(.95*var(--u))}.kicsi:hover{background:#ffffff38}
+/* menükártyák: kilenc is elfér egy sorban; a kijelölt játék leírása alattuk, egy sorban */
+#jatekok{position:fixed;left:0;right:0;bottom:calc(5*var(--u));display:flex;justify-content:center;gap:calc(.55*var(--u));pointer-events:none}#jatekok button{pointer-events:auto}
+.jatek{position:relative;width:calc(9.2*var(--u));align-content:start;padding:calc(.4*var(--u)) calc(.4*var(--u)) calc(.6*var(--u));background:var(--krem);color:var(--tinta);text-align:center;border-radius:calc(1.1*var(--u));box-shadow:0 .4em 0 #c9b98f,0 1em 1.8em #0008;transition:transform .15s;display:grid;gap:calc(.35*var(--u))}.jatek.v{transform:translateY(calc(-.7*var(--u)));outline:calc(.4*var(--u)) solid var(--arany)}
+.elonezet{position:relative;aspect-ratio:16/9;border-radius:calc(.8*var(--u));overflow:hidden;background:var(--ej2)}.elonezet img,.elonezet canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.elonezet canvas{visibility:hidden}.elonezet canvas.megy{visibility:visible}
+.jatek b{font-size:calc(1.18*var(--u));font-weight:900;line-height:1.08;min-height:2.16em;display:grid;place-items:center;text-wrap:balance}.jatek span{display:none;font-weight:600;font-size:calc(.95*var(--u));line-height:1.15}.jatek em{position:absolute;left:calc(.4*var(--u));right:calc(.4*var(--u));top:calc(.4*var(--u));aspect-ratio:16/9;display:grid;align-content:end;justify-items:center;border-radius:calc(.8*var(--u));background:linear-gradient(transparent 45%,#0d1b45e6 80%);color:#fff;font-style:normal;font-weight:800;font-size:calc(.82*var(--u));line-height:1.1;padding:.25em;pointer-events:none}
+.jatek.nincskep .elonezet{display:none}.jatek.nincskep span{display:block}.jatek.nincskep em{position:static;aspect-ratio:auto;background:none;color:var(--piros);padding:0}
+#leiras{position:fixed;left:calc(50vw - 29*var(--u));width:calc(58*var(--u));bottom:calc(.9*var(--u));min-height:calc(3*var(--u));display:block;text-align:center;font-weight:600;font-size:calc(1.22*var(--u));line-height:1.22;text-wrap:balance;text-shadow:0 .1em .4em #000}#leiras b{font-weight:900;color:var(--arany)}#leiras em{font-style:normal;font-weight:800;opacity:.85}
+#eszkoz{position:fixed;right:calc(1.2*var(--u));bottom:calc(1*var(--u));display:flex;gap:calc(.5*var(--u));opacity:.55;transition:opacity .2s;z-index:30}#eszkoz:hover{opacity:1}#eszkoz button{background:#0d1b45cc;padding:.35em .8em;font-size:calc(1*var(--u))}/* név szerinti mondat: hosszabb, és az eredménytábla fölött is látszik */#bemondo.nev{z-index:20;max-width:76vw;border-radius:calc(2*var(--u))}body:has(#eredmeny:not([hidden])) #bemondo.nev{top:calc(.7*var(--u));bottom:auto}body:not(.jatekban) #bemondo{top:calc(8*var(--u));font-size:calc(1.6*var(--u));animation:none}#eszkoz button.ki{text-decoration:line-through;opacity:.6}
+#bemondo{position:fixed;left:50%;top:calc(1.6*var(--u));transform:translateX(-50%);max-width:58vw;width:max-content;padding:.45em 1.2em;background:var(--piros);color:#fff;border-radius:9em;font-size:calc(1.9*var(--u));font-weight:900;text-align:center;box-shadow:0 .5em 1.6em #0008;animation:fel .3s cubic-bezier(.2,1.6,.5,1)}
+@keyframes fel{from{transform:translate(-50%,-120%) scale(.8);opacity:0}}
+#szamlalo{position:fixed;inset:0;display:grid;place-items:center;font-size:calc(22*var(--u));font-weight:900;color:#fff;text-shadow:0 .04em 0 var(--piros),0 .1em .3em #000c;pointer-events:none}#szamlalo.ut{animation:ut .9s}@keyframes ut{from{transform:scale(1.8);opacity:0}30%{transform:scale(1);opacity:1}}
+#eredmeny{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(58*var(--u));max-height:92vh;overflow:auto;padding:calc(2*var(--u)) calc(2.6*var(--u));background:var(--krem);color:var(--tinta);border-radius:calc(2*var(--u));box-shadow:0 2em 6em #000a;z-index:10}#eredmeny h2{font-size:calc(3*var(--u));font-weight:900;text-align:center;margin-bottom:calc(1*var(--u))}
+.sorok{display:grid;gap:calc(.35*var(--u))}.sorok.ketto{grid-template-columns:1fr 1fr;column-gap:calc(2*var(--u))}.sor{display:grid;grid-template-columns:2em calc(3.4*var(--u)) 1fr auto auto;align-items:center;gap:calc(.9*var(--u));font-size:calc(1.75*var(--u));font-weight:800;padding:calc(.2*var(--u)) calc(.9*var(--u));border-radius:9em;background:#1a255012}.sor:first-child{background:var(--arany)}.sor img{width:100%;border-radius:50%;background:var(--sz)}.sor small{font-size:.72em;font-weight:700;opacity:.75}.sor b{color:var(--piros);font-weight:900}.sor:first-child b{color:var(--tinta)}
+.ketto .sor{font-size:calc(1.35*var(--u));grid-template-columns:1.6em calc(2.5*var(--u)) 1fr auto auto}
+.gombok{display:flex;justify-content:center;gap:calc(1.2*var(--u));margin-top:calc(1.6*var(--u))}.gombok button{background:#1a25501f;padding:.55em 1.3em;font-size:calc(1.6*var(--u));font-weight:800}.gombok button.fo{background:var(--piros);color:#fff;box-shadow:0 .25em 0 #93192b}.megj{text-align:center;font-weight:700;margin-top:calc(.9*var(--u))}
+#szunetjel{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#0d1b45b0;z-index:20}#szunetjel b{font-size:calc(9*var(--u));font-weight:900}#szunetjel span{font-size:calc(1.8*var(--u))}
+#uzenet{position:fixed;left:50%;top:calc(1*var(--u));transform:translateX(-50%);background:#fff;color:#a01328;padding:.5em 1.2em;border-radius:1em;font-size:calc(1.4*var(--u));z-index:40}
+#kezdo{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:calc(2.4*var(--u));background:radial-gradient(circle at 50% 40%,#1c338033,#0d1b45e6);z-index:50}#kezdo h1{font-size:calc(7*var(--u))}#kezdo button{background:var(--piros);padding:.5em 1.6em;font-size:calc(3.4*var(--u));font-weight:900;border-radius:9em;box-shadow:0 .18em 0 #93192b}#kezdo button:disabled{opacity:.6;cursor:default}#b-konnyu{position:fixed;left:calc(2*var(--u));bottom:calc(1*var(--u));background:#0d1b45cc;padding:.35em .8em;font-size:calc(1*var(--u));opacity:.75}#b-konnyu:hover{opacity:1}#b-konnyu.be{opacity:1;background:var(--arany);color:var(--tinta)}
+#utem{position:fixed;left:50%;top:calc(9*var(--u));transform:translateX(-50%);width:calc(48*var(--u));background:#fff;color:#a01328;border-radius:calc(1.2*var(--u));padding:.6em 1em;font-size:calc(1.35*var(--u));text-align:center}
+#kezdo p{font-size:calc(1.3*var(--u));opacity:.85}
+/* játékok közbeni kijelzés */
+.lista-hud{position:absolute;left:calc(1.6*var(--u));top:calc(1.6*var(--u));display:grid;gap:calc(.4*var(--u))}.hudsor{display:grid;grid-template-columns:1.2em calc(2.7*var(--u)) auto;align-items:center;gap:.55em;background:#0d1b45c9;border-radius:9em;padding:calc(.2*var(--u)) calc(1.2*var(--u)) calc(.2*var(--u)) calc(.9*var(--u));font-size:calc(1.45*var(--u));font-weight:800}.hudsor img{width:100%;border-radius:50%;background:var(--sz)}.hudsor.ki{opacity:.45}.hudsor small{font-weight:700;color:var(--arany)}
+.kor{position:absolute;right:calc(1.6*var(--u));top:calc(1.4*var(--u));background:#0d1b45c9;border-radius:calc(1.1*var(--u));padding:.3em .9em;font-size:calc(2.2*var(--u));font-weight:900;text-align:right}.kor small{display:block;font-size:.5em;font-weight:700;color:var(--arany)}
+.kerdes{position:absolute;left:50%;top:calc(2.2*var(--u));transform:translateX(-50%);width:max-content;max-width:84vw;background:var(--krem);color:var(--tinta);border-radius:calc(1.6*var(--u));padding:.5em 1.1em;font-size:calc(3.6*var(--u));line-height:1.12;font-weight:900;text-align:center;text-wrap:balance;box-shadow:0 .4em 1.4em #0008}
+.kerdes.hosszu{font-size:calc(3*var(--u))}
+.kerdes small{display:block;font-size:.5em;font-weight:700;margin-bottom:.2em;opacity:.8}
+.alul{position:absolute;left:50%;bottom:calc(1.4*var(--u));transform:translateX(-50%);display:flex;gap:calc(1.2*var(--u));align-items:center;background:#0d1b45d9;border-radius:9em;padding:.35em 1.2em;font-size:calc(1.7*var(--u));font-weight:800;white-space:nowrap}.alul button{pointer-events:auto;background:var(--piros);color:#fff;padding:.3em .9em;font-size:.85em}
+.futamok{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--krem);color:var(--tinta);border-radius:calc(2*var(--u));padding:calc(1.8*var(--u)) calc(2.6*var(--u));text-align:center;min-width:calc(52*var(--u))}.futamok h2{font-size:calc(3.2*var(--u));font-weight:900}.futamok p{font-size:calc(1.5*var(--u));margin-top:.4em}.arcok{display:flex;justify-content:center;gap:calc(1.6*var(--u));margin:calc(1.2*var(--u)) 0;flex-wrap:wrap}.arc{width:calc(8*var(--u));font-size:calc(1.45*var(--u));font-weight:800;line-height:1.1}.arc img{width:100%;border-radius:50%;background:var(--sz);border:calc(.4*var(--u)) solid #fff;box-shadow:0 .3em .9em #0004}.arc small{color:var(--piros)}.sok .arc{width:calc(6*var(--u));font-size:calc(1.2*var(--u))}
+#halozat.baj{color:#c21f36;font-weight:800;font-size:calc(1*var(--u))}
+/* fotók: a játékos színe keretként látszik, mert a fotó kitakarja a hátteret */
+#sorok img.foto,.hudsor img.foto,.sor img.foto{box-shadow:0 0 0 calc(.18*var(--u)) var(--sz);object-fit:cover}.arc img.foto{border-color:var(--sz)}
+.cimke.kepes{display:flex;align-items:center;padding-left:calc(2.9*var(--u))}.cimke img{position:absolute;left:calc(-.5*var(--u));top:50%;width:calc(3.1*var(--u));height:calc(3.1*var(--u));transform:translateY(-50%);border-radius:50%;border:calc(.16*var(--u)) solid #fff;box-shadow:0 0 0 calc(.12*var(--u)) var(--sz),0 .15em .5em #0006}
+.cimke.kepes.nagy{padding-left:calc(3.7*var(--u))}.cimke.nagy img{width:calc(3.9*var(--u));height:calc(3.9*var(--u))}
+.cimke i:empty{display:none}.cimke i{background:#ffffffd9;border-radius:9em;padding:0 .4em}
+.gyoztesek{display:inline-flex;vertical-align:middle;gap:calc(.7*var(--u));margin-right:calc(1.2*var(--u))}.gyoztesek img{width:calc(6.8*var(--u));border-radius:50%;background:var(--sz);border:calc(.4*var(--u)) solid var(--sz)}
+body:has(#sik) #vaszon{visibility:hidden}
+/* szabálykép a rajt előtt, és a kör végi visszaszámlálás */
+.szabaly{width:calc(80*var(--u));max-height:96vh;padding:calc(1.4*var(--u)) calc(2.4*var(--u)) calc(1.8*var(--u))}.szabaly>small{font-size:calc(1.6*var(--u));font-weight:800;color:var(--piros)}.szabaly h2{text-wrap:balance;font-size:calc(3.4*var(--u));line-height:1.1;margin-top:.1em}
+.szkartyak{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(1.6*var(--u));margin-top:calc(1.2*var(--u))}.szkartya{background:#fff;border-radius:calc(1.4*var(--u));padding:calc(.9*var(--u));box-shadow:0 .25em .8em #0003;display:grid;gap:calc(.6*var(--u));align-content:start}.szkartya svg{width:100%;display:block}.szkartya b{font-size:calc(2.15*var(--u));font-weight:900;line-height:1.1;text-wrap:balance;min-height:2.2em;display:grid;place-items:center}
+.szabaly .arcok{gap:calc(1.2*var(--u));margin:calc(1*var(--u)) 0 0;flex-wrap:nowrap}.szabaly .arc{width:calc(5*var(--u));font-size:calc(1.25*var(--u))}.szabaly .gombok{margin-top:calc(.9*var(--u));justify-content:center;pointer-events:auto}.szabaly .gombok button{pointer-events:auto;font-size:calc(2*var(--u));padding:.45em 1.4em}.szabaly p{min-height:1.2em}
+.kor.veg{left:50%;right:auto;top:calc(1*var(--u));transform:translateX(-50%);background:var(--piros);font-size:calc(7*var(--u));line-height:1;padding:.12em .45em;border-radius:calc(2*var(--u));text-align:center;animation:lukt 1s infinite}.kor.veg small{font-size:.24em;color:#fff}@keyframes lukt{0%{transform:translateX(-50%) scale(1.12)}40%{transform:translateX(-50%)}}
+.kor.cel{font-size:calc(3.6*var(--u));line-height:1.05;text-align:center}.kor.cel small{font-size:.5em;font-weight:800}
+
+/* két sor, nagyobb kártyák; a „Legalább N játékos kell” a név alatt, nem a videón */
+#jatekok{display:grid;grid-template-columns:repeat(6,calc(12.6*var(--u)));justify-content:center;gap:calc(.6*var(--u));bottom:calc(4.4*var(--u))}
+.jatek{width:auto;padding-bottom:calc(.4*var(--u));gap:calc(.25*var(--u))}
+.jatek b{min-height:1.15em;font-size:calc(1.12*var(--u))}
+.jatek em{position:static;aspect-ratio:auto;background:none;color:var(--piros);padding:0;font-size:calc(.82*var(--u));display:block}
+.jatek em[hidden]{display:block!important;visibility:hidden}
+#belepo{top:calc(2.5*var(--u));width:calc(17.5*var(--u));padding:calc(1*var(--u))}
+#tabla:has(li:nth-child(9)){width:calc(25.5*var(--u));padding:calc(.7*var(--u)) calc(.8*var(--u))}
+#sorok:has(li:nth-child(9)){column-gap:calc(.7*var(--u))}
+#sorok:has(li:nth-child(9)) li{height:calc(1.85*var(--u));font-size:calc(1.08*var(--u));gap:calc(.35*var(--u));grid-template-columns:calc(1.85*var(--u)) minmax(0,1fr) auto auto}
+
+/* két csoport, oldalt függőleges felirattal: nem vesz el magasságot a játékosoktól */
+#jatekok{display:flex;flex-direction:column;align-items:center;gap:calc(.9*var(--u))}
+.csoport{display:flex;justify-content:center;gap:calc(.6*var(--u))}
+.csoport i{writing-mode:vertical-rl;transform:rotate(180deg);display:grid;place-items:center;width:calc(2.3*var(--u));font-style:normal;font-weight:900;font-size:calc(1.15*var(--u));white-space:nowrap;background:#0d1b45d9;color:var(--arany);border-radius:calc(1.1*var(--u))}
+.csoport .jatek{width:calc(11.3*var(--u))}/* a felső sorban nyolc kártya van */
+
+/* kisgyerekeknek készült játékok: zöld lap és keret, a név alatt címke. A címke a kártya alsó szélén ül, a soron kívül, így a kártya nem lesz magasabb */
+.jatek.gyerek{background:#a8f0bd;box-shadow:0 0 0 calc(.3*var(--u)) #2fbf6b,0 .4em 0 #1f8a4c,0 1em 1.8em #0008}
+.jatek.gyerek small{position:absolute;left:50%;bottom:calc(-.45*var(--u));transform:translateX(-50%);background:#d8344a;color:#fff;border-radius:9em;padding:0 .7em;font-size:calc(.88*var(--u));font-weight:900;line-height:calc(.9*var(--u));white-space:nowrap}
+.jatek.gyerek em{display:none!important}
+
+/* bemutatkozó ablak a nyitóképen: jobb fent, a Ponttábla fölött, a belépő QR-kódtól távol; az egész ablak link */
+#honlap{position:fixed;right:calc(2*var(--u));top:calc(1.2*var(--u));width:calc(20*var(--u));padding:calc(.5*var(--u)) calc(.6*var(--u));background:#0d1b45d9;color:var(--krem);border-radius:calc(1.2*var(--u));box-shadow:0 1em 3em #0007;text-align:center;text-decoration:none;font-size:calc(.95*var(--u));font-weight:600;line-height:1.3}
+#honlap u{display:block;color:var(--arany);font-weight:900;font-size:calc(1.1*var(--u))}#honlap:hover{background:#16296a}
+/* a belépő kártya ne érjen a játékkártyákig */
+#belepo{width:calc(15.5*var(--u));gap:calc(.25*var(--u))}
+#belepo b{font-size:calc(1.35*var(--u))}
+#tabla:has(li:nth-child(9)){padding-top:calc(.5*var(--u));padding-bottom:calc(.4*var(--u))}#sorok:has(li:nth-child(9)) li{margin-bottom:0}
+/* ismertető a játék megnyitásakor (gazda.js, ismerteto) */
+#ismerteto{position:fixed;left:50%;bottom:calc(3.7*var(--u));transform:translateX(-50%);max-width:76vw;width:max-content;text-wrap:balance;padding:.4em 1.2em;background:var(--piros);color:#fff;border-radius:1.6em;font-size:calc(1.7*var(--u));line-height:1.25;font-weight:900;text-align:center;box-shadow:0 .5em 1.6em #0008;z-index:15;pointer-events:none}#ismerteto[hidden],#ismerteto.nincs{display:none}#ismerteto.fent{bottom:auto;top:calc(.6*var(--u))}
+/* 6–8 játékos egy oszlopban: alacsonyabb sorok, hogy a tábla ne lógjon rá a játékkártyákra */
+#tabla:has(li:nth-child(6)):not(:has(li:nth-child(9))){padding-top:calc(.5*var(--u));padding-bottom:calc(.4*var(--u))}#sorok:has(li:nth-child(6)):not(:has(li:nth-child(9))){gap:0}#sorok:has(li:nth-child(6)):not(:has(li:nth-child(9))) li{height:calc(1.85*var(--u));font-size:calc(1.15*var(--u));grid-template-columns:calc(1.85*var(--u)) 1fr auto auto}
+
+/* 4:3 körüli kijelzőn (1024×768) a 15 nevű ponttábla a cím alá ér: kicsit lejjebb kezdődik */
+@media (max-aspect-ratio:3/2){#tabla{top:calc(10.6*var(--u))}}
+
+/* súgó (nyilvános változat) */
+#kezdo #b-sugo-nyit{background:var(--krem);color:var(--tinta);font-size:max(14px,calc(1.7*var(--u)));font-weight:900;padding:.55em 1.3em;border-radius:9em;box-shadow:none}
+body.jatekban #b-sugo{display:none}
+#sugo{position:fixed;inset:0;z-index:60;overflow:auto;background:#0d1b45f2;padding:calc(2*var(--u));font-size:max(14px,calc(1.2*var(--u)));font-weight:600;line-height:1.4;text-align:left}
+#sugo .lap{max-width:calc(92*var(--u));min-width:0;margin:0 auto;background:var(--krem);color:var(--tinta);border-radius:calc(1.6*var(--u));padding:1.2em 1.4em 1.4em}
+#sugo header{display:flex;justify-content:space-between;align-items:center;gap:1em;margin-bottom:.6em}
+#sugo h2{font-size:2em;font-weight:900}
+#sugo h3{font-size:1.2em;font-weight:900;color:var(--piros);margin:.2em 0 .4em}
+#sugo .zar{background:var(--piros);color:#fff;font-weight:900;font-size:1.1em;padding:.4em 1.3em;border-radius:9em}
+#sugo .hasabok{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:1.4em}
+#sugo ol,#sugo ul{padding-left:1.2em}
+#sugo li{margin-bottom:.35em}
+#sugo p{margin:.45em 0}

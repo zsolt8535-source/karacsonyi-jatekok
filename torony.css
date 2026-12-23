@@ -1,0 +1,23 @@
+/* Toronyépítő: a tévé kijelzése és a telefon gombja */
+.thud{position:absolute;inset:0;overflow:hidden}.thud[hidden]{display:none}
+.tpill{position:absolute;top:calc(1.6*var(--u));background:#1c2452eb;color:#fff;border-radius:calc(1*var(--u));padding:.36em .85em;font-size:calc(1.75*var(--u));font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbal{left:calc(1.8*var(--u));font-size:calc(2.1*var(--u))}.tkoz{left:50%;transform:translateX(-50%)}.tjobb{right:calc(1.8*var(--u))}.tjobb.baj{background:#d8344a}
+.tvonal{position:absolute;left:0;right:0;top:0;will-change:transform;border-top:calc(.24*var(--u)) dashed #ffd968;opacity:.9}.tvonal span{position:absolute;left:calc(1.3*var(--u));bottom:calc(.45*var(--u));color:#ffd968;font-size:calc(1.6*var(--u));font-weight:900;text-shadow:0 .08em .2em #0d1b45,0 0 .3em #0d1b45}
+.ttabla{position:absolute;bottom:calc(.55*var(--u));transform:translateX(-50%);display:flex;align-items:center;gap:calc(.6*var(--u));background:#1c2452;border:calc(.2*var(--u)) solid var(--sz);border-radius:9em;padding:calc(.2*var(--u)) calc(1.2*var(--u)) calc(.2*var(--u)) calc(.2*var(--u));white-space:nowrap;color:#fff;line-height:1.08}
+.ttabla img{width:calc(3.7*var(--u));height:calc(3.7*var(--u));border-radius:50%;object-fit:cover;background:var(--sz);box-shadow:0 0 0 calc(.14*var(--u)) var(--sz);margin:calc(.1*var(--u))}.ttabla b{display:block;font-size:calc(1.6*var(--u));font-weight:900}.ttabla small{display:block;font-size:calc(1.3*var(--u));font-weight:900;color:#ffd24a}.ttabla.dolt small{color:#ff8a9c}.ttabla.dolt img{filter:grayscale(.8)}.ttabla.ki img{opacity:.45}.ttabla.ki b{color:#b9c2e6}
+.tfelirat{position:absolute;left:0;top:0;opacity:0;font-weight:900;color:#fff;white-space:nowrap;paint-order:stroke fill;will-change:transform,opacity}.tdolt{font-size:calc(3.5*var(--u));-webkit-text-stroke:calc(.85*var(--u)) #d8344a}.ttok{font-size:calc(1.55*var(--u));color:#fff3bf;-webkit-text-stroke:calc(.5*var(--u)) #a86400}
+.tido{position:absolute;left:0;top:0;width:calc(3.4*var(--u));height:calc(3.4*var(--u));margin:calc(-1.7*var(--u)) 0 0 calc(-1.7*var(--u));border-radius:50%;display:grid;place-items:center;background:#d8344a;border:calc(.25*var(--u)) solid #fff;color:#fff;font-size:calc(2*var(--u));font-weight:900;will-change:transform}.tido[hidden]{display:none}
+.torony.jatekban #bemondo{top:calc(6.6*var(--u));font-size:calc(1.7*var(--u))}
+.torony.jatekban #eszkoz{top:calc(5.6*var(--u));bottom:auto;opacity:.3}.torony.jatekban #eszkoz:hover{opacity:1}
+/* a cél nagyban, gombnyomásig */
+.torony .futamok .tcel{font-size:calc(2.5*var(--u));font-weight:900;line-height:1.2;max-width:calc(56*var(--u));margin-inline:auto}.torony .futamok .gombok{margin-top:calc(1*var(--u))}.torony .futamok button{pointer-events:auto}
+/* négy vagy több játéknál keskenyebb kártyák a menüben (ugyanaz a szabály, mint a rajz.css-ben) */
+/* telefon */
+.gomb2 button:only-child{grid-column:1/-1;font-size:32px}
+.tfej{flex:none;text-align:center;min-height:74px}.tdb{display:block;font-size:34px;line-height:1.1;font-weight:900;color:var(--arany)}.tsor{font-size:18px;min-height:24px}
+.tmezo{flex:1;min-height:0;display:grid;place-items:center;touch-action:none;border-radius:26px;background:#ffffff12}
+.tgomb{--h:0;position:relative;width:min(300px,78vw,52vh);aspect-ratio:1;border-radius:50%;background:#e8384f;border:9px solid #fff;display:grid;align-content:center;justify-items:center;gap:4px;pointer-events:none;color:#fff;box-shadow:0 8px 0 #0004}.tgomb b{font-size:min(54px,14vw);font-weight:900;line-height:1}.tgomb small{font-size:17px;font-weight:800;min-height:21px}
+.tgomb::before{content:"";position:absolute;inset:-9px;border-radius:50%;padding:9px;background:conic-gradient(var(--arany) calc(var(--h)*360deg),#0000 0);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.tgomb.siess{background:#ff2038;animation:tsiess .5s infinite alternate}@keyframes tsiess{to{transform:scale(1.05)}}.tgomb.var{background:#59628f;box-shadow:none;transform:scale(.96)}.tgomb.var::before{display:none}.tgomb.taps{background:#ffb71f;color:var(--tinta)}.tgomb.taps::before{display:none}.tgomb.taps.var{opacity:.55}.tgomb.taps b{font-size:min(40px,11vw)}
+.ttipp{flex:none;text-align:center;font-size:16px;opacity:.9}
+@media(orientation:landscape){.tfej{min-height:0;display:flex;gap:14px;justify-content:center;align-items:baseline}.tdb{font-size:24px}.tgomb{width:min(260px,56vh)}.tgomb b{font-size:min(46px,12vh)}.tgomb.taps b{font-size:min(36px,9vh)}}

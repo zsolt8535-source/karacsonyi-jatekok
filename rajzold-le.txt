@@ -1,0 +1,226 @@
+# RAJZOLD LE! – a szavak és a beállítások. Nyugodtan átírhatod, a következő indításkor már az új érvényes.
+# Egy sor = egy szó. A # jellel kezdődő sor csak megjegyzés.
+# Ha egy szót többféleképpen is hívnak, az = jel után írd oda, mit fogadjon még el:  Mikulás = Télapó
+# Családtag nevét ide ne írd: az ilyen szavak a csalad.txt végére valók, egy [RAJZOLD LE] nevű részbe.
+
+[BEÁLLÍTÁS]
+# Ennyi másodperc jut egy rajzra (20 és 300 között)
+idő = 80
+
+[KARÁCSONY]
+Mikulás = Télapó, Mikulás bácsi
+hóember
+karácsonyfa = fenyőfa, fenyő
+ajándék = csomag, doboz
+rénszarvas = szarvas, Rudolf
+szánkó = szán, ródli
+szaloncukor = cukor, cukorka
+bejgli = diós tekercs, mákos tekercs
+gyertya
+angyal = angyalka
+harang = csengő, csengettyű
+csillagszóró = szikraszóró
+hópehely = hópihe, pehely
+mézeskalács = mézes, mézeskalácsember, mézeskalács ember, mézeskalács figura
+adventi koszorú = koszorú, advent
+kandalló = kályha, tűzhely
+kémény
+krampusz = ördög
+jégcsap
+hógolyó = hólabda
+hócsata = hógolyózás, hógolyócsata
+kesztyű
+sapka = bojtos sapka, téli sapka
+sál
+csizma = bakancs
+korcsolya = kori, korcsolyázás
+síelő = sí, síelés, síléc
+iglu = jégkunyhó
+pingvin
+jegesmedve
+manó = törpe
+puttony = zsák, batyu
+masni = szalag
+karácsonyi gömb = gömb, karácsonyfadísz
+girland = boa
+égősor = fényfüzér, izzósor, karácsonyi égő, égő
+virgács
+halászlé = hallé, halleves
+töltött káposzta = káposzta
+forró csoki = kakaó, forró csokoládé, tea
+mandarin = narancs
+dió
+diótörő
+nyalóka = cukorbot, nyalókabot
+szarvasagancs = agancs
+karácsonyi zokni = zokni
+képeslap = üdvözlőlap, üdvözlőkártya
+jászol = betlehem
+három királyok = háromkirályok, napkeleti bölcsek
+hólapát = lapát
+hóvihar = havazás, hóesés, vihar
+tűzijáték = petárda, rakéta
+pezsgő
+trombita
+naptár = adventi naptár, adventi kalendárium, kalendárium
+csomagolópapír = csomagolás
+pulyka = sült pulyka
+mákos guba = guba
+jégkorong = hoki, jéghoki
+hókotró
+fahéj
+
+[KÖNNYŰ]
+kutya = kutyus
+macska = cica
+nyúl = nyuszi
+egér
+elefánt
+zsiráf
+oroszlán
+krokodil = aligátor
+teknős = teknősbéka
+béka
+csiga
+pók
+pillangó = lepke
+méhecske = méh
+katicabogár = katica
+hal
+cápa
+delfin
+bálna
+polip
+bagoly
+kacsa
+kakas
+tyúk
+malac = disznó
+tehén
+ló
+bárány = birka, juh
+majom
+kenguru
+kígyó
+sündisznó = sün, süni
+mókus
+dinoszaurusz = dínó
+sárkány
+alma
+banán
+körte
+eper
+szőlő
+cseresznye
+görögdinnye = dinnye
+sárgarépa = répa
+kukorica
+gomba
+torta = születésnapi torta
+fagylalt = fagyi
+pizza
+hamburger
+hot dog = virsli
+palacsinta
+kenyér
+sajt
+tojás
+ház
+autó = kocsi
+vonat = mozdony
+repülő = repülőgép
+helikopter
+hajó = csónak, vitorlás
+bicikli = kerékpár
+traktor
+tűzoltóautó
+rakéta = űrhajó
+híd
+vár = kastély, palota
+sátor
+nap = napocska
+hold
+csillag
+felhő
+eső
+szivárvány
+villám
+fa
+virág
+kaktusz
+pálmafa = pálma
+esernyő = ernyő
+szemüveg = napszemüveg
+kalap
+korona
+cipő
+nadrág
+óra
+lámpa
+szék
+ágy
+létra
+kulcs
+olló
+kanál
+villa
+bögre = csésze
+könyv
+telefon = mobil
+televízió = tévé
+gitár
+dob
+labda = foci, focilabda
+léggömb = lufi
+szív
+kéz
+fül
+
+[VICCES]
+vécépapír = WC papír, WC-papír
+büdös zokni = büdös láb, zokni
+gumikacsa = kacsa
+alsónadrág = gatya, alsógatya, alsó
+bajusz
+kakaós csiga
+tükörtojás
+óriáskerék
+múmia
+szellem = kísértet
+robot
+kalóz
+boszorkány = banya
+sellő = hableány
+szuperhős = szupermen, superman
+ufó = űrlény, földönkívüli, marslakó
+yeti = jeti, hegyi óriás
+vámpír = drakula
+unikornis = egyszarvú
+bohóc
+bűvész = varázsló
+bukfenc
+horgász = horgászat, pecás, pecázás
+hinta = hintázás
+hullámvasút
+fűnyíró
+porszívó
+mosógép
+hajszárító
+fogkefe
+madárijesztő
+kukásautó = kukás
+kutyaház = kutyaól
+hangyaboly = hangya, hangyák
+szúnyog
+varázspálca
+kincsesláda = kincs
+lakatlan sziget = sziget
+karaoke = éneklés, énekes
+pattogatott kukorica = popcorn
+spagetti = tészta
+lángos
+kolbász
+gördeszka = deszka
+trambulin
+csúzli
+buborék = szappanbuborék

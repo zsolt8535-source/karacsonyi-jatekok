@@ -10,7 +10,7 @@ let szin=null,utKor=3;const keszit=()=>szin||=new Szin();
 export default{azon:'grincs',nev:'Ki a Morcos?',leiras:'Mindenki tudja a titkos szót, csak egyvalaki nem: ő a Morcos. Beszéltessétek, és buktassátok le!',min:MIN,letszam:n=>`Mind a ${n} játékos, felnőtteknek a legjobb`,
   elokeszit(){hangTolt();return keszit()},// a felvételek már a menüben letöltődnek, hogy az első mondat is megszólaljon
   indit(api,opc={}){const S=keszit(),{el,H}=api,J=k=>api.jatekos(k);let elo=true,volt;try{volt=new Set(JSON.parse(localStorage.getItem(KULCS))||[])}catch{volt=new Set()}
-    let fazis='eleje',lepes=0,kor=0,korok=opc.kor||utKor,kik=[],sor=[],grincs=null,szo=null,beszelo=null,kesz=new Set(),szavazatok=new Map(),eredm=null,tippek=[],tipp=null,pontok=new Map(),ossz=new Map(),jok=new Map(),elozok=[],maradt=0,teljes=0,ug=false,kiMp=-1;
+    let fazis='eleje',lepes=0,kor=0,korok=opc.kor||utKor,kik=[],sor=[],grincs=null,szo=null,beszelo=null,kesz=new Set(),szavazatok=new Map(),eredm=null,tippek=[],tipp=null,pontok=new Map(),ossz=new Map(),jok=new Map(),elozok=[],maradt=0,teljes=0,ug=false,ujra=false,kiMp=-1;
     const ember=new Map(),nev=k=>J(k)?.nev||ember.get(k)?.nev||'Valaki',szinK=k=>J(k)?.szin||ember.get(k)?.szin||'#fff',elok=()=>kik.filter(k=>J(k)?.el);
     const nema=()=>H.nemaE()||localStorage.getItem('beszed')==='0',hang=n=>['ketrec','morog','pukk'].includes(n)?effekt(n,H.nemaE()):H.hang(n);S.urit();S.hang=hang;
     // --- a tévé kezelőfelülete
@@ -39,14 +39,14 @@ export default{azon:'grincs',nev:'Ki a Morcos?',leiras:'Mindenki tudja a titkos 
         el('div',{className:'gr-pont'},el('span',{textContent:`Jó szavazat: ${PONT.talalat} pont`}),el('span',{textContent:`Megúszta a Morcos: ${PONT.megusza} pont`}),el('span',{textContent:`Kitalálta a szót: ${PONT.kitalal} pont`})),
         el('div',{className:'gr-korok'},...[1,3,5].map(k=>el('button',{className:k===korok?'v':'',onclick(){korok=utKor=k;eleinteLap()}},el('b',{textContent:`${k} kör`}),el('span',{textContent:`kb. ${perc(k)} perc`})))),
         el('button',{className:'gr-indul',textContent:'Kezdjük!',onclick:()=>jat.tovabb()}),el('img',{className:'gr-mano',src:KEP,alt:''}))}
-    function*eleje(){kesz.clear();S.leshet=false;cimez('');gomb.hidden=korjel.hidden=true;eleinteLap();lep('eleje');while(!B.beszel&&!mond('kezdo'))yield;yield*elmondja();if(!ug){mond('szabaly');while(!ug&&!(api.bent().length>=MIN&&api.bent().every(j=>kesz.has(j.k))&&!B.beszel))yield}ug=false;lapra('')}
+    function*eleje(){kesz.clear();S.leshet=false;cimez('');gomb.hidden=korjel.hidden=true;eleinteLap();lep('eleje');const mind=()=>api.bent().length>=MIN&&api.bent().every(j=>kesz.has(j.k));while(!ug&&!mind()&&!B.beszel&&!mond('kezdo'))yield;if(!ug)yield*elmondja();if(!ug){mond('szabaly');while(!ug&&!(mind()&&!B.beszel))yield}ug=false;lapra('')}
     // --- egy kör
     function*egyKor(){S.alap();lapra('');grincs=szo=beszelo=eredm=tipp=null;szavazatok=new Map();pontok=new Map();gomb.hidden=false;gomb.textContent='Tovább';
       if(api.bent().length<MIN){kik=[];kiallit();cimez('Legalább három telefon kell','Amint megvagyunk, folytatjuk.');lep('kevesen');mond('kevesen');while(api.bent().length<MIN)yield}
       kik=api.bent().map(j=>j.k);for(const k of kik)ember.set(k,{...J(k)});kiallit();grincs=grincsValaszt(kik,elozok);elozok.push(grincs);szo=szotValaszt(SZAVAK,volt);try{localStorage.setItem(KULCS,JSON.stringify([...volt]))}catch{}
       const i=Math.random()*kik.length|0;sor=[...kik.slice(i),...kik.slice(0,i)];korjel.textContent=korok>1?`${kor}. kör az ${korok}-ből`.replace('az 3-ből','a 3-ból'):'';korjel.hidden=korok<2;
       // 1. titok
-      kesz.clear();cimez('Nézd meg a titkos szót!','Tartsd nyomva a gombot a telefonodon, és mutasd meg senkinek!');lep('titok',IDO.titok);H.hang('be');if(kor>1){mond(kor===korok?'utolso':'kovetkezo');yield*varj(12,()=>!B.beszel||mindLatta())}if(!mindLatta())mond('titok');
+      kesz.clear();cimez('Nézd meg a titkos szót!','Tartsd nyomva a gombot a telefonodon, és mutasd meg senkinek!');lep('titok',IDO.titok);H.hang('be');if(ujra){ujra=false;yield*varj(6,()=>!B.beszel)}else if(kor>1){mond(kor===korok?'utolso':'kovetkezo');yield*varj(12,()=>!B.beszel||mindLatta())}if(!mindLatta())mond('titok');
       ug=false;yield*oraval(mindLatta,'keso',12);yield*elmondja(4);mond('latta');yield*varj(6,()=>!B.beszel);S.leshet=true;
       // 2. sorban mindenki mond róla valamit
       const db=korDb(sor.length);for(let l=0;l<db;l++){if(l){cimez('Még egy kör!','Mondjatok róla valami mást!');beszelo=null;S.beszel(null);lep('koztes');mond('masodik');yield*elmondja()}
@@ -82,7 +82,7 @@ export default{azon:'grincs',nev:'Ki a Morcos?',leiras:'Mindenki tudja a titkos 
       api.eredmeny({cim:elsok.length===1?`${elsok[0]} a legravaszabb!`:elsok.length&&elsok.length<4?`${elsok.slice(0,-1).join(', ')} és ${elsok.at(-1)} nyert!`:'Vége a nyomozásnak!',sorok:l.map(s=>({nev:s.j.nev,j:s.j,faj:s.j.faj,szin:s.j.szin,pont:s.p,hely:s.hely,ertek:s.t?`${s.t} Morcost leplezett le`:''})),gombok:[{f:'Még egy játék',t:()=>api.ujra({})},{f:'Vissza a menübe',t:api.menu}]});
       if(elsok.length===1)api.nevhang('nyer',elsok[0])||mond('gyoztes',{nev:elsok[0]});else if(elsok.length)api.nevcsapat('altalanos',elsok)||mond('holtverseny');lep('vege');while(true){for(const s of l)if(s.hely===1&&s.p)S.mod(s.j.k,'orom',.5);yield}}
     let menet=fo();
-    const ujKor=k=>{menet=fo(Math.max(1,kor));B.all();lapra('');S.beszel(null);if(k)mond(k)};
+    const ujKor=k=>{menet=fo(Math.max(1,kor));B.all();lapra('');S.beszel(null);ujra=!!k;if(k)mond(k)};// előbb ez a mondat hangzik el, csak utána az új kör szövege
     // --- a telefonok képe. A titok adata mindkét szerepnél ugyanolyan alakú, hogy a kép színéből, felépítéséből se derüljön ki semmi.
     const titok=k=>k===grincs?{g:1,s:'TE VAGY A MORCOS!'}:{g:0,s:szo.szo},TAPS=[{a:'taps',f:'Taps'},{a:'nevet',f:'Hahaha!'}];
     function nezet(j){const k=j.k,bent=kik.includes(k),V=(mod,o)=>({v:'grincs',mod,azon:'g'+lepes,...o}),nez=(cim,szoveg,gombok)=>V('nez',{cim,szoveg,gombok});

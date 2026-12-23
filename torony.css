@@ -8,7 +8,7 @@
 .tfelirat{position:absolute;left:0;top:0;opacity:0;font-weight:900;color:#fff;white-space:nowrap;paint-order:stroke fill;will-change:transform,opacity}.tdolt{font-size:calc(3.5*var(--u));-webkit-text-stroke:calc(.85*var(--u)) #d8344a}.ttok{font-size:calc(1.55*var(--u));color:#fff3bf;-webkit-text-stroke:calc(.5*var(--u)) #a86400}
 .tido{position:absolute;left:0;top:0;width:calc(3.4*var(--u));height:calc(3.4*var(--u));margin:calc(-1.7*var(--u)) 0 0 calc(-1.7*var(--u));border-radius:50%;display:grid;place-items:center;background:#d8344a;border:calc(.25*var(--u)) solid #fff;color:#fff;font-size:calc(2*var(--u));font-weight:900;will-change:transform}.tido[hidden]{display:none}
 .torony.jatekban #bemondo{top:calc(6.6*var(--u));font-size:calc(1.7*var(--u))}
-.torony.jatekban #eszkoz{top:calc(5.6*var(--u));bottom:auto;opacity:.3}.torony.jatekban #eszkoz:hover{opacity:1}
+.torony.jatekban #eszkoz{top:calc(5.6*var(--u));bottom:auto;opacity:.3}.torony.jatekban #eszkoz:hover{opacity:1}/* a szabálykártya alatt a helyén marad */.torony.jatekban:has(.futamok) #eszkoz{top:auto;bottom:calc(1*var(--u));opacity:.55}
 /* a cél nagyban, gombnyomásig */
 .torony .futamok .tcel{font-size:calc(2.5*var(--u));font-weight:900;line-height:1.2;max-width:calc(56*var(--u));margin-inline:auto}.torony .futamok .gombok{margin-top:calc(1*var(--u))}.torony .futamok button{pointer-events:auto}
 /* négy vagy több játéknál keskenyebb kártyák a menüben (ugyanaz a szabály, mint a rajz.css-ben) */

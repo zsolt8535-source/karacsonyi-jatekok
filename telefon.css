@@ -34,6 +34,32 @@ button,input{font:inherit;color:inherit;border:0;border-radius:14px}button{touch
 @media(orientation:landscape) and (max-height:300px){.salhossz{min-height:0;padding:2px 14px}.salhossz b{font-size:24px}.bot p{margin-bottom:6px}}
 /* fekvő telefon: a várakozó és a menü képe is kiférjen görgetés nélkül */
 @media(orientation:landscape) and (max-height:430px){main:has(.gomb2) h1{font-size:22px}main:has(.gomb2) p{font-size:16px;line-height:1.2}.gomb2{min-height:76px}.also button{padding:8px 16px;min-height:44px}}
+/* az elsőként belépő telefonja (vezeto.js): alul egy sáv, a helyét a játék képéből vesszük el */
+body.vezsav main{height:calc(100dvh - var(--vs,0px));padding-bottom:8px}
+#vezsav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:grid;gap:8px;padding:10px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));background:#0a1536;border-top:2px solid #ffffff2e;touch-action:none}
+#vezsav p{text-align:center;font-weight:800}#vezsav button{min-height:46px;padding:4px 10px;background:#ffffff26;font-size:17px;font-weight:800;line-height:1.1;touch-action:manipulation;transition:opacity .15s}#vezsav .fo{min-height:58px;background:var(--piros);font-size:22px;font-weight:900}
+#vezsav.paros{grid-template-columns:1fr 1fr}#vezsav.paros p,#vezsav.paros .fo{grid-column:1/-1}#vezsav.var button{opacity:.45}
+#vezsav .tart{position:relative;overflow:hidden;min-height:38px;font-size:15px;touch-action:none}#vezsav .tart::after{content:'';position:absolute;inset:0;background:var(--arany);opacity:.55;transform:scaleX(0);transform-origin:left}#vezsav .tart.le::after{transform:none;transition:transform 1.6s linear}
+/* akinek ott a nagy indító gomb, annak nem kell külön „Kész vagyok!” */
+body.vezindit :is(.v-kesz,.hfo,.gt-kesz .gt-gomb),body.vezindit .gomb2:has(.v-kesz:only-child){display:none}
+/* játékválasztó: mind a 14 játék egy képernyőn, görgetés nélkül */
+#jatekval{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;gap:8px;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));background:linear-gradient(#0d1b45,#1d3a86)}
+#jatekval header{display:flex;align-items:center;justify-content:space-between;flex:none}#jatekval header h2{font-size:22px;margin:0}#jatekval button:not(.fo){background:#ffffff26;min-height:44px;padding:4px 16px}
+.jracs{flex:1;min-height:0;display:grid;gap:7px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr)}#jatekval .jracs button{min-width:0;min-height:0;padding:4px;display:flex;flex-direction:column;gap:3px;background:var(--krem);color:var(--tinta);overflow:hidden}#jatekval .jracs .kicsi{background:#a8f0bd}#jatekval .jracs .keves{opacity:.45}
+.jracs img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:10px}.jracs b{flex:none;height:2.2em;display:grid;place-items:center;width:100%;font-size:13px;line-height:1.1;font-weight:900;text-align:center}
+#jatekval.egy{gap:12px}#jatekval.egy>img{flex:0 1 auto;min-height:0;width:100%;max-height:38%;object-fit:cover;border-radius:18px}#jatekval.egy>div{flex:1;min-height:0}#jatekval.egy h1{margin-bottom:8px}#jatekval.egy p{font-size:18px}#jatekval.egy small{display:inline-block;margin-top:8px;background:#a8f0bd;color:var(--tinta);border-radius:99px;padding:3px 12px;font-size:15px}#jatekval.egy button{flex:none}
+@media(orientation:landscape){#vezsav{grid-auto-flow:column;grid-auto-columns:1fr;align-items:center;padding-top:6px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}#vezsav.paros{grid-template-columns:none}#vezsav.paros p,#vezsav.paros .fo{grid-column:auto}#vezsav .fo,#vezsav button{min-height:46px;font-size:17px}#vezsav .tart{min-height:32px}
+.jracs{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:6px}#jatekval header button{min-height:34px}
+#jatekval.egy{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:10px 16px}#jatekval.egy>img{height:100%;max-height:none}#jatekval.egy>.fo{grid-column:2;grid-row:2}#jatekval.egy>button:last-child{grid-column:1;grid-row:2;min-height:58px}#jatekval.egy p{font-size:16px}}
+@media(orientation:landscape) and (max-height:300px){.jracs b{font-size:12px;height:1.1em;white-space:nowrap;overflow:hidden}body.vezsav main:has(.gomb2){gap:4px}body.vezsav main:has(.gomb2) p{display:none}body.vezsav .gomb2{min-height:44px}}
+.jkupa{flex:1;min-height:0;display:grid;place-items:center;font-size:34px;line-height:1;background:#ffe7a3;border-radius:10px}#jatekval.egy>.jkupa{flex:0 1 38%;font-size:110px;border-radius:18px}
+@media(orientation:landscape){.jkupa{font-size:28px}}
+/* belépés fekvő telefonon: a gomb jobb oldalt, külön sávban áll, így nem takarja a neveket */
+@media(orientation:landscape) and (min-width:561px){main:has(.figurak){padding-right:calc(186px + env(safe-area-inset-right))}main:has(.figurak) .fo.ragad{position:fixed!important;right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:162px;min-height:92px;margin:0}main:has(.figurak) .nevek{grid-template-columns:repeat(4,1fr)}main:has(.figurak) .figurak{grid-template-columns:repeat(6,1fr)}}
+/* a várakozó lap hat képes gombja: álló telefonon két oszlop, fekve három */
+.gomb2.hat{grid-auto-rows:1fr;max-height:440px;min-height:0;gap:10px}.gomb2.hat button{min-height:0;padding:0;font-size:clamp(30px,8.5dvh,68px);line-height:1;overflow:hidden}.gomb2.hat button.var{opacity:.55}
+@media(orientation:landscape){.gomb2.hat{grid-template-columns:repeat(3,1fr);gap:8px;max-height:none}.gomb2.hat button{font-size:clamp(26px,11dvh,56px)}body.vezsav .gomb2.hat{min-height:0}}
+@media(orientation:landscape) and (max-height:300px){main:has(.hat) :is(h1,p){display:none}main:has(.hat){gap:6px}main:has(.hat) .also button{min-height:36px;padding:4px 14px}}
 
 /* névkereső: beírás közben nagy, ujjal könnyen eltalálható találatok a mező alatt */
 .beiras{display:grid;gap:6px;padding:8px 10px;border-radius:16px;background:var(--krem);color:var(--tinta);flex-shrink:0}.beiras h2{font-size:23px;line-height:1.1;margin:0}.beiras input{height:46px;box-shadow:0 0 0 2px var(--tinta);font-size:20px}

@@ -2,7 +2,7 @@
 import {telefonHalo} from './halo.js';
 import torony from './jatekok/torony-telefon.js';import hovar from './jatekok/hovar-telefon.js';import leghoki from './jatekok/leghoki-telefon.js';import renszarvas from './jatekok/renszarvas-telefon.js';import hobuli from './jatekok/hobuli-telefon.js';import mikulas from './jatekok/mikulas-telefon.js';import grincs from './jatekok/grincs-telefon.js';import {szokeresoNezetek} from './jatekok/szokereso-telefon.js';
 import {minigolf} from './jatekok/minigolf-telefon.js';
-import {rajzNezetek} from './jatekok/rajz-telefon.js';import hogolyo from './jatekok/hogolyo-telefon.js';import {Kormany,Irany} from './huzokar.js';
+import {rajzNezetek} from './jatekok/rajz-telefon.js';import hogolyo from './jatekok/hogolyo-telefon.js';import {Kormany,Irany} from './huzokar.js';import vezeto from './vezeto.js';
 const lap=document.getElementById('lap'),vonal=document.getElementById('vonal');
 const el=(t,o={},...gy)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(o))k in e&&k!=='style'?e[k]=v:e.setAttribute(k,v);e.append(...gy.filter(x=>x!=null&&x!==false));return e};
 let tok;try{tok=localStorage.getItem('kupatelefon')}catch{}if(!tok){tok=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(36).padStart(2,'0')).join('');try{localStorage.setItem('kupatelefon',tok)}catch{}}
@@ -45,10 +45,11 @@ function valaszt(m){kv=m;nez=null;if(m.en&&!kiv.nev&&!kiv.mas){if(m.nevek.some(n
     el('h2',{textContent:'Melyik figura leszel?'}),el('div',{className:'figurak'},...m.fajok.map(f=>el('button',{className:kiv.faj===f.f?'v':'',disabled:f.x,onclick(){kiv.faj=f.f;valaszt({...kv,hiba:null})}},img(f.k),f.f))),go]);lap.scrollTop=g;frissGo();if(inp)lista();if(akt&&inp){inp.focus();inp.setSelectionRange(99,99)}}
 
 // --- nézetek
+let bolondIg=0;// a várakozó lap hat gombja közös szünetet tart (g.m), hogy ne lehessen szétnyomkodni
 let golyoIg=0;// a következő hógolyóig a gomb halvány, közben újrarajzoláskor is
-const varGomb=g=>{const b=el('button',{className:'v-'+g.a,textContent:g.f}),halvany=()=>{const m=golyoIg-Date.now();if(m<=0)return;b.classList.add('var');b.style.setProperty('--m',m+'ms');setTimeout(()=>b.classList.remove('var'),m)};let t;b.onpointerdown=()=>{clearTimeout(t);b.classList.add('nyom')};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{t=setTimeout(()=>b.classList.remove('nyom'),130)};b.onclick=()=>{if(b.classList.contains('var'))return;rezeg(15);be(g.a);if(g.a==='golyo'){golyoIg=Date.now()+1550;halvany()}};if(g.a==='golyo')halvany();return b};
+const varGomb=g=>{const b=el('button',{className:'v-'+g.a,textContent:g.f,...(g.l&&{ariaLabel:g.l})}),halvany=b.halvany=()=>{const m=Math.max(g.a==='golyo'?golyoIg:0,g.m?bolondIg:0)-Date.now();if(m<=0)return;b.classList.add('var');b.style.setProperty('--m',m+'ms');setTimeout(()=>b.classList.remove('var'),m)};let t;b.onpointerdown=()=>{clearTimeout(t);b.classList.add('nyom')};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{t=setTimeout(()=>b.classList.remove('nyom'),130)};b.onclick=()=>{if(b.classList.contains('var'))return;rezeg(15);be(g.a);if(g.a==='golyo'){golyoIg=Date.now()+1550;halvany()}if(g.m){bolondIg=Date.now()+g.m;for(const x of b.parentNode.children)x.halvany?.()}};if(g.a==='golyo'||g.m)halvany();return b};
 const N={
-  var:v=>rajzol([fejlec(),el('h1',{textContent:v.cim}),v.szoveg&&el('p',{textContent:v.szoveg}),v.gombok&&el('div',{className:'gomb2'},...v.gombok.map(varGomb)),v.valtoztat&&el('div',{className:'also'},el('button',{textContent:'Másik név vagy figura',onclick(){kiv={nev:null,faj:null,mas:false,iras:'',kesz:false};kuld({t:'valt'})}}),el('button',{textContent:'Kilépek',onclick(){kuld({t:'lep'})}}))]),
+  var:v=>rajzol([fejlec(),el('h1',{textContent:v.cim}),v.szoveg&&el('p',{textContent:v.szoveg}),v.gombok&&el('div',{className:'gomb2'+(v.gombok.length>4?' hat':'')},...v.gombok.map(varGomb)),v.valtoztat&&el('div',{className:'also'},el('button',{textContent:'Másik név vagy figura',onclick(){kiv={nev:null,faj:null,mas:false,iras:'',kesz:false};kuld({t:'valt'})}}),el('button',{textContent:'Kilépek',onclick(){kuld({t:'lep'})}}))]),
   // autó: gáz nincs, magától megy. A Hógolyó gombon kívül az egész képernyő kormány: ahol az ujj leér, onnan számít a húzás.
   // Közben a másik ujj bárhová koppintva is dob, így egyik kéznek sem kell odanéznie.
   kormany(v){const gy=[0,1,2].map(()=>el('i')),cim=el('b'),golyo=el('div',{className:'golyo'},el('span',{},...gy),cim),nyil=d=>{const e=el('div');e.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;return e},b=nyil('M17 3v18L4 12z'),j=nyil('M7 3v18l13-9z'),gomb=el('i'),sav=el('div',{className:'sav'},b,j,gomb,el('p',{textContent:'Húzd jobbra-balra!'}));
@@ -94,8 +95,10 @@ N.mikulas=mikulas({el,fejlec,rajzol,kormanyoz,rezeg,idozit,veg,ebren,lap});
 N.renszarvas=renszarvas({el,fejlec,rajzol,kormanyoz,rezeg,idozit,veg,ebren,lap});
 Object.assign(N,szokeresoNezetek({el,rajzol,fejlec,be,rezeg,idozit,veg,ebren}));
 N.minigolf=minigolf({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren,lap});
-let friss=null;
+let friss=null;const vezerlo=vezeto({el,kuld,rezeg,ebren});// az elsőként belépő telefonján: játékválasztás, indítás, továbblépés
 function uz(m){
+  if(m.t==='vez'){vezerlo.uz(m);return}
+  if(['valaszt','nincsgazda','masutt','kirakva'].includes(m.t))vezerlo.lathato(false);else if(m.t==='v')vezerlo.lathato(true);
   if(m.t==='kep'){kepek.set(m.k,m.u);document.querySelectorAll('img').forEach(i=>{if(i.dataset.k===m.k)i.src=m.u});return}
   if(m.t==='valaszt'){friss=null;valaszt(m);return}
   if(m.t==='te'){en=m;document.documentElement.style.setProperty('--sz',m.szin);return}

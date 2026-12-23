@@ -63,7 +63,7 @@ export class Szin{
   konfetti(id){const o=this.t_(id);if(o)this.r.szor(V.set(o.x+2.35,o.gy+2.6,1.6),12,{szin:KONF,lap:1,fel:7,ero:3,elet:1.7,m:.24})}
   // v: a játszma; k: köztes állapot nélkül mindent az időből számol
   rajzol(dt,v,kesz=false){this.t+=dt;this.kamera(dt,v);const k=this.k,z=this.z,t=v?.t||0;this.also=k.y-k.vh/2;this.felso=k.y+k.vh/2;this.nd=this.nm=0;let nk=0,ng=0,nf=0;const as=1-Math.exp(-11*dt),fy=Math.max(0,this.also+k.vh*.128);
-    this.tor.forEach((o,i)=>{const p=v?.k[i],X=o.x=o.X*z;this.talp.setMatrixAt(i,M.makeTranslation(X,ALAP/2,0));
+    this.tor.forEach((o,i)=>{const p=v?.k[i],X=o.x=o.X*z*Math.min(1,this.cam.aspect*9/16);this.talp.setMatrixAt(i,M.makeTranslation(X,ALAP/2,0));
       if(p){const n=p.db,la=p.el&&n?v.leng(p,t):0,vt=(this.t-o.tok)*26;
         if(o.dol)this._romok(o,X,dt);else{const rem=p.el&&p.s>.55?(p.s-.55)*.09*Math.sin(this.t*38+i):0;for(let j=0;j<n;j++){const d=p.dob[j],ny=o.vx[j]=o.vx[j]===undefined?d.x:o.vx[j]+(d.x-o.vx[j])*as,q=(j+1)**HAJL,x=ny+la*q+rem*(j+1)/n,l=t-d.t,sy=j===n-1&&l<.22?1-.16*Math.sin(l/.22*Math.PI):1,vi=vt<n+3&&o.tok>0?Math.max(0,1-Math.abs(vt-(n-1-j))/1.7)*.5:0;this._d(X+x,ALAP+(j+.5)*H,0,-la*HAJL*q/(j+1)/H*.8,.1+((j*7+i*3)%5-2)*.035,sy,d.szin,vi,j===n-1?1:j===n-2&&t-p.dob[n-1].t<.1?.5:0)}}
         const teto=o.teto=ALAP+n*H;let hx=null,hy=0;

@@ -102,6 +102,15 @@ export const NARRACIO={
   'sz-hosszu':['Hűha, de hosszú szó!','Valaki nagyon okos ma este!'],
   'sz-kozte':['Így álltok most. Még bármi fordulhat!','Egy forduló kész, nézzétek az állást!'],
   'sz-vege':['Vége a játéknak!','Elfogytak a fordulók, ügyesek voltatok!'],
+  // Díjkiosztó (dijkioszto.js)
+  'dij-nyito':['Itt a nagy pillanat: kezdődik a karácsonyi díjkiosztó! Ma este mindenki díjat kap.'],
+  'dij-mindenki':['Tapsoljuk meg!','Gratulálunk, megérdemelt díj!','Micsoda szép cím!'],
+  'dij-dobogo':['És most jöjjön a dobogó! Dobpergést kérünk!'],
+  'dij-harmadik':['Íme, a dobogó harmadik foka! Nagy tapsot!'],
+  'dij-masodik':['Íme, a dobogó második foka! Szép volt!'],
+  'dij-elso':['Megvan a karácsonyi kupa bajnoka! Óriási tapsot kérünk!'],
+  'dij-kozos':['Holtverseny az élen: közös a karácsonyi kupa! Óriási tapsot kérünk!'],
+  'dij-zaro':['Gratulálunk mindenkinek! Köszönjük ezt a vidám estét, és boldog karácsonyt!'],
   // Ismertető: a játék megnyitásakor, a rajt előtt szól (gazda.js, ismerteto). Cél + teendő, egy ötéves is értse.
   'verseny-ismerteto':['Versenyezzünk a havas úton! Az autód magától megy, te csak húzd az ujjad jobbra vagy balra, és érj be elsőnek a célba!'],
   'kigyo-ismerteto':['Szedd össze az ajándékokat, mert mindegyiktől nő a sálad! Húzd az ujjad arra, amerre menni akarsz, és vigyázz, ne ütközz össze senkivel!'],

@@ -79,6 +79,8 @@ export class Szin{
       else{const h=(t*.7+q.c.x)%4;q.R.rotation.z=h<.5?Math.sin(h*38)*.07:0;q.R.userData.fedel.position.y=.8+(h<.5?Math.abs(Math.sin(h*19))*.08:0)}}
     for(const h of this.golyok){h.t+=dt*1.5;const u=Math.min(1,h.t);h.g.position.set(h.x+(h.b.x-h.x)*u,1.5+Math.sin(u*Math.PI)*4-u,-10+(h.b.z+10)*u);if(u>=1){this.r.szor(h.g.position,16,{m:.2});this.sc.remove(h.g);h.kesz()}}this.golyok=this.golyok.filter(h=>h.t<1);
     // kamera: az elején a lyuktól úszik ki a teljes pályára
+    // 16:9-nél keskenyebb képernyőn (laptop, régi tévé) nagyobb a látószög, hogy a pálya teljes szélessége elférjen
+    {const f=2*Math.atan(Math.tan(Math.PI/10)*16/9/Math.min(16/9,c.aspect))*180/Math.PI;if(Math.abs(c.fov-f)>.01){c.fov=f;c.updateProjectionMatrix()}}
     this.modT=(this.modT||0)+dt;const M={kozel:[p.lyuk[0]*.55+Math.sin(t*.3)*2,7.5,p.lyuk[1]+15,p.lyuk[0]*.6,.5,p.lyuk[1]*.5],lerak:[Math.sin(t*.25)*4,24,24.5,0,-.4,-1.6],megy:[Math.sin(t*.2)*.5,27.6,21.2,0,0,.55],vege:[9+Math.sin(t*.25)*3,6.6,4.5,8,1.2,-10]}[this.mod],k=this.mod==='megy'?2.2:1.3;this.cel??=new T.Vector3(M[3],M[4],M[5]);if(!this.kezd){this.kezd=1;c.position.set(M[0],M[1],M[2])}const e=Math.min(1,dt*k);c.position.x+=(M[0]-c.position.x)*e;c.position.y+=(M[1]-c.position.y)*e;c.position.z+=(M[2]-c.position.z)*e;this.cel.x+=(M[3]-this.cel.x)*e;this.cel.y+=(M[4]-this.cel.y)*e;this.cel.z+=(M[5]-this.cel.z)*e;c.lookAt(this.cel);if(this.razT>0){this.razT-=dt;c.position.y+=Math.sin(t*70)*this.razT*.25}
     this.fa.userData.frissit(t);this.lamp(t);this.kor(t);this.ho(t,V.set(0,14,0));this.r.frissit(dt);this.eg.frissit(t,c)}
   ures(){this.csapdak([]);this.jatekosok([]);this.ujra();this.kezd=0;this.cel=null}

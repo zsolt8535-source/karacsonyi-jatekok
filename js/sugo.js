@@ -7,7 +7,8 @@ const TARTALOM=`<div class="lap">
 <li>Kattints a <b>Kezdjük!</b> gombra.</li>
 <li>Mindenki beolvassa a képernyőn látható <b>QR-kódot</b> a telefonja kamerájával. Semmit nem kell letölteni.</li>
 <li>A telefonon megkeresi a keresztnevét, állatfigurát választ, és megnyomja a <b>Beszállok!</b> gombot.</li>
-<li>A számítógépen kattintsatok egy játékra. <b>A nagy képernyőt nézitek, a telefonnal irányítotok.</b></li>
+<li>Válasszatok játékot a számítógépen, vagy az elsőként belépő telefonján. <b>A nagy képernyőt nézitek, a telefonnal irányítotok.</b></li>
+<li>Az este végére ott a <b>Díjkiosztó</b>: mindenki kap egy kedves címet, aztán jön a dobogó.</li>
 </ol><p>A teendőt minden játék elmondja az elején. Legfeljebb 15 játékos.</p></section>
 <section><h3>Hogyan kerül a tévére?</h3>
 <p><b>Kábellel (ez a legjobb, nem késik a kép):</b> HDMI-kábel a számítógépből a tévébe. Sok laptophoz és Machez USB-C – HDMI átalakító kell. A tévé távirányítóján a <b>Source / Forrás</b> gombbal válaszd ki azt a HDMI-bemenetet.</p>
@@ -37,7 +38,9 @@ sugo.addEventListener('click',e=>{if(e.target===sugo)zar()});
 // amíg a súgó nyitva van, a játék billentyűi nem hallják a lenyomást
 addEventListener('keydown',e=>{if(sugo.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();zar()}},true);
 
-const gomb=(id,felirat,hova)=>{const b=Object.assign(document.createElement('button'),{id,type:'button',textContent:felirat});b.onclick=()=>nyit(b);hova(b);return b};
+const gomb=(id,felirat,hova)=>{const b=Object.assign(document.createElement('button'),{id,type:'button',textContent:felirat});b.onclick=()=>nyit(b);
+  // a gombon nyomott Enter a súgót nyissa, ne a játékot indítsa
+  b.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')e.stopPropagation()};hova(b);return b};
 const indul=document.getElementById('indul');
 if(indul)gomb('b-sugo-nyit','Hogyan kell játszani? Hogyan kerül a tévére?',b=>indul.after(b));
 gomb('b-sugo','Súgó',b=>document.getElementById('eszkoz')?.prepend(b));

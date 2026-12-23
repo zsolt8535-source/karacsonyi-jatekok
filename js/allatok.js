@@ -97,6 +97,9 @@ export function mozgat(G,dt,mod='all'){const u=G.userData;u.ido+=dt;const t=u.id
   if(mod==='all'){u.test.position.y=Math.sin(t*2.2)*.035;u.fej.rotation.set(Math.sin(t*1.1)*.05,Math.sin(t*.7)*.22,Math.sin(t*1.3)*.05);u.kar.forEach((k,i)=>{const s=i?1:-1;k.rotation.set(Math.sin(t*2+i)*.1,0,s*.35)})}
   if(mod==='orom'){u.test.position.y=Math.abs(Math.sin(t*6))*.45;u.fej.rotation.set(-.1,Math.sin(t*3)*.25,Math.sin(t*6)*.1);u.kar.forEach((k,i)=>{const s=i?1:-1;k.rotation.set(0,0,s*(2.5+Math.sin(t*12)*.3))});u.test.rotation.y=Math.sin(t*3)*.3}else if(mod!=='vezet')u.test.rotation.y=0;
   if(mod==='szomoru'){u.fej.rotation.set(.35,Math.sin(t)*.1,0);u.kar.forEach((k,i)=>k.rotation.set(0,0,(i?1:-1)*.1))}
+  // a várakozó lap gombjai: tánc és integetés
+  if(mod==='tanc'){u.test.position.y=Math.abs(Math.sin(t*8))*.3;u.test.rotation.y=Math.sin(t*3.5)*1.5;u.test.rotation.z=Math.sin(t*8)*.2;u.fej.rotation.set(0,Math.sin(t*4+1)*.3,Math.sin(t*8+.6)*.24);u.kar.forEach((k,i)=>k.rotation.set(Math.sin(t*8+(i?0:3.14))*.5,0,(i?1:-1)*(1.5+Math.sin(t*8+(i?0:3.14))*1.1)));u.dol=1}else if(u.dol){u.test.rotation.z=0;u.dol=0}
+  if(mod==='integet'){u.test.position.y=Math.abs(Math.sin(t*3))*.08;u.fej.rotation.set(0,0,Math.sin(t*5)*.12);u.kar[0].rotation.set(0,0,-.35);u.kar[1].rotation.set(0,0,2.55+Math.sin(t*13)*.5)}
   if(mod==='vezet'){u.kar.forEach((k,i)=>k.rotation.set(-1.15,0,(i?1:-1)*.05))}
   if(u.farok)u.farok.rotation.y=Math.sin(t*(mod==='orom'?14:4))*.3}
 const kerekito=(w,h,d,r)=>{const s=new T.Shape(),x=w/2-r,y=h/2-r;s.absarc(x,y,r,0,Math.PI/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);s.absarc(x,-y,r,Math.PI*1.5,Math.PI*2);const g=new T.ExtrudeGeometry(s,{depth:d-r*.8,bevelEnabled:true,bevelSize:r*.4,bevelThickness:r*.4,bevelSegments:3,curveSegments:6});g.translate(0,0,-(d-r*.8)/2);return g};

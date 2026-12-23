@@ -9,10 +9,10 @@ export default ({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren})=>v=>{
   const mozdult=()=>{if(x+','+y+','+g===utobbi||ido)return;const h=25-(performance.now()-ut);if(h<=0)kuld();else ido=setTimeout(kuld,h)};
   // Teljes kitérés legfeljebb 66 képpontnál, hogy a nagy körnél se kelljen messzire húzni az ujjat
   const R=()=>Math.min(66,kor.offsetWidth*.36);
-  const mozg=e=>{if(e.pointerId!==uj)return;let dx=e.clientX-kx,dy=e.clientY-ky;const r=R(),d=Math.hypot(dx,dy),q=Math.min(1,r/(d||1));dx*=q;dy*=q;pont.style.transform=`translate(${dx}px,${dy}px)`;x=+(dx/r).toFixed(2);y=+(-dy/r).toFixed(2);mozdult()};
+  const mozg=e=>{if(e.pointerId!==uj)return;let dx=e.clientX-kx,dy=e.clientY-ky;const r=R(),d=Math.hypot(dx,dy),q=Math.min(1,r/(d||1));dx*=q;dy*=q;const l=Math.min(1,kor.offsetWidth*.28/r);pont.style.transform=`translate(${dx*l}px,${dy*l}px)`;x=+(dx/r).toFixed(2);y=+(-dy/r).toFixed(2);mozdult()};
   const elenged=()=>{uj=null;x=y=0;pont.style.transform='';kor.style.transform='';bot.classList.remove('v');kuld()};
-  // A kör oda ugrik, ahová az ujj ér, így nem kell pontosan eltalálni; a széleken túllóghat a sávon, hogy a nagy körnél se induljon el magától
-  bot.onpointerdown=e=>{e.preventDefault();if(uj!==null)return;ebren();uj=e.pointerId;try{bot.setPointerCapture(uj)}catch{}const b=bot.getBoundingClientRect(),f=R()*.8,k=(a,m,q)=>Math.max(m,Math.min(q,a));kx=k(e.clientX,b.left+f,b.right-f);ky=k(e.clientY,b.top+f,b.bottom-f);kor.style.transform=`translate(${kx-b.left-b.width/2}px,${ky-b.top-b.height/2}px)`;bot.classList.add('v');mozg(e)};
+  // A kör oda ugrik, ahová az ujj ér, így nem kell pontosan eltalálni; de a rajza mindig a sávon belül marad, a mozgást az ujj helyétől számoljuk
+  bot.onpointerdown=e=>{e.preventDefault();if(uj!==null)return;ebren();uj=e.pointerId;try{bot.setPointerCapture(uj)}catch{}const b=bot.getBoundingClientRect(),f=R()*.8,k=(a,m,q)=>Math.max(m,Math.min(q,a));kx=k(e.clientX,b.left+f,b.right-f);ky=k(e.clientY,b.top+f,b.bottom-f);const s=(a,h)=>{const m=Math.max(0,(h-kor.offsetWidth)/2);return Math.max(-m,Math.min(m,a-h/2))};kor.style.transform=`translate(${s(kx-b.left,b.width)}px,${s(ky-b.top,b.height)}px)`;bot.classList.add('v');mozg(e)};
   bot.onpointermove=mozg;bot.onpointerup=bot.onpointercancel=e=>{if(e.pointerId===uj)elenged()};
   dob.onpointerdown=e=>{e.preventDefault();ebren();dj=e.pointerId;try{dob.setPointerCapture(dj)}catch{}g=1;gomb.classList.add('v');kuld(1);if(performance.now()>=kesz)rezeg(15)};
   dob.onpointerup=dob.onpointercancel=e=>{if(e.pointerId!==dj)return;dj=null;g=0;gomb.classList.remove('v');kuld()};

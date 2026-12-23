@@ -1,6 +1,6 @@
 // A léghoki látványa: jégasztal cukorbot-peremmel a havas erdőben. Az asztal mindig ugyanakkora a képen; kevesebb játékosnál
 // az ütők és a korong nagyobbak. Árnyékszámítás nincs, minden korongnak rajzolt árnyéka van, hogy gyors maradjon.
-import * as T from '../../vendor/three.module.js';import {R,eg,hoeses,fenyok,fenykorok,egok,Reszek} from '../vilag.js';import {ARANY,SAROK} from './leghoki-logika.js';
+import * as T from '../../vendor/three.module.js';import {R,eg,hoeses,fenyok,fenykorok,egok,Reszek} from '../vilag.js';import {ARANY,SAROK,UR,KR} from './leghoki-logika.js';
 export const WL=19.5,WH=WL/ARANY,SZIN=['#f0384f','#2f8dff'];const RC=WL*SAROK,V=new T.Vector3(),M=new T.Matrix4(),Q=new T.Quaternion(),S=new T.Vector3();
 const vaszon=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
 const lap=(t,o={})=>new T.MeshBasicMaterial({map:t,toneMapped:false,...o});
@@ -46,8 +46,8 @@ export class Szin{
   kapuk(g){this.kapu.forEach(({G,of})=>{G.scale.z=g;of[0].position.z=-g;of[1].position.z=g})}
   frissit(dt){this.t+=dt;this.sor.shift()?.();this.eg.frissit(this.t,this.cam);this.ho(this.t,V.set(0,14,0));this.lamp(this.t);this.fk(this.t);this.r.frissit(dt)}
   mozog(v,dt,ut,latsz){const k=WL/v.L;let n=0;this.k=k;this.kapuk(v.g*k);const A=this.arny,C=this.csova;
-    this.utok.forEach((G,i)=>{const u=v.u.find(u=>u.cs===(i<4?0:1)&&u.i===i%4);G.visible=!!u;if(!u)return;const m=ut[i]||(ut[i]={pop:0});if(m.map!==u.kep){G.tet.material.map=u.kep;if(!m.map!==!u.kep)G.tet.material.needsUpdate=true;if(m.map)m.pop=1;m.map=u.kep}m.pop=Math.max(0,m.pop-dt*2.2);const s=1.35*k*(1+Math.sin(m.pop*Math.PI)*.35);G.scale.setScalar(s);G.position.set(u.x*k,0,-u.y*k);A.setMatrixAt(n++,M.compose(V.set(u.x*k+.22,.02,-u.y*k+.3),Q,S.setScalar(s*1.08)))});
-    const K=v.kor,ki=latsz&&(K.lat||(v.fagy<1.2&&!v.vege)),s=.85*k*(K.lat?1:1+Math.max(0,v.fagy-.4)*1.1);this.korong.visible=ki;const N=this.nyom;if(ki){this.korong.position.set(K.x*k,.3,-K.y*k);this.korong.scale.setScalar(s);A.setMatrixAt(n++,M.compose(V.set(K.x*k+.12,.02,-K.y*k+.2),Q,S.setScalar(s*1.05)));
+    this.utok.forEach((G,i)=>{const u=v.u.find(u=>u.cs===(i<4?0:1)&&u.i===i%4);G.visible=!!u;if(!u)return;const m=ut[i]||(ut[i]={pop:0});if(m.map!==u.kep){G.tet.material.map=u.kep;if(!m.map!==!u.kep)G.tet.material.needsUpdate=true;if(m.map)m.pop=1;m.map=u.kep}m.pop=Math.max(0,m.pop-dt*2.2);const s=UR*k*(1+Math.sin(m.pop*Math.PI)*.35);G.scale.setScalar(s);G.position.set(u.x*k,0,-u.y*k);A.setMatrixAt(n++,M.compose(V.set(u.x*k+.22,.02,-u.y*k+.3),Q,S.setScalar(s*1.08)))});
+    const K=v.kor,ki=latsz&&(K.lat||(v.fagy<1.2&&!v.vege)),s=KR*k*(K.lat?1:1+Math.max(0,v.fagy-.4)*1.1);this.korong.visible=ki;const N=this.nyom;if(ki){this.korong.position.set(K.x*k,.3,-K.y*k);this.korong.scale.setScalar(s);A.setMatrixAt(n++,M.compose(V.set(K.x*k+.12,.02,-K.y*k+.2),Q,S.setScalar(s*1.05)));
       const h=Math.hypot(K.vx,K.vy);if(h<9||v.fagy)N.length=0;else{N.unshift([K.x*k,-K.y*k,dt]);let o=0,i=0;while(i<N.length&&o<.11){o+=N[i][2];i++}N.length=Math.min(i,10)}}else N.length=0;
     N.forEach(([x,z],i)=>C.setMatrixAt(i,M.compose(V.set(x,.1,z),Q,S.setScalar(s*(1-i/(N.length+2))))));C.count=N.length;A.count=n;A.instanceMatrix.needsUpdate=C.instanceMatrix.needsUpdate=true}
 }

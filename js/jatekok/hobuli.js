@@ -105,6 +105,8 @@ export default{
       visszatert(j){S.jatekosok(kik());api.nezet(j)},
       megszakadt(){},
       kilepett(j){S.jatekosok(kik().filter(x=>x.k!==j.k))},
+      // nincs vége magától: a vezető telefonján hosszan nyomva, rákérdezés után lehet abbahagyni
+      vezeto:()=>[{f:'Vége',tart:true,t:api.menu}],
       vege(){el=false;hallgat();S.urit()}};
   }
 };

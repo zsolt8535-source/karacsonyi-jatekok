@@ -1,6 +1,6 @@
 // Léghoki: a szabályok, a korong mozgása, a sorcsere és a gépi ütők, rajzolás nélkül.
 // Asztal: x jobbra, y fölfelé; a pirosak (0) balról jobbra támadnak, a kékek (1) jobbról balra.
-export const UR=1.35,KR=.85,GOL=7,IDO=180,CSERE=20,EGYSZERRE=4,ARANY=1.84,SAROK=.17;
+export const UR=1,KR=.65,GOL=7,IDO=180,CSERE=20,EGYSZERRE=4,ARANY=1.84,SAROK=.17;
 const FELHOSSZ=[0,13.5,15.5,17.5,19.5],VMAX=[0,16,18,20,21],VMIN=4,LEP=1/240,KAPU=[0,.215,.25,.265,.285];
 const koz=(a,b,c)=>Math.max(a,Math.min(b,c)),hyp=Math.hypot;
 export const irany=cs=>cs?-1:1;

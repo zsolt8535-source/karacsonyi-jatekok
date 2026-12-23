@@ -18,7 +18,7 @@ export class Bemondo{
   async #szol(m,fajl,nev){try{const l=[];if(nev){const b=await this.#nev(nev);if(b)l.push(b)}l.push(await ac.decodeAudioData(tar.get(fajl).slice(0)));if(this.mos!==m)return;
       const g=ac.createGain();g.connect(ac.destination);m.src={g,l:[]};let t=ac.currentTime+.02;const t0=t;for(const b of l){const s=ac.createBufferSource(),e=ac.createGain(),d=b.getChannelData(0);let x=0,n=0;for(let i=0;i<d.length;i+=8){const q=d[i]*d[i];if(q>4e-4){x+=q;n++}}e.gain.value=n?Math.max(.7,Math.min(1.9,.18/Math.sqrt(x/n))):1;s.buffer=b;s.connect(e).connect(g);s.start(t);m.src.l.push(s);t+=b.duration+.06}
       m.vege=this.t+(t-t0)+.25;this.szolt++}catch{}}
-  async #nev(n){if(nevTar.has(n))return nevTar.get(n);let b=null;try{const x=this.H.nevValaszt?.(n,'nevszo');if(x){const r=await fetch('/api/nevhang?f='+encodeURIComponent(x.fajl));if(r.ok)b=await ac.decodeAudioData(await r.arrayBuffer())}}catch{}nevTar.set(n,b);return b}
+  async #nev(n){if(nevTar.has(n))return nevTar.get(n);let b=null;try{const x=this.H.nevValaszt?.(n,'nevszo');if(x){const r=await fetch(new URL('../../hangok/nevlista/'+x.fajl,import.meta.url));if(r.ok)b=await ac.decodeAudioData(await r.arrayBuffer())}}catch{}nevTar.set(n,b);return b}
   #el(m){if(!m.src)return;m.src.g.gain.setTargetAtTime(0,ac.currentTime,.03);for(const s of m.src.l)try{s.stop(ac.currentTime+.15)}catch{}}
   all(){const m=this.mos;if(!m)return;this.mos=null;this.#el(m);this.kiir(null)}
   szunet(b){if(ac)b?ac.suspend():ac.resume()}

@@ -1,5 +1,5 @@
 // A Karácsonyi Szókereső helyszíne: havas pálya mezőkkel, feldíszített kisautókkal. Egyszer épül fel, utána újrahasználjuk.
-import * as T from '../../vendor/three.module.js';import {eg,hoeses,fenyok,haz,hegyek,nagyFa,Reszek,KONF,vel,disz,fenykorok,fuzer,egok} from '../vilag.js';import {auto,mozgat,anyag,m,hoember,figura} from '../allatok.js';
+import * as T from '../../vendor/three.module.js';import {eg,hoeses,fenyok,haz,hegyek,nagyFa,Reszek,KONF,vel,disz,fenykorok,fuzer,egok} from '../vilag.js';import {auto,mozgat,anyag,m,hoember,figura} from '../allatok.js';import {mezoLepes} from './szokereso-logika.js';
 const HOSSZ=44,BAL=-22,SAV=3.3,MERET=.84;
 const gomb=new T.SphereGeometry(1,12,10),heng=new T.CylinderGeometry(1,1,1,14),kocka=new T.BoxGeometry(1,1,1);
 const vaszon=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t};
@@ -37,11 +37,11 @@ export class Palya{
     const a={k,G,u,i,p,cel:p,var:[],tl,v:0,rug:0,t:Math.random()*5};this.autok.set(k,a);this.sc.add(G);this.sav[i].material.color.set(szin).lerp(new T.Color(0xffffff),.62);return a}
   atnevez(regi,uj){const a=this.autok.get(regi);if(!a)return null;this.autok.delete(regi);a.k=uj;this.autok.set(uj,a);return a}
   halad(k,p){const a=this.autok.get(k);if(a){a.cel=p;a.hatra=false}}
-  tolat(k,p){const a=this.autok.get(k);if(a){a.cel=p;a.hatra=true;a.kezd=.25;a.tl.forEach(q=>q.visible=true)}}
+  tolat(k,p){const a=this.autok.get(k);if(a){a.cel=p;a.hatra=true;a.kezd=.25;a.hv=Math.max(1/1.15,(a.p-p)/1.4);/* sok pontnál is belefér a döntés idejébe */a.tl.forEach(q=>q.visible=true)}}
   fej(k,V){const a=this.autok.get(k);return a?V.set(a.G.position.x,3.85+a.G.position.y,a.G.position.z):null}
-  frissit(dt,ny=dt){this.t+=dt;const t=this.t;this.palM+=(this.pal-this.palM)*Math.min(1,dt*2.2);if(Math.abs(this.pal-this.palM)<.01)this.palM=this.pal;this.mezo.repeat.x=this.palM;this.rajt.position.x=BAL+HOSSZ/this.palM;
+  frissit(dt,ny=dt){this.t+=dt;const t=this.t;this.palM+=(this.pal-this.palM)*Math.min(1,dt*2.2);if(Math.abs(this.pal-this.palM)<.01)this.palM=this.pal;const lep=mezoLepes(this.pal);this.mezo.repeat.x=this.palM/lep;this.rajt.position.x=BAL+HOSSZ*lep/this.palM;
     const W=HOSSZ/this.palM;for(const a of this.autok.values()){const G=a.G,u=a.u,e=a.p;let d=a.cel-a.p;a.t+=dt;
-      if(a.hatra){if(a.kezd>0)a.kezd-=dt;else a.p-=Math.min(-d,dt/1.15);if(a.p<=a.cel+1e-4){a.p=a.cel;a.hatra=false;a.tl.forEach(q=>q.visible=false)}}
+      if(a.hatra){if(a.kezd>0)a.kezd-=dt;else a.p-=Math.min(-d,dt*a.hv);if(a.p<=a.cel+1e-4){a.p=a.cel;a.hatra=false;a.tl.forEach(q=>q.visible=false)}}
       else if(d>0){const s=Math.max(1.6,d*3.2);a.p=Math.min(a.cel,a.p+s*dt);if(e===a.elozo&&d>.5){a.rug=1;this.r.szor({x:G.position.x-1.6,y:.2,z:G.position.z},5,{ero:3,fel:3.4,m:.17,elet:.7})}}
       a.elozo=a.p;const x=this.x(a.p),dx=x-G.position.x;G.position.set(x,0,this.savZ(a.i));for(const w of u.ker)w.rotation.x+=Math.max(-.6,Math.min(.6,dx/(.52*MERET)));
       a.rug=Math.max(0,a.rug-dt*2.2);const h=Math.sin(a.rug*Math.PI),un=this.unnep?.has(a.k);G.position.y=h*.45+(un?Math.abs(Math.sin(t*5+a.i))*.7:0);u.k.rotation.x=a.hatra?.05*Math.sin(t*22):-h*.13;u.k.rotation.z=a.hatra?.035*Math.sin(t*31):0;u.k.position.y=.025*Math.sin(a.t*13);if(a.hatra&&Math.random()<dt*9)this.r.szor({x:G.position.x+1.4,y:.2,z:G.position.z},1,{ero:2,fel:2.5,m:.16,elet:.6});

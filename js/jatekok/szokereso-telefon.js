@@ -36,7 +36,7 @@ export function szokeresoNezetek({el,rajzol,fejlec,be,rezeg,idozit,veg,ebren}){
       idozit(()=>{for(const[n,s]of A.varo)be('szo',{n,s})},1500);
       return x=>{if('ido'in x){t=x.ido;m=performance.now();kiir()}F.kiir(x.pontom);
         if('er'in x){const s=A.varo.get(x.n);if(s===undefined)return;A.varo.delete(x.n);
-          if(x.er==='uj'){szavak.push(s);mond(`„${s.toLocaleUpperCase('hu')}” bent van, +1 mező!`,'jo')}else if(x.er==='mar'){mond('Ezt a szót már beírtad!','baj')}else if(x.er==='keso')mond('Ez már elkésett.','baj');else mond('Ez nem rakható ki.','baj');listaz()}}},
+          if(x.er==='uj'){szavak.push(s);mond(`„${s.toLocaleUpperCase('hu')}” bent van, +${s.length} pont!`,'jo')}else if(x.er==='mar'){mond('Ezt a szót már beírtad!','baj')}else if(x.er==='keso')mond('Ez már elkésett.','baj');else mond('Ez nem rakható ki.','baj');listaz()}}},
 
     szoszavaz(v){const F=fej(v.pontom),n=v.szo.length,M=Math.min(72,Math.floor((innerWidth-24)/(n*.81+.19)));
       const szo=el('div',{className:'skt-nagyszo',ariaLabel:v.szo},...[...v.szo].map(b=>{const k=suti(b,M*2.5);k.style.width=k.style.height=M+'px';return k}));szo.style.setProperty('--m',M+'px');const jel=el('p',{className:'skt-jel',role:'status'});
@@ -44,7 +44,7 @@ export function szokeresoNezetek({el,rajzol,fejlec,be,rezeg,idozit,veg,ebren}){
       const gomb=(igen,f)=>el('button',{className:igen?'skt-igen':'skt-nem',onclick(){if(kesz)return;ebren();rezeg(20);be('szav',{v:igen?1:0});jelol(!!igen)}},el('b',{textContent:igen?'✔':'✘'}),f);
       const g=v.enyem?[]:[gomb(true,'Elfogadom'),gomb(false,'Elutasítom')];
       const jelol=x=>{g.forEach((b,i)=>{b.classList.toggle('v',x===!i);b.classList.toggle('nemv',x!==null&&x===!!i)});if(x!==null&&!kesz)jel.textContent='Szavaztál. A döntésig még meggondolhatod.'};
-      const eredm=d=>{kesz=true;g.forEach(b=>b.disabled=true);const sz=d.igen+d.nem?` (${d.igen} igen, ${d.nem} nem)`:'';jel.className='skt-jel nagy '+(d.jo?'jo':'baj');jel.textContent=(d.jo?'Elfogadva!':'Elutasítva!')+sz+(d.enyem?(d.jo?' Megmarad a pontod.':' Az autód visszatolat.'):'');if(d.enyem&&!d.jo)rezeg([80,50,80])};
+      const eredm=d=>{kesz=true;g.forEach(b=>b.disabled=true);const sz=d.igen+d.nem?` (${d.igen} igen, ${d.nem} nem)`:'';jel.className='skt-jel nagy '+(d.jo?'jo':'baj');jel.textContent=(d.jo?'Elfogadva!':'Elutasítva!')+sz+(d.enyem?(d.jo?` Megmarad a ${n} pontod.`:' 0 pont, az autód visszatolat.'):'');if(d.enyem&&!d.jo)rezeg([80,50,80])};
       rajzol([F.e,el('p',{className:'skt-hany',textContent:`${v.i+1}. szó · összesen ${v.db}`}),el('h1',{className:'skt-kerdes',textContent:v.enyem?'A te szavad':'Létezik ez a szó?'}),szo,el('p',{className:'skt-kie',textContent:v.enyem?(v.kik?`Te írtad be, és ${v.kik} is.`:'Ezt te írtad be.'):`Beírta: ${v.kik}`}),
         v.enyem?el('p',{className:'skt-enyem',textContent:'A saját szavadról a többiek döntenek. Nézd a tévét!'}):el('div',{className:'skt-dontes'},...g),jel],true);
       if(v.valasz!==null)jelol(v.valasz);if(v.dontes)eredm(v.dontes);

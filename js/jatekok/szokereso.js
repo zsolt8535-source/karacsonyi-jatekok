@@ -83,6 +83,6 @@ export default{azon:'szokereso',nev:'Karácsonyi Szókereső',leiras:'Kilenc mé
         const r=elment.get(n);if(r&&L?.atvesz(r,j.k)){elment.delete(n);kik=new Map([...kik].map(([k,x])=>k===r?[j.k,j]:[k,x]));if(kapott.has(r)){kapott.set(j.k,kapott.get(r));kapott.delete(r)}const a=P.atnevez(r,j.k);P.autoBe(j.k,j.faj,j.szin,a.i,L.pont(j.k));if(f==='kozte')kozteLap()}},
       visszatert(j){if(f==='cel'){if(jatekosok.length<JATEKOS&&!jat(j.k)){jatekosok.push(j);autokBe();api.mindenNezet()}celLap()}},
       megszakadt(j){megvan()},
-      kilepett(j){if(f==='cel'){jatekosok=jatekosok.filter(x=>x!==j);const jon=api.keveres(api.bent()).find(x=>!jat(x.k));if(jon)jatekosok.push(jon);if(api.bent().length<2){api.menu();api.bemond('Ehhez legalább két játékos kell.');return}autokBe();celLap();api.mindenNezet();return}if(jat(j.k))elment.set(j.nev.toLocaleLowerCase('hu'),j.k);megvan()},
+      kilepett(j){if(f==='cel'){jatekosok=jatekosok.filter(x=>x!==j);const jon=api.keveres(api.bent()).find(x=>!jat(x.k));if(jon)jatekosok.push(jon);if(api.bent().length<2){api.menu();api.bemond('Min. 2 játékos.');return}autokBe();celLap();api.mindenNezet();return}if(jat(j.k))elment.set(j.nev.toLocaleLowerCase('hu'),j.k);megvan()},
       vege(){elo=false;document.body.classList.remove('szokereso')}}}
 };

@@ -1,7 +1,7 @@
 // A Szabotázs minigolf bemondott mondatai. A felvétel helye: minigolf-hang/<csoport>-<sorszám>.mp3 (a sorszám 1-től).
 // Ha itt változik valami, futtasd: node teszt/minigolf-hangok.mjs (abból lesz a hangok.json). Csak új mondatot a csoport végére írj, hogy a sorszámok ne csússzanak el.
 export const SZOVEG={
-kezdes:['Üdv a Szabotázs minigolfon! Itt a jó ütés szép dolog, de a jól elrejtett banánhéj művészet.','Hölgyeim és uraim, ez a téli minigolf. Szabály van, becsület nincs.','Karácsony a szeretet ünnepe. Na, ezt most öt pályára felfüggesztjük.'],
+kezdes:['Üdv a Szabotázs minigolfon! Itt a jó ütés szép dolog, de a jól elrejtett banánhéj művészet.','Hölgyeim és uraim, ez a téli minigolf. Szabály van, becsület nincs.','Karácsony a szeretet ünnepe. Na, ezt most tíz pályára felfüggesztjük.'],
 szabaly:['Minden pálya előtt titokban elrejtesz egy csapdát. Aztán a telefonodon húzd hátra az ujjad, és engedd el. Aki előbb ér a lyukba, több pontot kap, és minden áldozatod két pontot ér.'],
 lerak:['Rejtsd el a csapdádat! A telefonodon bökj a térképre, és közben nézz nagyon ártatlanul.','Csapdaállítás! Gondolj arra, aki tavaly megette az utolsó bejglit.','Most mindenki a saját telefonját nézze! Kukucskálni nem ér. Vagyis ér, csak ne vegyük észre.','Hova tennéd, ha igazán gonosz lennél? Na, pont oda tedd!','Újabb pálya, újabb alkalom a családi béke megbontására. Csapdákat elő!','Válassz csapdát, válassz helyet, és készíts elő egy őszinte bocsánatkérést.'],
 siess:['Siessünk, mert a végén a labdák maguktól gurulnak el!','Még mindig rejtegetsz? Ez egy banánhéj, nem egy bankrablás.','Aki most nem dönt, annak én rakom le a csapdáját. És nekem nincs ízlésem.'],
@@ -10,6 +10,11 @@ palya2:['Következik a Cukorbot-malom! Édes, csíkos, és kíméletlenül száj
 palya3:['Itt a Befagyott tó! Csúszik, mint a januári fogadalmak.','Befagyott tó. Aki itt óvatosan üt, az is elcsúszik, csak lassabban.'],
 palya4:['Szánkódomb! Felfelé nehéz, lefelé kínos, középen pedig jön a szánkó.','Ez a Szánkódomb. Bátran üsd meg, mert a domb a félénk labdát szépen visszaadja.'],
 palya5:['Utolsó pálya: a Karácsonyi káosz! Két malom, egy fenyőfa, és nulla felelősségvállalás.','Itt a Karácsonyi káosz. Pont olyan, mint a nappalitok ajándékbontás után, csak lyukkal a végén.'],
+palya6:['Fenyőfa-futam! A törzstől a csúcsig kell feljutni, és a díszek visszaütnek.','Itt a Fenyőfa-futam. A csillag a csúcson vár, odáig mindenki csak gömbdísz.'],
+palya7:['Itt a Fekvő hóember. Ebéd után ledőlt, most a hasán át vezet az út.','Fekvő hóember! A szénszemek mindent látnak, és semmit sem bocsátanak meg.'],
+palya8:['Gumicukor-flipper! Minden édesség pattog, és egyik sem kér bocsánatot.','Ez a Gumicukor-flipper. Célozni lehet, csak nem sok értelme van.'],
+palya9:['A Manók raktára! Sok forduló és kevés kiút, mint decemberben a bevásárlóközpont.','Manók raktára. Aki eltéved, azt becsomagoljuk és elküldjük valakinek.'],
+palya10:['Adventi koszorú! Majdnem egy teljes kör. Gyertyát gyújtani menet közben tilos.','Az Adventi koszorú. Körbe kell menni, pont mint a rokonlátogatásnál.'],
 rajt:['Üsd!','Gurulhat!','Hajrá, és ne feledd: a díszdobozok nem ajándékok!','Rajt! A legrosszabb, ami történhet, az pontosan meg is fog történni.','Indulás! Udvariaskodni ráértek jövőre.'],
 banan:['Banánhéj! A klasszikus sosem megy ki a divatból.','Ez a labda most tanult meg korcsolyázni. Rosszul.','Hopp, egy banánhéj! Valaki nagyon elégedetten néz maga elé a kanapén.','Elcsúszott! Kecsesen, mint egy részeg pingvin.','A banán egészséges. Ennek a labdának nem annyira.','Szép ív volt! Csak éppen nem arra.'],
 szel:['Fúj a szél! Vissza oda, ahonnan jöttél!','Ventilátor decemberben. Ki az, aki ilyet tesz a családjával?','A labda meggondolta magát, és hazaindult.','Ez a huzat! Nagymama megmondta, hogy bajt hoz.','Ellenszél! De azért a frizura jól áll.','Elfújta a szél. Szép film, szomorú ütés.'],
@@ -31,7 +36,7 @@ allas:['Lássuk, hogy állunk! És hogy ki kire haragszik.','Itt az állás. A p
 gonosz:['A legtöbb áldozat sem maradhat jutalom nélkül. Szép volt, te szörnyeteg!','Akadt, aki ma nem golfozni jött, hanem ártani. És milyen jól csinálta!','Külön dicséret a pálya leggonoszabb csapdájának!'],
 fele:['Félidőnél járunk. A családi béke állapota: súlyos, de stabil.','Eddig még senki nem borította fel az asztalt. Büszkék vagyunk rátok.'],
 utolsopalya:['Jön az utolsó pálya! Most kell mindent visszaadni. Tényleg mindent.','Egyetlen pálya maradt. Régi sérelmeket elő!'],
-vege:['Vége a tornának! Kézfogás, bocsánatkérés, bejgli. Ebben a sorrendben.','Ennyi volt a Szabotázs minigolf! A barátságok maradványait kérjük, vigyétek haza!','Vége! Öt pálya, rengeteg banánhéj, és egyetlen bajnok.'],
+vege:['Vége a tornának! Kézfogás, bocsánatkérés, bejgli. Ebben a sorrendben.','Ennyi volt a Szabotázs minigolf! A barátságok maradványait kérjük, vigyétek haza!','Vége! Tíz pálya, rengeteg banánhéj, és egyetlen bajnok.'],
 gyoztes:['Megvan a bajnok! Ügyes volt, ravasz volt, és ma este jobb, ha hátranéz.','Íme a téli minigolf királya! A korona ragad egy kicsit, vigyázz, mézes.','A győztes mindent vitt. A többiek vigasza: jövőre is lesz karácsony.'],
 gepnyert:['Most a gép nyert. Neki nincs lelkiismerete, így könnyű.','A gép győzött! Visszavágó azonnal, mert ez így nem maradhat!'],
 szoros:['Hajszálnyi különbség! Egyetlen banánhéjon múlt.','Ilyen szoros verseny utoljára a húsleves utolsó húsgombócáért volt.'],

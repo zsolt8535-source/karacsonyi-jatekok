@@ -9,6 +9,7 @@ export default ({el,fejlec,rajzol,kormanyoz,rezeg,idozit,veg,ebren,lap})=>v=>{
   kep.insertAdjacentHTML('beforeend',ZOK+DOB+HAP);g.insertAdjacentHTML('beforeend',LAB);g.append(csom);
   const ujjak=new Set();let volt=0,ora;const kld=()=>kormanyoz('l',{l:ujjak.size?1:0},0);
   const mutat=()=>{const l=ujjak.size?1:0;g.classList.toggle('v',!!l);if(l!==volt){volt=l;if(l){g.classList.add('volt');rezeg(12)}kld()}};
+  if(v.gyak){g.classList.add('gyak');g.prepend(el('p',{className:'mprobal',textContent:'Még csak gyakorlás!'}))}
   rajzol([fejlec(),g],true);kld();
   lap.onpointerdown=e=>{e.preventDefault();ebren();ujjak.add(e.pointerId);try{lap.setPointerCapture(e.pointerId)}catch{}mutat()};
   lap.onpointerup=lap.onpointercancel=e=>{if(ujjak.delete(e.pointerId))mutat()};

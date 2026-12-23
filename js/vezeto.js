@@ -25,6 +25,6 @@ export default ({el,kuld,rezeg,ebren})=>{
     if(!g){val.className='';val.replaceChildren(el('header',{},el('h2',{textContent:'Mit játsszunk?'}),el('button',{textContent:'Bezárás',onclick(){nyitva='';valaszto()}})),
       el('div',{className:'jracs'},...m.l.map(g=>el('button',{className:(g.kicsi?'kicsi':'')+(n<g.min||g.nincs?' keves':''),onclick(){ebren();rezeg(15);nyitva=g.azon;kuld({t:'vez',jatek:g.azon});valaszto()}},kep(g),el('b',{textContent:g.nev})))));return}
     const keves=n<g.min||!!g.nincs;val.className='egy';val.replaceChildren(kep(g),el('div',{},el('h1',{textContent:g.nev}),el('p',{textContent:g.leiras}),g.kicsi?el('small',{textContent:'Kicsiknek is'}):null),
-      el('button',{className:'fo',disabled:keves,textContent:g.nincs?g.nincs:keves?`Legalább ${g.min} játékos kell`:g.kep?'Ezt játsszuk!':'Kezdődjön!',onclick(){ebren();rezeg(25);kuld({t:'vez',jatek:g.azon,indit:1})}}),el('button',{textContent:'Másikat választok',onclick(){nyitva='lista';valaszto()}}))}
+      el('button',{className:'fo',disabled:keves,textContent:g.nincs?g.nincs:keves?`Min. ${g.min} játékos`:g.kep?'Ezt játsszuk!':'Kezdődjön!',onclick(){ebren();rezeg(25);kuld({t:'vez',jatek:g.azon,indit:1})}}),el('button',{textContent:'Másikat választok',onclick(){nyitva='lista';valaszto()}}))}
   return{uz(d){const uj=d.n!==m.n||d.f!==m.f;m=d;if(uj){kerdez=null;clearTimeout(ora)}kirak();valaszto();if(uj&&!sav.hidden)var_(d.f==='menu'?400:1100)},
     lathato(b){if(b===lat)return;lat=b;kerdez=null;kirak();valaszto()}}};

@@ -110,6 +110,9 @@ body:has(#sik) #vaszon{visibility:hidden}
 .dij{position:absolute;left:50%;bottom:calc(3.6*var(--u));/* alul, hogy a figurák látszódjanak */transform:translateX(-50%);width:max-content;max-width:80vw;min-width:calc(44*var(--u));background:var(--krem);color:var(--tinta);border-radius:calc(2*var(--u));padding:calc(1.2*var(--u)) calc(3*var(--u));display:grid;justify-items:center;gap:calc(.3*var(--u));text-align:center;box-shadow:0 .4em 1.6em #0009}.dij:empty{display:none}.dij h2{font-size:calc(3.8*var(--u));font-weight:900;line-height:1.1;text-wrap:balance}.dij b{font-size:calc(2.7*var(--u));font-weight:900;color:var(--piros);line-height:1.1}.dij p{font-size:calc(1.6*var(--u));font-weight:600}.dij.jon{animation:dijbe .35s cubic-bezier(.2,1.5,.5,1)}@keyframes dijbe{from{transform:translateX(-50%) scale(.7);opacity:0}}
 .dijarcok{display:flex;justify-content:center;gap:calc(1*var(--u))}.dijarcok img{width:calc(8.4*var(--u));height:calc(8.4*var(--u));object-fit:cover;border-radius:50%;background:var(--sz);border:calc(.4*var(--u)) solid var(--sz)}.dijarcok.sok img{width:calc(4.8*var(--u));height:calc(4.8*var(--u))}
 
+/* Ki az a családban: a kérdés fent van, ezért a felirat lent, a szavazósáv fölött jelenik meg */
+body:has(#jatekui .kerdes) #bemondo:not(.nev){top:auto;bottom:calc(6.4*var(--u))}
+
 /* súgó (nyilvános változat) */
 #kezdo #b-sugo-nyit{background:var(--krem);color:var(--tinta);font-size:max(14px,calc(1.7*var(--u)));font-weight:900;padding:.55em 1.3em;border-radius:9em;box-shadow:none}
 body.jatekban #b-sugo{display:none}

@@ -42,7 +42,7 @@ export default{azon:'grincs',nev:'Ki a Morcos?',leiras:'Mindenki tudja a titkos 
     function*eleje(){kesz.clear();S.leshet=false;cimez('');gomb.hidden=korjel.hidden=true;eleinteLap();lep('eleje');const mind=()=>api.bent().length>=MIN&&api.bent().every(j=>kesz.has(j.k));while(!ug&&!mind()&&!B.beszel&&!mond('kezdo'))yield;if(!ug)yield*elmondja();if(!ug){mond('szabaly');while(!ug&&!(mind()&&!B.beszel))yield}ug=false;lapra('')}
     // --- egy kör
     function*egyKor(){S.alap();lapra('');grincs=szo=beszelo=eredm=tipp=null;szavazatok=new Map();pontok=new Map();gomb.hidden=false;gomb.textContent='Tovább';
-      if(api.bent().length<MIN){kik=[];kiallit();cimez('Legalább három telefon kell','Amint megvagyunk, folytatjuk.');lep('kevesen');mond('kevesen');while(api.bent().length<MIN)yield}
+      if(api.bent().length<MIN){kik=[];kiallit();cimez('Min. 3 játékos','Amint megvagyunk, folytatjuk.');lep('kevesen');mond('kevesen');while(api.bent().length<MIN)yield}
       kik=api.bent().map(j=>j.k);for(const k of kik)ember.set(k,{...J(k)});kiallit();grincs=grincsValaszt(kik,elozok);elozok.push(grincs);szo=szotValaszt(SZAVAK,volt);try{localStorage.setItem(KULCS,JSON.stringify([...volt]))}catch{}
       const i=Math.random()*kik.length|0;sor=[...kik.slice(i),...kik.slice(0,i)];korjel.textContent=korok>1?`${kor}. kör az ${korok}-ből`.replace('az 3-ből','a 3-ból'):'';korjel.hidden=korok<2;
       // 1. titok
@@ -87,7 +87,7 @@ export default{azon:'grincs',nev:'Ki a Morcos?',leiras:'Mindenki tudja a titkos 
     const titok=k=>k===grincs?{g:1,s:'TE VAGY A MORCOS!'}:{g:0,s:szo.szo},TAPS=[{a:'taps',f:'Taps'},{a:'nevet',f:'Hahaha!'}];
     function nezet(j){const k=j.k,bent=kik.includes(k),V=(mod,o)=>({v:'grincs',mod,azon:'g'+lepes,...o}),nez=(cim,szoveg,gombok)=>V('nez',{cim,szoveg,gombok});
       if(fazis==='eleje')return V('kesz',{cim:'Ki a Morcos?',szoveg:'Mindenki kap egy titkos szót, csak a Morcos nem. Mondjatok róla valamit, aztán találjátok ki, ki hazudik!',kesz:kesz.has(k)});
-      if(fazis==='kevesen')return nez('Várunk még valakire','Legalább három játékos kell.');
+      if(fazis==='kevesen')return nez('Várunk még valakire','Min. 3 játékos.');
       if(fazis==='vege')return nez(helyek.get(k)?`${helyek.get(k)}. hely!`:'Vége a nyomozásnak!',helyek.get(k)?`Ebben a játékban ${ossz.get(k)||0} pontot szereztél.`:'Nézd a tévét!',TAPS);
       if(!bent||!szo)return nez('Mindjárt te is jössz!','Ez a kör már elkezdődött. A következőben te is játszol.');
       const t={tid:'t'+elozok.length,titok:titok(k)};

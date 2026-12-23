@@ -9,18 +9,21 @@ const mancs=(x,y,sz)=>`<g transform="translate(${x} ${y})" fill="${sz}" stroke="
   csg=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-13" y="-11" width="26" height="22" rx="2" fill="${c}" stroke="#14204a" stroke-width="2.5"/><path d="M0-11V11M-13 0H13" stroke="#ffe08a" stroke-width="5"/></g>`;
 const RAJZ=[[tel(1)+mancs(98,58,'#fff')+mancs(130,34,'#fff'),'Nyomva tartod: lopakodsz'],[tel(0)+'<rect x="96" y="22" width="16" height="50" rx="4" fill="#d8344a" stroke="#14204a" stroke-width="3"/><rect x="122" y="22" width="16" height="50" rx="4" fill="#d8344a" stroke="#14204a" stroke-width="3"/>','Elengeded: megdermedsz'],
   ['<rect x="6" y="6" width="148" height="80" rx="40" fill="#e3283f"/><g transform="translate(26 16) scale(1.08)">'+SZEM.replace(/<\/?svg[^>]*>/g,'')+'</g>','Ha felébred, ne mozdulj!'],[csg(36,72,'#2f7fe0')+csg(92,72,'#d8263f')+csg(92,49,'#2fa35a')+csg(92,26,'#9b4fd0')+'<text x="110" y="82" font-size="40">🐌</text>','Többet viszel: lassabb vagy']];
+// ennyi másodperc gyakorlás után az este magától elindul, hogy senki ne ragadjon a kezdőképen (ott a Mikulás nem ébred fel)
+const GYAKORLAS=30;
 let szin;
 export default{azon:'mikulas',nev:'Ne ébreszd fel a Mikulást!',leiras:'Lopakodj az ajándékokért, és dermedj meg, ha a Mikulás felébred!',min:1,letszam:n=>n<2?'Egyedül is megy':'Mindenki egyszerre',
   elokeszit:()=>{elotolt();return szin??=new Szin()},
   indit(api,opc={}){const S=szin??=new Szin(),el=api.el,B=new Beszelo(api),H=api.H;S.urit();S.oldalt=!opc.azonnal;S.kamera();document.body.classList.add('mikulasj');
-    let fazis='tipp',elo=true,este,mod={},kozT=0,utMozgas=0,lekoszont=new Set(),arany=0,lab=0,elsoVolt=false,fok=null;const jelT=new Map();
+    let fazis='tipp',elo=true,este,mod={},kozT=0,utMozgas=0,lekoszont=new Set(),arany=0,lab=0,elsoVolt=false,fok=null,hatra=GYAKORLAS;const jelT=new Map();
     const zor=(n,e)=>zorej(H,n,e);S.hang=n=>{if(fazis==='osszes')return;const e=B.beszel?.45:1;if(n==='be'||n==='ki')zor(n,e);else zor(n)};
     const ido=el('i'),sav=el('div',{className:'mido'},ido),hud=el('div',{className:'mhud',hidden:true},el('span',{textContent:'😴'}),sav,el('span',{textContent:'🕛'})),vign=el('div',{className:'mvign'}),allj=el('div',{className:'mallj'});allj.innerHTML=SZEM+'<span>ÁLLJ!</span>';
     const figurak=()=>S.jatekosok(este.k.map(p=>({id:p.id,faj:api.jatekos(p.id)?.faj,szin:api.jatekos(p.id)?.szin})).filter(p=>p.faj));
     const uj=o=>{este=new Este(api.bent().slice(0,api.HELY).map(j=>j.k),o);figurak()};
     const ebredJel=b=>{vign.classList.toggle('v',b);allj.classList.toggle('v',b)};
+    const mp=el('b',{textContent:GYAKORLAS}),gyak=el('div',{className:'mgyak'},el('strong',{textContent:'GYAKORLÁS: a Mikulás még nem ébred fel'}),el('span',{},'Az igazi játék ',mp,' másodperc múlva magától indul'));
     // --- kezdőkép: szabály rajzban; közben már lehet gyakorolni, a Mikulás ilyenkor mélyen alszik
-    function lap(){document.body.classList.add('mtipp');api.ui.replaceChildren(el('div',{className:'mlap'},el('h2',{textContent:'Ne ébreszd fel a Mikulást!'}),el('div',{className:'mkartyak'},...RAJZ.map(([r,s])=>{const d=el('div');d.innerHTML=`<svg viewBox="0 0 160 92" aria-hidden="true">${r}</svg>`;d.append(s);return d})),el('div',{className:'gombok'},el('button',{className:'fo',textContent:'Indulhat!',onclick:()=>kezd()}))));
+    function lap(){document.body.classList.add('mtipp');api.ui.replaceChildren(el('div',{className:'mlap'},el('h2',{textContent:'Ne ébreszd fel a Mikulást!'}),el('div',{className:'mkartyak'},...RAJZ.map(([r,s])=>{const d=el('div');d.innerHTML=`<svg viewBox="0 0 160 92" aria-hidden="true">${r}</svg>`;d.append(s);return d})),el('div',{className:'gombok'},el('button',{className:'fo',textContent:'Indulhat!',onclick:()=>kezd()}))),gyak);
       const ms=B.mond('bevezeto');api.varj(ms+400,()=>elo&&fazis==='tipp').then(o=>{if(o)B.mond('szabaly')})}
     async function kezd(){if(fazis!=='tipp')return;if(!api.bent().length){document.body.classList.remove('mtipp');api.bemond('Előbb lépjen be valaki a telefonjával!');return}fazis='rajt';S.oldalt=false;S.kamera();document.body.classList.remove('mtipp');B.allj();api.ui.replaceChildren(vign,allj,hud);uj();hud.hidden=false;api.mindenNezet();
       const ms=B.mond(opc.azonnal?'ujra':'rajt',{fontos:true});if(!(await api.varj(ms+150,()=>elo)))return;await api.szamol(()=>elo);if(!elo)return;fazis='megy';kozT=9;utMozgas=0}
@@ -44,9 +47,11 @@ export default{azon:'mikulas',nev:'Ne ébreszd fel a Mikulást!',leiras:'Lopakod
     const MIKOR=[[.5,'felido'],[.72,'hajra'],[.93,'tizmp']];let kovMikor=0;
     function mesel(dt){const h=este.t/este.ido,al=este.m.a==='alszik';if(kovMikor<3&&h>=MIKOR[kovMikor][0]&&al&&!B.beszel)B.mond(MIKOR[kovMikor++][1]);utMozgas=este.k.some(p=>p.megy||p.hat)?0:utMozgas+dt;if(utMozgas>9&&al&&B.mond('tetlen'))utMozgas=-8;
       kozT-=dt;if(kozT<=0&&al&&este.m.t>.8&&este.m.ig-este.m.t>2&&!B.beszel){B.mond('kozbe');kozT=13+Math.random()*9}}
-    const nezet=j=>fazis==='osszes'?{v:'var',cim:'Éjfél van!',szoveg:'Ügyesen lopakodtál! Nézd a tévét.'}:{v:'mikulas',azon:'mi',max:SZ.max,n:este.j(j.k)?.n||0,figura:arckep(j.faj,j.szin)};
+    const nezet=j=>fazis==='osszes'?{v:'var',cim:'Éjfél van!',szoveg:'Ügyesen lopakodtál! Nézd a tévét.'}:{v:'mikulas',azon:'mi',gyak:fazis==='tipp'&&!opc.azonnal,max:SZ.max,n:este.j(j.k)?.n||0,figura:arckep(j.faj,j.szin)};
     const jat={sc:S.sc,cam:S.cam,get v(){return este},get fazis(){return fazis},get S(){return S},B,nezet,
       frissit(dt){if(S.cam.aspect!==arany){S.kamera();arany=S.cam.aspect}const most=performance.now();
+        // a visszaszámlálás szünetben áll (ilyenkor nincs frissit), és amíg senki nincs bent
+        if(fazis==='tipp'&&api.bent().length){hatra-=dt;mp.textContent=Math.max(1,Math.ceil(hatra));if(hatra<=0)kezd()}
         for(const p of este.k)if(p.nyom&&most-(jelT.get(p.id)||0)>1600)este.nyom(p.id,false);// elveszett telefon: megáll
         // kis lépésekben, hogy akadásnál se ugorjon senki a Mikulás szeme elé
         if(fazis==='tipp'||fazis==='megy'){for(let d=Math.min(dt,.25);d>0&&fazis!=='ejfel';d-=1/60){este.lep(Math.min(d,1/60));if(este.vege)break}esemenyek()}

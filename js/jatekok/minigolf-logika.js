@@ -6,6 +6,11 @@ export const CSAPDANEV={banan:'Banánhéj',szel:'Ventilátor',hoember:'Dühös h
 const HATOTAV={banan:1.15,szel:2.3,hoember:1.7,ugrato:1.15,mez:1.35};
 export const HARAP=3,HELYPONT=[10,8,6,5,4,3,2,2,1,1,1,1,1,1,1],CSAPDAPONT=2;
 const kor=(cx,cz,rx,rz,n,f=()=>1)=>Array.from({length:n},(_,i)=>{const a=i/n*6.28318,k=f(a);return[cx+Math.cos(a)*rx*k,cz+Math.sin(a)*rz*k]});
+// ív a0 foktól a1 fokig (a végpont nélkül, hogy a következő ívhez illeszthető legyen)
+const iv=(cx,cz,rx,rz,a0,a1,n)=>Array.from({length:n},(_,i)=>{const a=(a0+(a1-a0)*i/n)*Math.PI/180;return[+(cx+Math.cos(a)*rx).toFixed(2),+(cz+Math.sin(a)*rz).toFixed(2)]});
+// fekvő hóember: három összeérő kör; adventi koszorú: gyűrű, alul egy elválasztó fallal
+const HOEMBER=[...iv(-9.8,0,6.4,6.4,-24,-336,26),...iv(1,0,5.6,5.6,152.3,23.6,10),...iv(10.6,0,5,5,153.4,-153.4,22),...iv(1,0,5.6,5.6,-23.6,-152.3,10)];
+const KOSZORU=[...iv(0,0,16.2,8.3,92.12,447.88,44),[.6,8.29],[.6,2.89],...iv(0,0,8.6,2.9,446,94,30),[-.6,2.89],[-.6,8.29]];
 // ut: a legrövidebb út a rajttól a lyukig (a gépi játékos, a „ki áll közelebb” és a „visszafelé” irány ebből van)
 export const PALYAK=[
   {nev:'Mézeskalács kanyar',rajt:[-13.6,-4.5],lyuk:[-13.2,4.6],ut:[[-13.6,-4.5],[9.5,-4.5],[12.6,-1.6],[12.6,1.6],[9.5,4.6],[-13.2,4.6]],
@@ -18,8 +23,24 @@ export const PALYAK=[
     szel:[[-16,1.6],[-5.2,1.6],[-5.2,-5],[-2.4,-8],[16,-8],[16,-1.6],[5.2,-1.6],[5.2,5],[2.4,8],[-16,8]],lejto:[{x0:-5.2,x1:5.2,z0:-1.7,z1:1.9,gz:5.4}],kor:[{x:-8.5,z:3.3,r:.7,b:1}],szanko:[{x:8.6,z0:-6.6,z1:-3,r:1.05,w:1.25}]},
   {nev:'Karácsonyi káosz',rajt:[-13.6,0],lyuk:[13.2,0],ut:[[-13.6,0],[-8.4,2.6],[-6,5.5],[1,5.6],[7,5.4],[11.4,4],[13.2,0]],
     szel:[[-16,-5],[-13,-8.3],[13,-8.3],[16,-5],[16,5],[13,8.3],[-13,8.3],[-16,5]],jeg:[{x:6.4,z:-5.4,rx:3.2,rz:2.2}],sziget:[[[-6.6,-2.9],[-5.6,-2.9],[-5.6,2.9],[-6.6,2.9]],[[9.1,-2.1],[10,-2.1],[10,2.1],[9.1,2.1]]],
-    kor:[{x:-.6,z:0,r:2.5,b:0,fa:1},{x:-9.8,z:-5.2,r:.8,b:1},{x:-9.8,z:5.4,r:.7,b:1},{x:5.4,z:1.2,r:.7,b:1},{x:5.4,z:-1.6,r:.7,b:1}],malom:[{x:2.6,z:5.5,h:1.85,kar:4,w:1.1},{x:2.6,z:-5.5,h:1.85,kar:4,w:-1.1}]}
+    kor:[{x:-.6,z:0,r:2.5,b:0,fa:1},{x:-9.8,z:-5.2,r:.8,b:1},{x:-9.8,z:5.4,r:.7,b:1},{x:5.4,z:1.2,r:.7,b:1},{x:5.4,z:-1.6,r:.7,b:1}],malom:[{x:2.6,z:5.5,h:1.85,kar:4,w:1.1},{x:2.6,z:-5.5,h:1.85,kar:4,w:-1.1}]},
+  // a sorszám a bemondó mondatát is jelöli (palya6…), a játék sorrendjét a SORREND adja
+  {nev:'Fenyőfa-futam',rajt:[-13.4,0],lyuk:[13.4,0],ut:[[-13.4,0],[-9,0],[-6,2.8],[-2,.6],[1.5,0],[5,0],[8.5,2.2],[11.5,.6],[13.4,0]],
+    szel:[[-16,-3],[-10.4,-3],[-10.4,-8.3],[-2,-3.6],[-2,-6.8],[6,-2.8],[6,-5],[16,-1.8],[16,1.8],[6,5],[6,2.8],[-2,6.8],[-2,3.6],[-10.4,8.3],[-10.4,3],[-16,3]],
+    kor:[{x:-6,z:0,r:1.1,b:1},{x:-6,z:-4.3,r:.65,b:1},{x:1.6,z:-2.3,r:.85,b:1},{x:1.6,z:2.3,r:.85,b:1},{x:8.6,z:0,r:.8,b:1}]},
+  {nev:'Fekvő hóember',ho:1,korSzin:'#2b3350',rajt:[-12.8,0],lyuk:[13,0],ut:[[-12.8,0],[-7,0],[-3.9,0],[-2,3.3],[1,4.4],[4,3.2],[6.1,.3],[9.6,0],[13,0]],
+    szel:HOEMBER,kor:[{x:-7.6,z:-2.6,r:.75,b:1},{x:-7.6,z:2.6,r:.75,b:1},{x:9.6,z:-2.2,r:.7,b:1},{x:9.6,z:2.2,r:.7,b:1}],malom:[{x:1,z:0,h:3.5,kar:4,w:.8}]},
+  {nev:'Gumicukor-flipper',rajt:[-13,0],lyuk:[13.2,0],ut:[[-13,0],[-8,0],[-5.5,2.2],[-1,0],[1.2,0],[3.5,2.2],[6,0],[13.2,0]],
+    szel:[[-16,-5],[-13,-8],[13,-8],[16,-5],[16,5],[13,8],[-13,8],[-16,5]],
+    kor:[[-5.5,-4.4],[-5.5,0],[-5.5,4.4],[-1,-2.2],[-1,2.2],[-1,-6.4],[-1,6.4],[3.5,-4.4],[3.5,0],[3.5,4.4],[8,-2.2],[8,2.2]].map(([x,z])=>({x,z,r:.75,b:1})),malom:[{x:11.4,z:-4.6,h:2.1,kar:2,w:2.2},{x:11.4,z:4.6,h:2.1,kar:2,w:-2.2}]},
+  {nev:'Manók raktára',rajt:[-12.3,-3.6],lyuk:[12.3,-3.8],ut:[[-12.3,-3.6],[-12.3,2.2],[-9.6,4.6],[-6.6,4.4],[-4,1.6],[-4,-1.6],[-1.6,-4.4],[1.6,-4.4],[4,-1.6],[4,1.6],[6.6,4.4],[9.6,4.6],[12.3,2.2],[12.3,-3.8]],
+    szel:[[-16,-8],[-8.6,-8],[-8.6,1],[-7.4,1],[-7.4,-8],[7.4,-8],[7.4,1],[8.6,1],[8.6,-8],[16,-8],[16,8],[.6,8],[.6,-1],[-.6,-1],[-.6,8],[-16,8]],
+    lejto:[{x0:-7.4,x1:-.6,z0:-.8,z1:2.2,gz:4.8}],malom:[{x:4,z:4.6,h:2,kar:3,w:-.9}],szanko:[{x:12.3,z0:-.6,z1:2,r:1,w:1.1}]},
+  {nev:'Adventi koszorú',rajt:[-3.4,5.6],lyuk:[12.5,1.2],ut:[[-3.4,5.6],[-8,5.2],[-11.2,3.6],[-12.6,0],[-11.2,-3.6],[-7,-5.3],[0,-5.6],[7,-5.3],[11.2,-3.6],[12.5,1.2]],
+    szel:KOSZORU,jeg:[{x:-2.6,z:-5.55,rx:3.4,rz:2}],malom:[{x:-12.4,z:0,h:2.3,kar:3,w:1}],szanko:[{x:3.2,z0:-6.3,z1:-4.9,r:.85,w:1.2}]}
 ];
+// ebben a sorrendben jönnek a pályák: fokozatosan nehezedve, a végén a Karácsonyi káosz
+export const SORREND=[0,1,2,3,6,5,7,8,9,4];
 const bent=(p,x,z)=>{let b=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,c]=p[i],[d,e]=p[j];if((c>z)!==(e>z)&&x<(d-a)*(z-c)/(e-c)+a)b=!b}return b};
 const szakTav=(x,z,s)=>{const dx=s[2]-s[0],dz=s[3]-s[1],u=Math.max(0,Math.min(1,((x-s[0])*dx+(z-s[1])*dz)/(dx*dx+dz*dz||1)));return[x-s[0]-dx*u,z-s[1]-dz*u,u]};
 const hurok=l=>l.map((a,i)=>{const b=l[(i+1)%l.length];return[a[0],a[1],b[0],b[1]]});
@@ -63,7 +84,8 @@ export class Golf{
       if(b.y>0||b.vy>0){b.vy-=G*dt;b.y+=b.vy*dt;b.x+=b.vx*dt;b.z+=b.vz*dt;if(b.y<=0){b.y=0;if(!belul(p,b.x,b.z)||p.kor.some(k=>k.fa&&Math.hypot(b.x-k.x,b.z-k.z)<k.r)){this.kint(b);continue}b.vy=b.vy<-6?-b.vy*.25:0;b.vx*=.75;b.vz*=.75;this.esem.push({t:'huppan',b})}if(b.y>.7)continue}
       if(b.fuj>0){b.fuj-=dt;b.vx+=b.fx*15*dt;b.vz+=b.fz*15*dt;b.all=false}
       let lej=0;for(const l of p.lejto)if(b.x>l.x0&&b.x<l.x1&&b.z>l.z0&&b.z<l.z1){lej=1;b.vz+=l.gz*dt;if(b.all&&!b.ragadE){b.all=false;b.utT=this.t}}
-      if(!b.all||v>0){const f=(FEK+LEG*v)*(jegen(p,b.x,b.z)?JEGFEK:1)*dt,u=v>0?Math.max(0,1-f/v):0;b.vx*=u;b.vz*=u;b.x+=b.vx*dt;b.z+=b.vz*dt}
+      // a fékezés a lejtő utáni sebességgel számol: különben a dombon megállt labda nem indulna visszafelé, és beragadna
+      if(!b.all||v>0){const w=lej?Math.hypot(b.vx,b.vz):v,f=(FEK+LEG*w)*(jegen(p,b.x,b.z)?JEGFEK:1)*dt,u=w>0?Math.max(0,1-f/w):0;b.vx*=u;b.vz*=u;b.x+=b.vx*dt;b.z+=b.vz*dt}
       // lyuk: kicsit magához húzza a lassú labdát
       const hx=p.lyuk[0]-b.x,hz=p.lyuk[1]-b.z,hd=Math.hypot(hx,hz);if(hd<1.7&&v<9&&hd>.01&&(v>.05||hd<1)){b.vx+=hx/hd*9*dt;b.vz+=hz/hd*9*dt;b.all=false}
       if(hd<LYUK&&v<13&&b.y<.3){b.bent=this.sor.push(b);b.ido=this.t;b.vx=b.vz=b.vy=b.y=0;b.x=p.lyuk[0];b.z=p.lyuk[1];this.esem.push({t:'lyuk',b,hely:b.bent});continue}

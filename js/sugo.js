@@ -1,13 +1,13 @@
-// Súgó a nyilvános változathoz: hogyan kell játszani, hogyan kerül a tévére, mit csinál a telefon.
+// Súgó a nyilvános változathoz: hogyan kell játszani, hogyan kerül a tévére, mit csinál a telefon vagy a tablet.
 const TARTALOM=`<div class="lap">
 <header><h2 id="sugo-cim">Segítség</h2><button type="button" class="zar">Bezárás</button></header>
 <div class="hasabok">
 <section><h3>Így játsszatok</h3><ol>
 <li>Nyisd meg ezt az oldalt egy laptopon vagy számítógépen (Chrome vagy Edge a legjobb). Ez a játéktér.</li>
 <li>Kattints a <b>Kezdjük!</b> gombra.</li>
-<li>Mindenki beolvassa a képernyőn látható <b>QR-kódot</b> a telefonja kamerájával. Semmit nem kell letölteni.</li>
-<li>A telefonon megkeresi a keresztnevét, állatfigurát választ, és megnyomja a <b>Beszállok!</b> gombot.</li>
-<li>Válasszatok játékot a számítógépen, vagy az elsőként belépő telefonján. <b>A nagy képernyőt nézitek, a telefonnal irányítotok.</b></li>
+<li>Mindenki beolvassa a képernyőn látható <b>QR-kódot</b> a telefonja vagy tabletje kamerájával. Semmit nem kell letölteni.</li>
+<li>A telefonján vagy tabletjén megkeresi a keresztnevét, állatfigurát választ, és megnyomja a <b>Beszállok!</b> gombot.</li>
+<li>Válasszatok játékot a számítógépen, vagy az elsőként belépő telefonján vagy tabletjén. <b>A nagy képernyőt nézitek, a telefonnal vagy tablettel irányítotok.</b></li>
 <li>Az este végére ott a <b>Díjkiosztó</b>: mindenki kap egy kedves címet, aztán jön a dobogó.</li>
 </ol><p>A teendőt minden játék elmondja az elején. Legfeljebb 15 játékos.</p></section>
 <section><h3>Hogyan kerül a tévére?</h3>
@@ -19,8 +19,8 @@ const TARTALOM=`<div class="lap">
 <p>Ha a tévén nem a játék látszik: Windowson Windows billentyű + P, és a kép kettőzése; Macen a Kijelzők beállításnál a tükrözés. Ha nincs hang, a számítógép hangbeállításánál válaszd a tévét. A végén <b>F</b>: teljes képernyő.</p>
 <p>Tévé nélkül is megy: elég a számítógép képernyője.</p></section>
 <section><h3>Ha valami nem megy</h3><ul>
-<li><b>A telefon nem csatlakozik:</b> legyen internet, és a telefonok ugyanazon a wifin, mint a számítógép. Vendég- vagy munkahelyi wifi tilthatja; ilyenkor segíthet egy telefon internetmegosztása.</li>
-<li><b>Elaludt a telefon:</b> ébreszd fel, magától visszacsatlakozik.</li>
+<li><b>A telefon vagy tablet nem csatlakozik:</b> legyen internet, és a telefonok, tabletek ugyanazon a wifin, mint a számítógép. Vendég- vagy munkahelyi wifi tilthatja; ilyenkor segíthet egy telefon internetmegosztása.</li>
+<li><b>Elaludt a telefon vagy tablet:</b> ébreszd fel, magától visszacsatlakozik.</li>
 <li><b>Akadozik a kép:</b> a menüben kapcsold be a könnyű grafikát (<b>K</b>).</li>
 <li><b>Megszakadt a játék:</b> töltsd újra az oldalt, és olvassátok be újra a QR-kódot.</li></ul>
 <h3>Gombok a számítógépen</h3>

@@ -1,7 +1,7 @@
 // Léghoki: a szabályok, a korong mozgása, a sorcsere és a gépi ütők, rajzolás nélkül.
 // Asztal: x jobbra, y fölfelé; a pirosak (0) balról jobbra támadnak, a kékek (1) jobbról balra.
-export const UR=1,KR=.65,GOL=7,IDO=180,CSERE=20,EGYSZERRE=4,ARANY=1.84,SAROK=.17;
-const FELHOSSZ=[0,13.5,15.5,17.5,19.5],VMAX=[0,16,18,20,21],VMIN=4,LEP=1/240,KAPU=[0,.215,.25,.265,.285];
+export const UR=1,KR=.65,GOL=7,IDO=180,CSERE=18,EGYSZERRE=4,ARANY=1.84,SAROK=.17;
+const FELHOSSZ=[0,13.5,15.5,17.5,19.5],VMAX=[0,26,29,31,33],VMIN=4,LEP=1/240,KAPU=[0,.215,.25,.265,.285];
 const koz=(a,b,c)=>Math.max(a,Math.min(b,c)),hyp=Math.hypot;
 export const irany=cs=>cs?-1:1;
 export class Meccs{
@@ -40,8 +40,8 @@ export class Meccs{
     this.korong(h);if(this.fagy>0||this.vege)return;
     // beragadt, hosszú aranygólnál 12 mp-ig nem lett belőle gól, vagy valaki csak őrzi: újra középről, a másik csapat felé
     const T=this.tart;if(hyp(K.x-T.x,K.y-T.y)>2.6){T.x=K.x;T.y=K.y;T.t=0}else T.t+=h;const f=K.x<0?0:1;if(f!==T.f){T.f=f;T.ft=0}else T.ft+=h;T.o=(T.o||0)+h;if(T.t>2.6||T.ft>11||T.o>12&&this.t>this.ido+30){this.fele=1-f;this.kozepre(1);this.esem.push({t:'ujra'})}}
-  kozepre(ido){this.celra=null;Object.assign(this.kor,{x:0,y:0,vx:0,vy:0});this.fagy=ido;this.tart={x:0,y:0,t:0,f:0,ft:0};this.erint=[null,null]}
-  bedob(){const a=(this.rnd()-.5)*1.3,s=this.fele?1:-1;this.kor.x=this.kor.y=0;this.kor.vx=s*Math.cos(a)*5.5;this.kor.vy=Math.sin(a)*5.5;this.kor.lat=true}
+  kozepre(ido){this.celra=null;this.adogat=null;this.all5=0;Object.assign(this.kor,{x:0,y:0,vx:0,vy:0});this.fagy=ido;this.tart={x:0,y:0,t:0,f:0,ft:0};this.erint=[null,null]}
+  bedob(){const c=this.adogat;this.adogat=null;if(c!=null){Object.assign(this.kor,{x:-irany(c)*this.L*.3,y:0,vx:0,vy:0,lat:true});this.all5=5;return}const a=(this.rnd()-.5)*1.3,s=this.fele?1:-1;this.kor.x=this.kor.y=0;this.kor.vx=s*Math.cos(a)*5.5;this.kor.vy=Math.sin(a)*5.5;this.kor.lat=true}
   veg(cs){this.vege=true;this.nyertes=cs;this.esem.push({t:'vege',cs})}
   // --- ütők
   utok(h){const K=this.kor,U=this.u;this.gepek(h);
@@ -56,8 +56,10 @@ export class Meccs{
     for(let i=0;i<U.length;i++)for(let j=i+1;j<U.length;j++){const a=U[i],b=U[j];if(a.cs!==b.cs)continue;let dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy);if(d>=UR*2)continue;if(d<.01){dx=0;dy=1;d=1}const q=(UR*2-d)/2;a.x-=dx/d*q;a.y-=dy/d*q;b.x+=dx/d*q;b.y+=dy/d*q}
     for(const u of U){[u.x,u.y]=this.hatar(u.cs,u.x,u.y);const vx=(u.x-u.x0)/h,vy=(u.y-u.y0)/h;u.vx+=(vx-u.vx)*.3;u.vy+=(vy-u.vy)*.3}}
   // --- korong
-  korong(h){const K=this.kor;const mx=VMAX[this.A];let v=hyp(K.vx,K.vy);if(v>mx){K.vx*=mx/v;K.vy*=mx/v;v=mx}
-    if(v>VMIN){const q=Math.exp(-.22*h);K.vx*=q;K.vy*=q}else if(v>.05){const q=1+2.5*h;K.vx*=q;K.vy*=q}else{const a=this.rnd()*6.283;K.vx=Math.cos(a);K.vy=Math.sin(a)}
+  korong(h){const K=this.kor;
+    // amíg a kezdő hozzá nem ér, a korong áll; 5 másodperc után magától elindul felé a másik oldalra
+    let all=false;if(this.all5>0){if(K.vx||K.vy)this.all5=0;else{all=true;this.tart.t=0;this.all5-=h;if(this.all5<=0){all=false;K.vx=K.x<0?6:-6;K.vy=(this.rnd()-.5)*4}}}const mx=VMAX[this.A];let v=hyp(K.vx,K.vy);if(v>mx){K.vx*=mx/v;K.vy*=mx/v;v=mx}
+    if(all){}else if(v>VMIN){const q=Math.exp(-.08*h);K.vx*=q;K.vy*=q}else if(v>.05){const q=1+2.5*h;K.vx*=q;K.vy*=q}else{const a=this.rnd()*6.283;K.vx=Math.cos(a);K.vy=Math.sin(a)}
     K.x+=K.vx*h;K.y+=K.vy*h;
     for(let i=0;i<3;i++){let volt=false;for(const u of this.u)volt=this.utes(u)||volt;volt=this.fal()||volt;if(!volt)break}
     // A célzási segítség akkor fordít egyet a korongon, amikor az elvált az ütőtől: lassú korongnál a még lendülő ütő utolérné, és félrelökné
@@ -66,12 +68,12 @@ export class Meccs{
     for(const u of this.u){const dx=u.x-K.x,dy=u.y-K.y,d=hyp(dx,dy),R=UR+KR;if(d<R-.001&&d>.001)[u.x,u.y]=this.hatar(u.cs,K.x+dx/d*R,K.y+dy/d*R)}
     if(Math.abs(K.x)>this.L+KR*1.1)this.golLett(K.x>0?0:1)}
   utes(u){const K=this.kor,R=UR+KR;let nx=K.x-u.x,ny=K.y-u.y,d=hyp(nx,ny);if(d>=R)return false;if(d<.001){nx=irany(u.cs);ny=0;d=1}nx/=d;ny/=d;K.x=u.x+nx*R;K.y=u.y+ny*R;
-    let mx=u.vx,my=u.vy;const ml=hyp(mx,my);if(ml>19){mx*=19/ml;my*=19/ml}const r=(K.vx-mx)*nx+(K.vy-my)*ny;if(r<0){K.vx-=1.82*r*nx;K.vy-=1.82*r*ny;
+    let mx=u.vx,my=u.vy;const ml=hyp(mx,my);if(ml>30){mx*=30/ml;my*=30/ml}const r=(K.vx-mx)*nx+(K.vy-my)*ny;if(r<0){K.vx-=1.82*r*nx;K.vy-=1.82*r*ny;
       const p=u.p;if(p){this.erint[u.cs]={p,t:this.t};this.utso=u.cs;if(this.t-u.ut>.12){this.celra=p.segit&&!this.auto(p)?u:null;this.esem.push({t:'ut',id:p.id,e:Math.min(1,-r/30),x:K.x,y:K.y})}u.ut=this.t}}return true}
   // Célzási segítség: az ellenfél kapuja felé fordít egy keveset, a saját kaputól elfelé
-  cel(u){const K=this.kor,s=irany(u.cs),v=hyp(K.vx,K.vy);if(v<4)return;const a=Math.atan2(K.vy,K.vx);let b,m;if(K.vx*s>0){b=Math.atan2(koz(-this.g*.5,this.g*.5,K.y)-K.y,s*this.L-K.x);m=.2}else{b=Math.PI/2*(K.y>=0?1:-1);m=Math.abs(K.y)<this.g*1.6?.6:0}
+  cel(u){const K=this.kor,s=irany(u.cs),v=hyp(K.vx,K.vy);if(v<4)return;const a=Math.atan2(K.vy,K.vx);let b,m;if(K.vx*s>0){b=Math.atan2(koz(-this.g*.5,this.g*.5,K.y)-K.y,s*this.L-K.x);m=.3}else{b=Math.PI/2*(K.y>=0?1:-1);m=Math.abs(K.y)<this.g*1.6?.6:0}
     const d=koz(-m,m,Math.atan2(Math.sin(b-a),Math.cos(b-a)));K.vx=Math.cos(a+d)*v;K.vy=Math.sin(a+d)*v}
-  vissza(nx,ny,e=.93){const K=this.kor,r=K.vx*nx+K.vy*ny;if(r>=0)return;K.vx-=(1+e)*r*nx;K.vy-=(1+e)*r*ny;if(r<-6)this.esem.push({t:'fal',e:Math.min(1,-r/30),x:K.x,y:K.y})}
+  vissza(nx,ny,e=.96){const K=this.kor,r=K.vx*nx+K.vy*ny;if(r>=0)return;K.vx-=(1+e)*r*nx;K.vy-=(1+e)*r*ny;if(r<-6)this.esem.push({t:'fal',e:Math.min(1,-r/30),x:K.x,y:K.y})}
   fal(){const K=this.kor,{L,H,RC,g}=this,ax=Math.abs(K.x),ay=Math.abs(K.y),sx=Math.sign(K.x)||1,sy=Math.sign(K.y)||1;
     // a kapun belül: a két oldala tereli
     if(ay<g&&ax>L-KR){if(ax>=L){if(ay>g-KR){K.y=sy*(g-KR);this.vissza(0,-sy,.6);return true}return false}
@@ -79,9 +81,9 @@ export class Meccs{
     const cx=L-RC,cy=H-RC,r=RC-KR;if(ax>cx&&ay>cy){const dx=ax-cx,dy=ay-cy,d=hyp(dx,dy);if(d<=r)return false;K.x=sx*(cx+dx/d*r);K.y=sy*(cy+dy/d*r);this.vissza(-sx*dx/d,-sy*dy/d);return true}
     let v=false;if(ay>H-KR){K.y=sy*(H-KR);this.vissza(0,-sy);v=true}if(ax>L-KR){K.x=sx*(L-KR);this.vissza(-sx,0);v=true}return v}
   golLett(cs){this.all[cs]++;const e=this.erint[cs],o=this.erint[1-cs],on=!!o&&(!e||(this.utso!==cs&&this.t-e.t>4)),p=on?o.p:e?.p||null;if(p)on?p.on++:p.gol++;this.esem.push({t:'gol',cs,id:p?.id??null,on});this.fele=1-cs;this.kor.lat=false;
-    if(this.arany||this.all[cs]>=this.golCel)return this.veg(cs);if(this.ct>=CSERE*.6)this.cserel();this.kozepre(2);this.kor.lat=false}
+    if(this.arany||this.all[cs]>=this.golCel)return this.veg(cs);if(this.ct>=CSERE*.6)this.cserel();this.kozepre(2);this.kor.lat=false;this.adogat=1-cs}
   // --- gépi ütők: emberi lassúsággal látják a korongot, mellé is céloznak, és ha vezetnek, még lassulnak
-  gepek(h){const K=this.kor;for(const cs of [0,1]){const l=this.u.filter(u=>u.cs===cs&&this.auto(u.p));if(!l.length)continue;const s=irany(cs),seb=koz(5,9,7.5-(this.all[cs]-this.all[1-cs])*.6);
+  gepek(h){const K=this.kor;for(const cs of [0,1]){const l=this.u.filter(u=>u.cs===cs&&this.auto(u.p));if(!l.length)continue;const s=irany(cs),seb=koz(8,13,11-(this.all[cs]-this.all[1-cs])*.8);
       for(const u of l){u.gt-=h;if(u.gt<=0){u.gt=.16+this.rnd()*.22;u.px=K.x+K.vx*.1;u.py=K.y+K.vy*.1;u.pvx=K.vx;u.gy=(this.rnd()-.5)*1.7;u.hiba=(this.rnd()-.5)*this.g*3.2}}
       let kozel=null,kd=1e9;if(!this.fagy)for(const u of l){if(!(u.px*s<0||(u.pvx*s<-4&&u.px*s<4)))continue;const d=hyp(u.px-u.x,u.py-u.y)-(u===this.tam[cs]?1.5:0);if(d<kd){kd=d;kozel=u}}this.tam[cs]=kozel;
       for(const u of l){const q=this.hazi(cs,u.i),{px,py}=u;let v=seb*.6,cx,cy;

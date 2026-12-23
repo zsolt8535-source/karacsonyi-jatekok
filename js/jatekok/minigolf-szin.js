@@ -1,6 +1,6 @@
-// A Szabotázs minigolf tévés képe: öt pálya, a labdán egyensúlyozó figurák, a csapdák és a kamera.
+// A Szabotázs minigolf tévés képe: tíz pálya, a labdán egyensúlyozó figurák, a csapdák és a kamera.
 import * as T from '../../vendor/three.module.js';import {eg,hoeses,fenyok,haz,hegyek,nagyFa,Reszek,KONF,vel,disz,fenykorok,fuzer,egok} from '../vilag.js';import {figura,mozgat,anyag,m,hoember,egyben} from '../allatok.js';
-import {PALYAK,SUG} from './minigolf-logika.js';import {doboz,gomb,heng,csapdaAlak,rejtek,cukorbot,szanko,mezesHaz} from './minigolf-csapda.js';
+import {PALYAK,SUG} from './minigolf-logika.js';import {doboz,gomb,heng,kup,csapdaAlak,rejtek,cukorbot,szanko,mezesHaz} from './minigolf-csapda.js';
 const P0=0xe0314b,V=new T.Vector3(),TEN=new T.Vector3(),Q=new T.Quaternion(),lagy=(a,b,k,dt)=>a+(b-a)*Math.min(1,k*dt);
 const vaszonT=(w,h,f,ism=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;if(ism)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t};
 const hopihe=(g,x,y,r)=>{g.save();g.translate(x,y);for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,r);g.moveTo(0,r*.6);g.lineTo(r*.25,r*.85);g.moveTo(0,r*.6);g.lineTo(-r*.25,r*.85);g.stroke()}g.restore()};
@@ -16,14 +16,16 @@ export class Szin{
     this.gyep=new T.MeshStandardMaterial({roughness:.95,map:vaszonT(512,512,(g,w)=>{g.fillStyle='#23965a';g.fillRect(0,0,w,w);g.fillStyle='#2aa666';for(let i=0;i<4;i++)g.fillRect(i*128,0,64,w);for(let i=0;i<5000;i++){g.fillStyle=i%2?'#ffffff0b':'#0000000d';g.fillRect(Math.random()*w,Math.random()*w,2,4)}g.strokeStyle='#ffffff2e';g.lineWidth=4;for(const[x,y,r]of[[120,130,34],[380,330,42],[330,90,22],[110,400,26]])hopihe(g,x,y,r)})});this.gyep.map.repeat.set(1/9,1/9);
     this.jeg=new T.MeshStandardMaterial({roughness:.08,metalness:.15,polygonOffset:true,polygonOffsetFactor:-1,map:vaszonT(512,512,(g,w)=>{const q=g.createRadialGradient(w/2,w/2,40,w/2,w/2,w*.7);q.addColorStop(0,'#d9f3ff');q.addColorStop(1,'#8fd2f7');g.fillStyle=q;g.fillRect(0,0,w,w);g.strokeStyle='#ffffffb0';for(let i=0;i<34;i++){g.lineWidth=1+Math.random()*2;g.beginPath();const x=Math.random()*w,y=Math.random()*w;g.moveTo(x,y);g.quadraticCurveTo(x+vel(-90,90),y+vel(-60,60),x+vel(-170,170),y+vel(-120,120));g.stroke()}},false)});
     this.lejt=new T.MeshStandardMaterial({roughness:.9,polygonOffset:true,polygonOffsetFactor:-1,map:vaszonT(128,128,(g,w)=>{g.fillStyle='#177a48';g.fillRect(0,0,w,w);g.strokeStyle='#d8ffe6';g.lineWidth=15;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(34,44);g.lineTo(64,80);g.lineTo(94,44);g.stroke()})});
+    // a fekvő hóember pályája havas: jégkék alap fehér pelyhekkel
+    this.hoGyep=new T.MeshStandardMaterial({roughness:.95,map:vaszonT(512,512,(g,w)=>{g.fillStyle='#9cc2ee';g.fillRect(0,0,w,w);g.fillStyle='#a9ccf3';for(let i=0;i<4;i++)g.fillRect(i*128,0,64,w);for(let i=0;i<5000;i++){g.fillStyle=i%2?'#ffffff30':'#2a4a8014';g.fillRect(Math.random()*w,Math.random()*w,3,3)}g.strokeStyle='#ffffff90';g.lineWidth=4;for(const[x,y,r]of[[120,130,34],[380,330,42],[330,90,22],[110,400,26]])hopihe(g,x,y,r)})});this.hoGyep.map.repeat.set(1/9,1/9);
     this.palyak=PALYAK.map((p,i)=>this.palyaEpit(p,i));this.palya(0);
     // közös eszközök: célzónyíl és talpgyűrű alakja
     const ny=new T.Shape([[0,.16],[.72,.16],[.72,.42],[1,0],[.72,-.42],[.72,-.16],[0,-.16]].map(q=>new T.Vector2(...q)));this.nyilG=new T.ShapeGeometry(ny);this.nyilG.rotateX(-Math.PI/2);this.gyuruG=new T.RingGeometry(.52,.7,28);this.gyuruG.rotateX(-Math.PI/2);this.labdaG=new T.SphereGeometry(SUG,24,18);this.labdaT=vaszonT(128,64,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle='#c4c4cc';g.fillRect(0,h*.4,w,h*.2);g.fillStyle='#fff';for(let i=0;i<8;i++){g.beginPath();g.arc(8+i*16,h/2,4,0,7);g.fill()}});
     this.arny=new T.MeshBasicMaterial({color:0x0a1030,transparent:true,opacity:.4,depthWrite:false});this.korG=new T.CircleGeometry(.5,20);this.korG.rotateX(-Math.PI/2)}
   palyaEpit(p,i){const G=new T.Group(),D=new T.Group();this.sc.add(G);const o={G,p,kor:[],malom:[],szanko:[]};
     // alap: hófehér tábla mézeskalács peremmel, rajta a gyep
-    const al=new T.ExtrudeGeometry(alak(p.szel),{depth:.5,bevelEnabled:true,bevelSize:.62,bevelThickness:.08,bevelSegments:2});al.rotateX(-Math.PI/2);const a=m(al,anyag([0xb9692f,0xc22d3f,0x4f7fc9,0x8a5230,0x6a3fb0][i],{roughness:.8}),0,-.67,0,1,1,1,G);a.receiveShadow=true;
-    const sg=new T.ShapeGeometry(alak(p.szel));sg.rotateX(-Math.PI/2);const gy=m(sg,this.gyep,0,0,0,1,1,1,G);gy.castShadow=false;gy.receiveShadow=true;
+    const al=new T.ExtrudeGeometry(alak(p.szel),{depth:.5,bevelEnabled:true,bevelSize:.62,bevelThickness:.08,bevelSegments:2});al.rotateX(-Math.PI/2);const a=m(al,anyag([0xb9692f,0xc22d3f,0x4f7fc9,0x8a5230,0x6a3fb0,0x7a4a22,0x2f5fa8,0xd14f8f,0x9a6b3a,0x1e6b3e][i],{roughness:.8}),0,-.67,0,1,1,1,G);a.receiveShadow=true;
+    const sg=new T.ShapeGeometry(alak(p.szel));sg.rotateX(-Math.PI/2);const gy=m(sg,p.ho?this.hoGyep:this.gyep,0,0,0,1,1,1,G);gy.castShadow=false;gy.receiveShadow=true;
     for(const j of p.jeg){const g=new T.CircleGeometry(1,40);g.rotateX(-Math.PI/2);const q=m(g,this.jeg,j.x,.012,j.z,j.rx,1,j.rz,G);q.castShadow=false;q.receiveShadow=true;for(let k=0;k<26;k++){const b=k/26*6.283;m(gomb,0xffffff,j.x+Math.cos(b)*j.rx,0,j.z+Math.sin(b)*j.rz,vel(.35,.6),.07,vel(.3,.5),D)}}
     for(const l of p.lejto){const w=l.x1-l.x0,h=l.z1-l.z0,g=new T.PlaneGeometry(w,h);g.rotateX(-Math.PI/2);const u=g.attributes.uv;for(let k=0;k<u.count;k++)u.setXY(k,u.getX(k)*w/1.75,u.getY(k)*h/1.75);const q=m(g,this.lejt,(l.x0+l.x1)/2,.014,(l.z0+l.z1)/2,1,1,1,G);q.castShadow=false;q.receiveShadow=true}
     // cukorcsíkos perem
@@ -33,14 +35,39 @@ export class Szin{
     if(i===3)for(const[x,z]of[[-11,-4.6],[-8.6,-6.2],[11,4.4],[8.4,6]]){const h=mezesHaz(1.25,0x9a5a34);h.position.set(x,-.6,z);h.rotation.y=x<0?.5:-.5;D.add(h)}
     if(i===1)for(const s of [-1,1])for(const z of [-7.2,7.2]){const c=cukorbot(3.4,.26);c.rotation.z=Math.PI/2;c.position.set(s*10.5,-.6,z);D.add(c);const t=new T.Mesh(new T.TorusGeometry(.62,.26,8,14,Math.PI),anyag(P0));t.position.set(s*10.5+.62*s,2.8,z);D.add(t)}
     if(i===2)for(const[x,z]of[[-12,-7.6],[12.5,7.4]])for(let k=0;k<3;k++){const c=m(new T.OctahedronGeometry(1),anyag(0xbfe9ff,{roughness:.1}),x+k*1.1-1,.1+k%2*.5,z+(k%2)*.5,.55,1.3+k%2*.6,.55,D);c.rotation.y=k}
+    if(i>4)this.diszek(i,D);
     // gumicukor-pattintók, malmok, szánkó
-    const cuk=[0xff5fa2,0x3da9ff,0xffc83d,0x9b6bff,0x39c46b];p.kor.forEach((k,q)=>{const K=new T.Group();K.position.set(k.x,0,k.z);if(k.fa){const f=nagyFa();f.scale.setScalar(.42);f.children.filter(c=>c.isLight).forEach(c=>c.removeFromParent());K.add(f);m(heng,0xffffff,0,.12,0,k.r,.3,k.r,K);o.fa=f}else{m(heng,0xffffff,0,.12,0,k.r*1.06,.24,k.r*1.06,K);m(gomb,anyag(cuk[(q+i)%5],{roughness:.2}),0,.22,0,k.r,k.r*.95,k.r,K);for(let e=0;e<6;e++)m(gomb,anyag(0xffffff,{roughness:.3}),Math.cos(e*1.047)*k.r*.7,.22+k.r*.68,Math.sin(e*1.047)*k.r*.7,.1,.07,.1,K);egyben(K)}G.add(K);o.kor.push({K,k,ut:9})});
+    const cuk=[0xff5fa2,0x3da9ff,0xffc83d,0x9b6bff,0x39c46b];p.kor.forEach((k,q)=>{const K=new T.Group();K.position.set(k.x,0,k.z);if(k.fa){const f=nagyFa();f.scale.setScalar(.42);f.children.filter(c=>c.isLight).forEach(c=>c.removeFromParent());K.add(f);m(heng,0xffffff,0,.12,0,k.r,.3,k.r,K);o.fa=f}else{m(heng,0xffffff,0,.12,0,k.r*1.06,.24,k.r*1.06,K);m(gomb,anyag(p.korSzin?new T.Color(p.korSzin).getHex():cuk[(q+i)%5],{roughness:.2}),0,.22,0,k.r,k.r*.95,k.r,K);for(let e=0;e<(p.korSzin?0:6);e++)m(gomb,anyag(0xffffff,{roughness:.3}),Math.cos(e*1.047)*k.r*.7,.22+k.r*.68,Math.sin(e*1.047)*k.r*.7,.1,.07,.1,K);egyben(K)}G.add(K);o.kor.push({K,k,ut:9})});
     for(const q of p.malom){const K=new T.Group();K.position.set(q.x,.42,q.z);for(let e=0;e<q.kar;e++){const c=cukorbot(q.h,.26);c.rotation.y=-e/q.kar*6.28318;K.add(c)}m(heng,0xffc83d,0,.1,0,.62,.9,.62,K);m(gomb,P0,0,.62,0,.5,.42,.5,K);egyben(K);G.add(K);o.malom.push(K)}
     for(const q of p.szanko){const K=szanko();K.scale.setScalar(.95);G.add(K);m(doboz,0xdfeaff,q.x-.6,.02,(q.z0+q.z1)/2,.14,.03,Math.abs(q.z1-q.z0)+1.6,D);m(doboz,0xdfeaff,q.x+.6,.02,(q.z0+q.z1)/2,.14,.03,Math.abs(q.z1-q.z0)+1.6,D);o.szanko.push(K)}
     // rajtszőnyeg, lyuk, zászló
     m(heng,0xffffff,p.rajt[0],.015,p.rajt[1],2.5,.02,2.5,D);m(heng,0x1c4fa8,p.rajt[0],.02,p.rajt[1],2.3,.024,2.3,D);const[lx,lz]=p.lyuk;m(heng,0xffc83d,lx,.02,lz,1,.03,1,D);m(heng,0x0a0f24,lx,.03,lz,.78,.035,.78,D);m(heng,0xffffff,lx,1.7,lz-.72,.055,3.4,.055,D);m(gomb,0xffc83d,lx,3.45,lz-.72,.14,.14,.14,D);
     const zg=new T.PlaneGeometry(1.7,.95,10,2);zg.translate(.85,0,0);const z=m(zg,new T.MeshStandardMaterial({color:P0,roughness:.8,side:T.DoubleSide,emissive:0x5a0010}),lx+.05,2.85,lz-.72,1,1,1,G);o.zaszlo=z;o.zp=Float32Array.from(zg.attributes.position.array);
     egyben(D);G.add(D);D.children.forEach(c=>c.receiveShadow=true);G.visible=false;return o}
+  // az 5–9. pálya saját díszei (csak látvány, a labda nem ütközik velük)
+  diszek(i,D){const sz=(c,o)=>anyag(c,o),feny=c=>anyag(c,{emissive:c,emissiveIntensity:1.4}),lap=(c,x,z,w,h,fok=0)=>{const q=m(doboz,c,x,.016,z,w,.02,h,D);q.rotation.y=fok;return q};
+    if(i===5){// fenyőfa: csillag a csúcson, cserép a törzsnél, gömbök az ágak végén
+      const s=new T.Shape(Array.from({length:10},(_,k)=>{const a=k*Math.PI/5,r=k%2?.95:2.2;return new T.Vector2(Math.cos(a)*r,Math.sin(a)*r)})),g=new T.ExtrudeGeometry(s,{depth:.5,bevelEnabled:false});g.rotateX(-Math.PI/2);m(g,feny(0xffc83d),18.4,-.3,0,1,1,1,D);
+      m(doboz,0xc22d3f,-17.9,0,0,1.6,1,4.4,D);m(doboz,0xffc83d,-17.9,0,0,1.65,1.02,.7,D);
+      for(const[x,z,c]of[[-10.6,-9,0xe0314b],[-10.6,9,0x3da9ff],[-2.2,-7.6,0xffc83d],[-2.2,7.6,0x9b6bff],[6,-5.9,0x3da9ff],[6,5.9,0xe0314b]]){m(gomb,sz(c,{roughness:.15,metalness:.3}),x,0,z,.75,.75,.75,D);m(heng,0xffc83d,x,.75,z,.22,.25,.22,D)}}
+    if(i===6){// fekvő hóember: cilinder, sál, szénszáj, ágkarok
+      m(heng,0x1d2233,16.4,-.3,0,2.6,.3,2.6,D).scale.x=.5;const c=m(heng,0x1d2233,18,0,0,1.7,2.6,1.7,D);c.rotation.z=Math.PI/2;const sv=m(heng,0xe0314b,17.3,0,0,1.74,.5,1.74,D);sv.rotation.z=Math.PI/2;
+      lap(0xd8344a,6.13,0,.9,4.4);for(let k=0;k<4;k++)lap(0xffc83d,6.13,-1.5+k,.92,.22);lap(0xd8344a,5.2,2.4,2.4,.8,-.5);
+      for(let k=0;k<5;k++){const a=(k-2)*.36;m(heng,0x2b3350,11.6+Math.cos(a)*2.9,.016,Math.sin(a)*3.4,.22,.02,.22,D)}
+      for(const s of [-1,1]){const ag=(x,z,h,f)=>{const q=m(heng,0x6b4326,x,-.1,z,.2,h,.2,D);q.rotation.set(Math.PI/2,0,f)};ag(2,s*7.3,4,s*.5);ag(3.6,s*8.4,1.6,-s*.6);ag(3,s*9,1.4,s*1.2)}}
+    if(i===7){// flipper: körben égősor és gumicukrok
+      const sz2=[0xff5fa2,0x3da9ff,0xffc83d,0x39c46b,0xe0314b];for(let k=0;k<18;k++){const x=-13.6+k*1.6;for(const z of [-9.3,9.3])m(gomb,feny(sz2[k%5]),x,-.2,z,.28,.34,.28,D)}for(let k=0;k<7;k++){const z=-4.8+k*1.6;for(const x of [-17.3,17.3])m(gomb,feny(sz2[k%5]),x,-.2,z,.28,.34,.28,D)}
+      lap(0xffc83d,-9.5,0,2.2,.3);lap(0xffc83d,-8.7,-.35,1,.3,-.7);lap(0xffc83d,-8.7,.35,1,.3,.7)}
+    if(i===8){// manók raktára: ládahalmok a falakon (barna, hogy ne keveredjen a lila csapdadobozzal)
+      const lada=(x,y,z,s,f)=>{for(const[c,w,h,v]of[[0xb97a3d,1,1,1],[0x7c4a20,1.04,.14,1.04],[0x7c4a20,.14,1.04,1.04]]){const q=m(doboz,c,x,y,z,s*w,s*h,s*v,D);q.rotation.y=f}};
+      for(const[x,z0,z1]of[[-8,-7.6,.4],[0,-.4,7.6],[8,-7.6,.4]])for(let z=z0,k=0;z<=z1;z+=1.15,k++){lada(x,.3,z,.92,(k%3-1)*.12);if(k%3===1)lada(x,1,z,.6,.5)}
+      for(const[x,z]of[[-13,-9.6],[-4,-9.8],[4,-9.6],[13,-9.8]]){lada(x,0,z,1.5,.3);lada(x+1.6,-.1,z+.2,1.1,-.2);lada(x+.5,1.2,z,.9,.7)}}
+    if(i===9){// adventi koszorú: középen fenyőág és négy gyertya, a válaszfalon cukorbot
+      const g=m(heng,0x1c5c34,0,-.15,0,8,.5,2.3,D);g.receiveShadow=true;
+      for(let k=0;k<70;k++){const a=k*2.39996,r=Math.sqrt((k+.5)/70);m(gomb,[0x2a7a46,0x1f6b3b,0x359154][k%3],Math.cos(a)*r*7.6,.1+(k%4)*.04,Math.sin(a)*r*2.1,.75,.3,.55,D).rotation.y=a}
+      for(let k=0;k<4;k++){const x=-5.1+k*3.4;m(heng,0xffc83d,x,.45,0,.85,.2,.85,D);m(heng,k===2?0xd14f8f:0x7a3fd0,x,1.35,0,.5,1.7,.5,D);m(heng,0x1d2233,x,2.3,0,.05,.22,.05,D);m(kup,feny(0xffb020),x,2.68,0,.26,.62,.26,D)}
+      for(const x of [-3.4,0,3.4])for(const s of [-1,1])m(gomb,sz(0xe0314b,{roughness:.2}),x,.45,s*1.35,.34,.34,.34,D);
+      const c=cukorbot(5.2,.3);c.position.set(0,.35,3);c.rotation.y=-Math.PI/2;D.add(c)}}
   palya(i){this.palyak.forEach((o,k)=>o.G.visible=k===i);this.o=this.palyak[i];this.csapdak([])}
   // --- játékosok: díszgömb a játékos színében, rajta a figurája
   jatekosok(l){const van=new Set(l.map(j=>j.id));for(const[k,o]of this.f)if(!van.has(k)){this.sc.remove(o.K);this.f.delete(k)}

@@ -43,7 +43,7 @@ export default{azon:'leghoki',nev:'Léghoki',leiras:'Két csapat, két kapu. Hú
     function esemenyek(){let cs=false,al=false;for(const e of v.esem.splice(0)){const p=e.id!=null&&v.j(e.id),j=p&&J(p.id);
       if(e.t==='ut'){const m=performance.now();if(m-utHang>70){utHang=m;szol('hoki-koppan')}if(e.e>.35)szin.r.szor(V.set(e.x*szin.k,.5,-e.y*szin.k),6,{ero:6,fel:3,m:.2,elet:.45});if(j&&!p.gep)api.uzen(j,{rez:18})}
       if(e.t==='fal'){const m=performance.now();if(m-falHang>90){falHang=m;szol('hoki-fal')}}
-      if(e.t==='gol'){al=true;szol('hoki-gol');api.H.hang('taps');const g=e.cs?'kek-gol':'piros-gol';api.varj(500,()=>elo).then(o=>{if(o&&!api.narr(e.on?'leghoki-ongol':v&&v.all[0]===v.all[1]?'leghoki-egal':'leghoki-gol',{alap:e.on?undefined:g,fontos:true}))mond(g,'gol');if(o&&j&&!e.on&&!v.vege)api.golnev(j.nev,()=>elo&&!v.vege)});golKi(e);if(j&&!e.on)api.uzen(j,{rez:[80,50,160]})}
+      if(e.t==='gol'){al=true;szol('hoki-gol');api.H.hang('taps');const g=e.cs?'kek-gol':'piros-gol';api.varj(500,()=>elo).then(o=>{if(o&&!api.narr(e.on?'leghoki-ongol':v&&v.all[0]===v.all[1]?'leghoki-egal':'leghoki-gol',{alap:e.on?undefined:g,fontos:true}))mond(g,'gol');if(o&&j&&!e.on&&!v.vege)api.golnev(j.nev,()=>elo&&!v.vege)});golKi(e);api.visszajatszas?.({varas:450,nagy:true});if(j&&!e.on)api.uzen(j,{rez:[80,50,160]})}
       if(e.t==='be'){cs=true;api.uzen(j,{be:true,rez:[60,40,60]})}
       if(e.t==='ki'){cs=true;api.uzen(j,{be:false})}
       if(e.t==='csere'){szolt=false;api.H.hang('be');api.bemond('Csere!',1300);api.narr('leghoki-csere')}

@@ -98,13 +98,24 @@ Object.assign(N,szokeresoNezetek({el,rajzol,fejlec,be,rezeg,idozit,veg,ebren}));
 N.minigolf=minigolf({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren,lap});
 N.manocsuzli=manocsuzli({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren,lap});
 let friss=null;const vezerlo=vezeto({el,kuld,rezeg,ebren});// az elsőként belépő telefonján: játékválasztás, indítás, továbblépés
+// --- bekiabáló: csak akkor látszik, amikor épp nem te játszol (várakozol, kiestél, tippelsz)
+let bk=null;
+function bekiabalo(kell){
+  if(!kell||!en?.bk){bk?.remove();bk=null;lap.style.paddingBottom='';document.body.classList.remove('bkvan');return}
+  document.body.classList.add('bkvan');
+  if(!bk){let var_=0;const kuldd=m=>{if(Date.now()<var_)return false;var_=Date.now()+3000;kuld({t:'bk',...m});rezeg(20);bk.classList.add('var');setTimeout(()=>bk?.classList.remove('var'),3000);return true};
+    const irj=el('input',{maxLength:40,placeholder:'Írj a tévére…',autocomplete:'off',enterKeyHint:'send'});
+    bk=el('form',{id:'bk',onsubmit(e){e.preventDefault();const sz=irj.value.trim();if(sz&&kuldd({sz})){irj.value='';irj.blur()}}},el('div',{},...en.bk.map((f,n)=>el('button',{type:'button',className:f.length>3?'szo':'',textContent:f,onclick:()=>kuldd({n})}))),el('div',{},irj,el('button',{textContent:'Küldés'})));
+    document.body.append(bk)}
+  lap.style.paddingBottom=bk.offsetHeight+8+'px'}
 function uz(m){
   if(m.t==='vez'){vezerlo.uz(m);return}
   if(['valaszt','nincsgazda','masutt','kirakva'].includes(m.t))vezerlo.lathato(false);else if(m.t==='v')vezerlo.lathato(true);
   if(m.t==='kep'){kepek.set(m.k,m.u);document.querySelectorAll('img').forEach(i=>{if(i.dataset.k===m.k)i.src=m.u});return}
   if(m.t==='valaszt'){friss=null;valaszt(m);return}
   if(m.t==='te'){en=m;document.documentElement.style.setProperty('--sz',m.szin);return}
-  if(m.t==='v'){nez=m;kv=null;friss=(N[m.v]||N.var)(m)||null;return}
+  if(m.t==='v'){nez=m;kv=null;friss=(N[m.v]||N.var)(m)||null;bekiabalo(m.v==='var'||m.v==='lista'||!!m.kiut||m.v==='hogolyo'&&m.szivek===0&&!m.vendeg);return}
+  if(['valaszt','nincsgazda','masutt','kirakva'].includes(m.t))bekiabalo(false);
   if(m.t==='x'){if('pont'in m){en&&(en.pont=m.pont);const p=document.getElementById('pont');if(p)p.textContent=m.pont+' pont';if(m.plusz){const e=el('div',{className:'plusz',textContent:'+'+m.plusz+' pont'});document.body.append(e);setTimeout(()=>e.remove(),1500)}}if(m.rez)rezeg(m.rez);friss?.(m);return}
   if(m.t==='nincsgazda'){rajzol([el('p',{className:'kozep',textContent:'A tévén most nincs nyitva a játék. Amint elindul, magától kapcsolódom.'})]);return}
   if(m.t==='kivagy'){if(!masutt)kuld({t:'hello',k:tok});return}

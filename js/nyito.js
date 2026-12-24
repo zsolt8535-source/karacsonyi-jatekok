@@ -11,7 +11,7 @@ let mag=7;const vel=(a,b)=>{mag=(mag*16807)%2147483647;return a+mag/2147483647*(
 const izzoTar=new Map(),izzo=c=>{if(!izzoTar.has(c))izzoTar.set(c,new T.MeshBasicMaterial({color:c,toneMapped:false}));return izzoTar.get(c)};
 const vaszon=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
 // --- a helyszín méretei
-const TO={x:0,z:.2,a:13,b:5.4},SIN={x:0,z:-25,a:27.5,b:17.2},FAHELY={x:0,z:-19.5};
+const TO={x:0,z:.2,a:13,b:5.4},SIN={x:0,z:-26,a:24,b:18.2},FAHELY={x:0,z:-19.5};
 // A domb a falu mögött és mellett emelkedik; ugyanez a képlet a házak árnyalójában is szerepel
 const domb=(x,z)=>{const q=Math.hypot(x/1.12,z+21)-32,e=Math.min(1,Math.max(0,(8-z)/16));return q<=0?0:15*(1-Math.exp(-q*.03))*e*e*(3-2*e)};
 const DOMB=`float domb(vec2 p){float q=length(vec2(p.x/1.12,p.y+21.))-32.,e=clamp((8.-p.y)/16.,0.,1.);return q<=0.?0.:15.*(1.-exp(-q*.03))*e*e*(3.-2.*e);}`;
@@ -99,12 +99,12 @@ export class Nyito{
     const tesz=(G,x,z,ry,sk,hova)=>{G.position.set(x,domb(x,z)-.05,z);G.rotation.y=ry;G.scale.setScalar(sk);hova.add(G);G.updateMatrixWorld(true);const u=G.userData;if(u.feny){V.set(...u.feny).applyMatrix4(G.matrixWorld);fenyek.push({x:V.x,z:V.z,r:5.2*sk,c:'255,160,70',a:.62});udvar.push({x:V.x,y:V.y,z:V.z,c:0xff9a3c,s:7*sk})}if(u.kemeny){V.set(...u.kemeny).applyMatrix4(G.matrixWorld);kemenyek.push(V.clone())}};
     const SZ=[0xa8323e,0x35688f,0xc07a34,0x7b4a86,0x3f7d5a,0xb5553a,0x4a5a9a,0xb98a3a];
     // a tér körüli házak
-    [[-21,-14.5,.72,{fajta:'bolt',szin:SZ[0],sz:2,w:6.2}],[-17.5,-24,.5,{fajta:'gerenda',sz:2,w:5.8}],[-10.2,-31.5,.25,{fajta:'orom',szin:SZ[1],sz:2,w:5.6}],[10.4,-31.5,-.25,{fajta:'eresz',szin:SZ[2],sz:2,w:6.8}],[17.6,-24,-.5,{fajta:'orom',szin:SZ[4],sz:2,w:5.8}],[21,-14.5,-.72,{fajta:'bolt',szin:SZ[3],sz:2,w:6.4}]].forEach(([x,z,r,o])=>tesz(epulet(o),x,z,r,1.08,kozeli));
+    [[-23.75,-11.75,.72,{fajta:'bolt',szin:SZ[0],sz:2,w:6.2}],[-17.5,-24,.5,{fajta:'gerenda',sz:2,w:5.8}],[-10.2,-31.5,.25,{fajta:'orom',szin:SZ[1],sz:2,w:5.6}],[10.4,-31.5,-.25,{fajta:'eresz',szin:SZ[2],sz:2,w:6.8}],[17.6,-24,-.5,{fajta:'orom',szin:SZ[4],sz:2,w:5.8}],[23.75,-11.75,-.72,{fajta:'bolt',szin:SZ[3],sz:2,w:6.4}]].forEach(([x,z,r,o])=>tesz(epulet(o),x,z,r,1.08,kozeli));
     tesz(templom(),0,-34,0,1,kozeli);tesz(bode(0xd8344a),-10.6,-14.2,.42,1,kozeli);tesz(bode(0x2f7a4a),10.6,-14.2,-.42,1,kozeli);
     // domboldal: sorokban egyre feljebb, köztük fenyők
     const FT=['orom','eresz','gerenda','bolt','orom'],fenyo=[];let k=0;[[37,8.6],[46,9],[56,9.6],[67,10.5]].forEach(([r,koz],sor)=>{const n=Math.floor(PI*1.06*r/koz);for(let i=0;i<=n;i++){const a=PI*(1.03-1.06*(i+(sor%2)*.5)/n),x=Math.cos(a)*r*1.12+vel(-.8,.8),z=-21-Math.sin(a)*r+vel(-1,1);k++;if(k%5===3||sor===3&&k%2){for(let j=0;j<2;j++)fenyo.push({x:x+j*2.6-1.3,z:z+vel(-2,2),y:domb(x,z)-.2,s:vel(1,1.7),l:k%2&&!j});continue}
       tesz(epulet({fajta:FT[k*3%5],szin:SZ[k*5%8],sz:k%3?1:2,w:vel(5,6.8),d:4.6,kozel:0}),x,z,(x>0?-1:1)*Math.min(.9,Math.abs(x)/52),vel(.95,1.12),tavoli)}});
-    for(const[x,z,s2]of[[-27.5,-3,1.75],[-31,-9,2],[27.5,-3,1.75],[31.5,-9.5,2.05],[-23.5,-4.4,1.15],[23.7,-4.2,1.2],[-7,-27,1.2],[7,-27,1.15],[-14.6,-29.5,1.35],[14.8,-29.5,1.4],[-24.8,-21,1.3],[24.8,-21,1.3]])fenyo.push({x,z,y:domb(x,z)-.1,s:s2,l:1});
+    for(const[x,z,s2]of[[-27.5,-3,1.75],[-31,-9,2],[27.5,-3,1.75],[31.5,-9.5,2.05],[-23.5,-4.4,1.15],[23.7,-4.2,1.2],[-7,-27,1.2],[7,-27,1.15],[-14.6,-29.5,1.35],[14.8,-29.5,1.4]])fenyo.push({x,z,y:domb(x,z)-.1,s:s2,l:1});
     for(let i=0;i<46;i++){const a=PI*vel(.02,.98),r=vel(72,96),x=Math.cos(a)*r*1.12,z=-21-Math.sin(a)*r;fenyo.push({x,z,y:domb(x,z)-.4,s:vel(1.7,2.8),l:i%6===0})}
     this.lamp=fenyok(sc,fenyo);for(const f of fenyo)if(f.l)udvar.push({x:f.x,y:f.y+5.05*f.s,z:f.z,c:0xffcf60,s:2.6*f.s});
     // lámpaoszlopok a tó és a tér körül
@@ -118,7 +118,7 @@ export class Nyito{
     egyben(kozeli);egyben(tavoli);for(const G of[kozeli,tavoli]){sc.add(G);G.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;if(G===tavoli)o.castShadow=false;else o.receiveShadow=o.castShadow;if(!o.material.isMeshStandardMaterial)return;if(!this.falAnyag){const a=this.falAnyag=new T.MeshStandardMaterial({vertexColors:true,roughness:.82});a.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vTal;'+DOMB).replace('#include <project_vertex>','#include <project_vertex>\nvec4 vil=modelMatrix*vec4(transformed,1.);vTal=vil.y-domb(vil.xz);');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vTal;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.52,.2)*.62*exp(-max(vTal,0.)*.24);')};}o.material=this.falAnyag})}
     const sin=anyag(0xb9c4dd,{metalness:.7,roughness:.35});for(const e of[-.78,.78]){const p=[];for(let i=0;i<120;i++){const a=i/120*2*PI;p.push(new T.Vector3(SIN.x+Math.cos(a)*(SIN.a+e),.24,SIN.z+Math.sin(a)*(SIN.b+e)))}const g=new T.TubeGeometry(new T.CatmullRomCurve3(p,true),240,.08,5,true);sc.add(new T.Mesh(g,sin))}
     // a tér fölött: füzérek a fától a házakig és a lámpák között
-    const F=[];const huz=(a,b,db,be)=>F.push([a,b,db,be]);const cs={x:0,y:10.8,z:FAHELY.z+1.6};for(const[x,y,z]of[[-19.6,8.4,-11.6],[-15.6,8.6,-20.6],[-9.4,8.6,-27.6],[9.6,8.6,-27.6],[15.6,8.6,-20.6],[19.6,8.4,-11.6]])huz({...cs,x:Math.sign(x)*1.4},{x,y,z},17,1.7);
+    const F=[];const huz=(a,b,db,be)=>F.push([a,b,db,be]);const cs={x:0,y:10.8,z:FAHELY.z+1.6};for(const[x,y,z]of[[-22.35,8.4,-8.85],[-15.6,8.6,-20.6],[-9.4,8.6,-27.6],[9.6,8.6,-27.6],[15.6,8.6,-20.6],[22.35,8.4,-8.85]])huz({...cs,x:Math.sign(x)*1.4},{x,y,z},17,1.7);
     huz({x:-14.8,y:5.9,z:-5.9},{x:-7.4,y:5.9,z:-10.2},10,.9);huz({x:14.8,y:5.9,z:-5.9},{x:7.4,y:5.9,z:-10.2},10,.9);huz({x:-17.4,y:5.9,z:4.2},{x:-14.8,y:5.9,z:-5.9},11,1);huz({x:17.4,y:5.9,z:4.2},{x:14.8,y:5.9,z:-5.9},11,1);
     const pontok=F.flatMap(f=>fuzer(...f)),drot=[];for(const[a,b,,be]of F)for(let i=0;i<16;i++)for(const u of[i/16,(i+1)/16])drot.push(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u-Math.sin(u*PI)*be+.14,a.z+(b.z-a.z)*u);egok(sc,pontok,.2);const dg=new T.BufferGeometry();dg.setAttribute('position',new T.Float32BufferAttribute(drot,3));sc.add(new T.LineSegments(dg,new T.LineBasicMaterial({color:0x1b2350})));
     udvar.push(...pontok.map(o=>({...o,s:1.9})),{x:0,y:13.7,z:FAHELY.z+1,c:0xffd060,s:11},{x:0,y:5,z:FAHELY.z+5.5,c:0xff9a40,s:15});this.kor=fenykorok(sc,udvar);this.fust=fustok(sc,kemenyek.filter((_,i)=>i<6||i%3===0));
@@ -170,7 +170,7 @@ export class Nyito{
     for(const o of this.golyo){o.t+=dt;o.talalt+=dt;const ki=o.ki,u=ki.userData,H=this.golyo[1-o.i];mozgat(ki,dt,H.talalt<.8?'szomoru':H.talalt<2?'orom':'all');if(o.t>3.4){o.t-=3.4;o.volt=0}const p=o.t;if(p>=0&&p<.55&&H.talalt>1)u.kar[1].rotation.set(p<.4?-2.4*p/.4:-2.4+(p-.4)*22,0,.4);
       if(p>.45&&p<1.9){const v=(p-.45)/1.45,a=ki.position,b=o.kit.position;o.g.position.set(a.x+(b.x-a.x)*v,2.2+Math.sin(v*PI)*4.6,a.z+(b.z-a.z)*v+.6)}else{if(p>=1.9&&!o.volt){o.volt=1;o.talalt=0;this.r.szor(o.g.position,22,{ero:4,fel:4,m:.24})}o.g.position.y=-9}}
     // sétálók a fa körül
-    [['bagoly',0],['rénszarvas',2.1],['tigris',4.2]].forEach(([n,e],i)=>{const G=f[n],s=i===1?-1:1,w=s*t*.13+e;mozgat(G,dt,n==='tigris'?'integet':'all');G.position.set(FAHELY.x+Math.cos(w)*8.3,0,FAHELY.z+Math.sin(w)*7.4);G.rotation.y=Math.atan2(-s*Math.sin(w)*8.3,s*Math.cos(w)*7.4);this.lep(G,t+e,6.5);if(n!=='tigris')KAR(G,[-1.25,0,.12],[-1.25,0,-.12])});
+    [['bagoly',0],['rénszarvas',2.1],['tigris',4.2]].forEach(([n,e],i)=>{const G=f[n],s=1,w=s*t*.13+e;/* egy irányba sétálnak, így nem mennek át egymáson */mozgat(G,dt,n==='tigris'?'integet':'all');G.position.set(FAHELY.x+Math.cos(w)*8.3,0,FAHELY.z+Math.sin(w)*7.4);G.rotation.y=Math.atan2(-s*Math.sin(w)*8.3,s*Math.cos(w)*7.4);this.lep(G,t+e,6.5);if(n!=='tigris')KAR(G,[-1.25,0,.12],[-1.25,0,-.12])});
   }
   jarmuvek(dt,t,f){
     // vonat

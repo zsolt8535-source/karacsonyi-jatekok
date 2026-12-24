@@ -30,3 +30,6 @@
 .rt-urlap{display:grid;gap:10px;flex:none}.rt-be{height:58px;font-size:22px;font-weight:800}.rt-jel{font-size:18px;border-radius:12px;padding:8px 2px}.rt-jel.nem{background:#ffffff1f;padding:10px 12px}.rt-jel.kozel{background:var(--arany);color:var(--tinta);padding:10px 12px;font-weight:800}
 @media(orientation:landscape){main.fix:has(.rt-keret){display:grid;grid-template:auto auto 1fr/1fr minmax(210px,38%);gap:8px}.rt-keret{grid-row:1/4}.rt-szinek{grid-template-columns:repeat(3,1fr)}.rt-eszkoz{grid-template-columns:1fr 1fr;align-content:start}.rt-eszkoz button{height:52px}.rt-fej small{font-size:12px}.rt-fej{grid-column:2;grid-row:1}}
 @media(orientation:landscape) and (max-height:430px){.rt-szavak{grid-template-columns:repeat(3,1fr);margin-top:0;gap:10px}.rt-szo{font-size:22px}.rt-passz{grid-column:1/-1;margin-top:0;min-height:46px}.rt-urlap{grid-template-columns:1fr minmax(190px,34%)}.rt-jel{padding:4px 2px;font-size:16px}}
+
+/* a bemondó alul: fent a megfejtés betűi vannak */body:has(.r-tv) #bemondo:not(.nev){top:auto;bottom:calc(1*var(--u));max-width:calc(39*var(--u));text-wrap:balance;font-size:calc(1.7*var(--u))}
+.r-kartya:has(.r-korok){gap:calc(.8*var(--u))}.r-kartya:has(.r-korok) h2{font-size:calc(3.3*var(--u))}

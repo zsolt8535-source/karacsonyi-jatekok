@@ -1,6 +1,7 @@
 // Lassított visszajátszás: a nagy pillanat (gól, ledőlő torony, hóemberré válás) még egyszer, kis ablakban. A játék közben megy tovább.
 import {mondas} from './bekiabal.js';
-export const VISSZAJATSZOK=['leghoki','torony','hogolyo'];
+// 2026-12-24: valaki kérésére kikapcsolva (a kis ablak eltakarta a játék folytatását). Visszakapcsolás: ['leghoki','torony','hogolyo'].
+export const VISSZAJATSZOK=[];
 const UTEM=66,DB=30,LASSU=2.5;// kb. 2 másodperc a múltból, 5 másodperc alatt lejátszva
 let kockak=[],utolso=0,idok=[],doboz=null,sorszam=0;
 const stilus=document.createElement('style');stilus.textContent=`#vissza{position:fixed;z-index:55;pointer-events:none;border:.5vmin solid #ffc83d;border-radius:1.6vmin;overflow:hidden;background:#0d1b45;box-shadow:0 1vmin 3vmin #000a;animation:vi-be .25s ease-out}
@@ -12,7 +13,7 @@ export function rogzit(vaszon){const most=performance.now();if(most-utolso<UTEM)
   const c=kockak.length>=DB?kockak.shift():document.createElement('canvas'),sz=480,m=Math.round(sz*vaszon.height/vaszon.width)||270;if(c.width!==sz||c.height!==m){c.width=sz;c.height=m}c.getContext('2d').drawImage(vaszon,0,0,sz,m);kockak.push(c)}
 export function visszaTorol(){sorszam++;idok.forEach(clearTimeout);idok=[];doboz?.remove();doboz=null;kockak=[]}
 export function visszajatszas({varas=600,nagy=false}={}){
-  if(doboz||idok.length)return;// egyszerre egy
+  if(!VISSZAJATSZOK.length||doboz||idok.length)return;// kikapcsolva, vagy már megy egy
   const n=sorszam;idok.push(setTimeout(()=>{const k=kockak.slice();kockak=[];if(k.length<8){idok=[];return}
     const v=document.createElement('canvas');v.width=k[0].width;v.height=k[0].height;const g=v.getContext('2d');g.drawImage(k[0],0,0);
     doboz=document.createElement('div');doboz.id='vissza';doboz.className=nagy?'nagy':'kicsi';doboz.append(v,Object.assign(document.createElement('b'),{textContent:'⏪ Visszajátszás'}));document.body.append(doboz);

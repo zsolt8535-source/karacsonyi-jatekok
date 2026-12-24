@@ -22,7 +22,7 @@ export class Szinpad{
   // A játékosok elhelyezése: legfeljebb két sorban, középre rendezve
   frissitJatekosok(js,szel=this.szel||17,tol=0){this.szel=szel;const van=new Set(js.map(j=>j.k));for(const[k,o]of this.f)if(!van.has(k)){this.r.szor(o.G.position,14);this.sc.remove(o.G,o.talp);this.f.delete(k)}
     const n=js.length,elol=n<=8?n:Math.ceil(n/2);js.forEach((j,i)=>{let o=this.f.get(j.k);const kulcs=j.faj+j.szin;if(!o||o.kulcs!==kulcs){if(o)this.sc.remove(o.G,o.talp);const G=figura(j.faj,j.szin),u=G.userData;egyben(G,[u.test,u.fej,...u.kar,...u.lab,...u.szem,...(u.farok?[u.farok]:[])],kulcs);const talp=new T.Group();m(doboz,0xf8fbff,0,.5,0,2.1,1,2.1,talp);m(doboz,anyag(j.szin),0,.5,0,2.16,.22,2.16,talp);talp.visible=false;this.sc.add(G,talp);o={G,talp,kulcs,y:9,vy:0,mod:'all',mt:0,oszl:0,cel:0,uj:1};this.f.set(j.k,o);G.position.set(0,9,0)}
-      const hatul=i>=elol,db=hatul?n-elol:elol,ii=hatul?i-elol:i,koz=Math.min(3.1,szel/Math.max(1,db-1||1));o.x=(ii-(db-1)/2)*koz+tol;o.z=hatul?-2.6:2.2;o.lep=hatul?1.9:0;o.ry=-o.x*.028;if(o.uj){o.G.position.x=o.x;o.G.position.z=o.z}o.el=j.el})}
+      const hatul=i>=elol,db=hatul?n-elol:elol,ii=hatul?i-elol:i,koz=Math.min(3.1,szel/Math.max(1,db-1||1));o.x=(ii-(db-1)/2)*koz+tol+(n>8&&n===elol*2?(hatul?koz/4:-koz/4):0);/* két egyforma sor fél lépéssel eltolva: a hátsók arca az elöl állók között látszik */o.z=hatul?-2.6:2.2;o.lep=hatul?1.9:0;o.ry=-o.x*.028;if(o.uj){o.G.position.x=o.x;o.G.position.z=o.z}o.el=j.el})}
   mod(k,mod,ido=1.6){const o=this.f.get(k);if(o){o.mod=mod;o.mt=ido}}
   ugras(k){const o=this.f.get(k);if(o&&o.y<.1){o.vy=9;o.mod='orom';o.mt=1}}
   // szívecske vagy füstfelhő: db darab, egymás után indulnak a figurától, felfelé lebegnek és elhalványulnak

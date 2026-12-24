@@ -1,24 +1,9 @@
-/* Az új játékválasztó („mozi”): középen nagy vetítővászon arany keretben, alatta a játékok kártyái. Csak akkor él, ha a js/mozi.js a body-ra teszi a .mozi osztályt;
+/* A játékválasztó menü: alul a játékok kis kártyái, felettük szabadon a figurák. Csak akkor él, ha a js/mozi.js a body-ra teszi a .mozi osztályt;
    a címsorba írt ?regimenu a régi menüt adja vissza. A tv.css és a nyito.css után töltődik be. */
 body.mozi #menu header{top:calc(1.1*var(--u))}body.mozi #menu h1{font-size:calc(3.5*var(--u))}
 body.mozi #leiras{display:none}
-/* a falu visszafogva: fent finoman életlen és tónusozott, lent (ahol a figurák állnak) éles */
-#mozifatyol{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#141c6e99,#2a1c7a66 38%,#3a2a8a22 52%,#0000 58%,#0000 72%,#1a1c6e88 100%);backdrop-filter:blur(calc(.22*var(--u))) saturate(.8);-webkit-mask-image:linear-gradient(#000 50%,#0000 57%,#0000 72%,#000 80%);mask-image:linear-gradient(#000 50%,#0000 57%,#0000 72%,#000 80%)}
-#mozifatyol::after{content:"";position:absolute;inset:0}
-body.mozi.konnyu #mozifatyol{backdrop-filter:none}
-/* a vászon */
-#mozi{position:fixed;left:calc(50vw - 21*var(--u));top:calc(6.6*var(--u));width:calc(42*var(--u));height:calc(23.6*var(--u));border-radius:calc(1*var(--u));background:#0a1030;
-  box-shadow:0 0 0 calc(.28*var(--u)) #fff3c4,0 0 0 calc(1.5*var(--u)) #e9a91c,0 0 0 calc(1.78*var(--u)) #8a5a08,0 0 calc(5*var(--u)) calc(1.6*var(--u)) #ffc64a99,0 calc(1.6*var(--u)) calc(3*var(--u)) calc(1.2*var(--u)) #0009;pointer-events:none}
-#mozi canvas,#mozi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}#mozi canvas{visibility:hidden}#mozi.megy canvas{visibility:visible}
-#mozi .felirat{position:absolute;left:0;right:0;bottom:0;padding:calc(5*var(--u)) calc(1.6*var(--u)) calc(1.1*var(--u));border-radius:0 0 calc(1*var(--u)) calc(1*var(--u));background:linear-gradient(#0a103000,#0a1030d9 55%,#0a1030f2);display:grid;grid-template-columns:1fr auto;column-gap:calc(1*var(--u));align-items:end;text-align:left}
-#mozi .felirat small{grid-column:1/-1;justify-self:start;font-size:calc(1*var(--u));font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta);background:var(--k,#ffc64a);border-radius:9em;padding:.1em .9em;margin-bottom:.35em}
-#mozi .felirat b{grid-column:1/-1;font-size:calc(3.2*var(--u));font-weight:900;line-height:1.02;color:#fff;text-shadow:0 .06em 0 var(--piros),0 .12em .3em #000c}
-#mozi .felirat span{font-size:calc(1.42*var(--u));font-weight:700;line-height:1.2;color:#fff;text-wrap:balance;margin-top:.3em}
-#mozi .felirat em{font-style:normal;font-weight:900;font-size:calc(1.2*var(--u));color:var(--tinta);background:var(--arany);border-radius:9em;padding:.2em .9em;white-space:nowrap}#mozi .felirat em:empty{display:none}#mozi .felirat em.baj{background:var(--piros);color:#fff}
-#mozi .izzo{position:absolute;width:calc(.62*var(--u));height:calc(.62*var(--u));margin:calc(-.31*var(--u));border-radius:50%;background:#fff8d8;box-shadow:0 0 calc(.5*var(--u)) calc(.12*var(--u)) #fff1a8,0 0 calc(1.1*var(--u)) #ffb300;animation:izzo 1.2s linear infinite}
-@keyframes izzo{0%,34%{opacity:1;transform:scale(1.15)}35%,100%{opacity:.32;transform:scale(.8)}}
-#mozi.valt .felirat b,#mozi.valt .felirat span{animation:mozivalt .35s cubic-bezier(.2,1.5,.5,1)}@keyframes mozivalt{from{transform:translateY(.5em);opacity:0}}
-body.mozi.konnyu #mozi .izzo,body.mozi.konnyu #mozi.valt .felirat *{animation:none}
+/* a cím mögött és a kártyák alatt egy kicsit sötétebb, hogy olvasható legyen; középen a falu és a figurák szabadon látszanak */
+#mozifatyol{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#141c6e88,#141c6e00 20%,#1a1c6e00 72%,#1a1c6e88 100%)}
 /* a kártyák */
 body.mozi #jatekok{bottom:calc(3.3*var(--u));flex-direction:column;align-items:center;gap:calc(.65*var(--u))}
 body.mozi .csoport{gap:calc(.5*var(--u));--k:#49c6ff}body.mozi .csoport+.csoport{--k:#ff7ad1}
@@ -27,19 +12,18 @@ body.mozi .jatek{width:calc(9.1*var(--u));padding:0;gap:0;display:block;backgrou
 body.mozi .jatek.gyerek{--k:#5be38c;background:#0d1b45}
 body.mozi .jatek .elonezet{border-radius:calc(.8*var(--u));aspect-ratio:16/9.6}
 body.mozi .jatek b{position:absolute;left:0;right:0;bottom:0;min-height:0;display:block;padding:1.3em .3em .28em;font-size:calc(1*var(--u));line-height:1.05;border-radius:0 0 calc(.8*var(--u)) calc(.8*var(--u));background:linear-gradient(#0d1b4500,#0d1b45e6 48%);text-shadow:0 .08em .2em #000}
-body.mozi .jatek em{left:calc(.3*var(--u));right:auto;top:calc(.3*var(--u));aspect-ratio:auto;display:block;background:#d8344a;border-radius:9em;padding:.05em .6em;font-size:calc(.72*var(--u))}body.mozi .jatek em[hidden]{display:none}
+body.mozi .jatek em{position:absolute;z-index:1;color:#fff;left:calc(.3*var(--u));right:auto;top:calc(.3*var(--u));aspect-ratio:auto;display:block;background:#d8344a;border-radius:9em;padding:.05em .6em;font-size:calc(.72*var(--u))}body.mozi .jatek em[hidden]{display:none}
 body.mozi .jatek.gyerek small{left:auto;right:calc(.3*var(--u));top:calc(.3*var(--u));bottom:auto;transform:none;background:#2fbf6b;font-size:calc(.72*var(--u));line-height:1.5;padding:0 .6em}
 body.mozi .jatek.keves .elonezet{filter:saturate(.45) brightness(.8)}
-body.mozi .jatek.v{transform:translateY(calc(-.9*var(--u))) scale(1.2);outline:none;z-index:3;box-shadow:0 0 0 calc(.3*var(--u)) #ffd75a,0 0 calc(2.2*var(--u)) calc(.5*var(--u)) #ffc64acc,0 calc(.34*var(--u)) 0 #b9852a,0 1.2em 1.8em #000a;animation:ragyog 1.6s ease-in-out infinite}
+body.mozi .jatek.v{transform:translateY(calc(-.25*var(--u))) scale(1.07);outline:none;z-index:3;box-shadow:0 0 0 calc(.3*var(--u)) #ffd75a,0 0 calc(2.2*var(--u)) calc(.5*var(--u)) #ffc64acc,0 calc(.34*var(--u)) 0 #b9852a,0 1.2em 1.8em #000a;animation:ragyog 1.6s ease-in-out infinite}
 @keyframes ragyog{50%{box-shadow:0 0 0 calc(.3*var(--u)) #fff3c4,0 0 calc(3.2*var(--u)) calc(.9*var(--u)) #ffd75aee,0 calc(.34*var(--u)) 0 #b9852a,0 1.2em 1.8em #000a}}
-body.mozi #b-dij{width:calc(18.7*var(--u));border-radius:calc(.8*var(--u));background:linear-gradient(135deg,#ffe07a,#ffb82e 60%,#e9951c);box-shadow:0 0 0 calc(.16*var(--u)) #fff3c4,0 calc(.34*var(--u)) 0 #8a5a08,0 .9em 1.4em #0009}
-body.mozi #b-dij i{all:unset;grid-row:1/-1;align-self:center;font-size:calc(3.2*var(--u));line-height:1;width:auto;background:none;box-shadow:none}body.mozi #b-dij b{font-size:calc(1.6*var(--u))}body.mozi #b-dij span{font-size:calc(1*var(--u))}
+body.mozi #b-dij{width:calc(9.1*var(--u));flex:none;padding:0 0 calc(.3*var(--u));grid-template:1fr auto/1fr;justify-items:center;row-gap:0;border-radius:calc(.8*var(--u));background:linear-gradient(135deg,#ffe07a,#ffb82e 60%,#e9951c);box-shadow:0 0 0 calc(.16*var(--u)) #fff3c4,0 calc(.34*var(--u)) 0 #8a5a08,0 .9em 1.4em #0009}
+body.mozi #b-dij i{all:unset;grid-area:auto;align-self:center;font-size:calc(2.1*var(--u));line-height:1.1}body.mozi #b-dij b{font-size:calc(1.3*var(--u));text-align:center}body.mozi #b-dij span{display:none}
 body.mozi.konnyu .jatek.v{animation:none}
-/* ponttábla: sok játékosnál is a vászon mellett marad */
+/* ponttábla: sok játékosnál is a figurák mellett marad */
 body.mozi #tabla:has(li:nth-child(9)){width:calc(23*var(--u));padding:calc(.8*var(--u))}
 body.mozi #sorok:has(li:nth-child(9)){column-gap:calc(.8*var(--u))}body.mozi #sorok:has(li:nth-child(9)) li{font-size:calc(1.05*var(--u));height:calc(2*var(--u));gap:calc(.35*var(--u));grid-template-columns:calc(1.8*var(--u)) minmax(0,1fr) auto auto}
 /* beérkezés a „Kezdjük!” után */
-body.mozi.erkezik #mozi{animation:mozibe .9s cubic-bezier(.2,1.25,.4,1) both}@keyframes mozibe{from{transform:translateY(-120%) rotate(-4deg) scale(.7);opacity:0}}
 body.mozi.erkezik .jatek,body.mozi.erkezik #b-dij,body.mozi.erkezik .csoport i{animation:kartyabe .6s cubic-bezier(.2,1.5,.45,1) both;animation-delay:calc(.55s + var(--i,0)*.07s)}@keyframes kartyabe{from{transform:translateY(60vh) rotate(14deg) scale(.5);opacity:0}}
 body.mozi.erkezik .jatek.v{animation:kartyabe .6s cubic-bezier(.2,1.5,.45,1) both;animation-delay:.55s}
 #mozikonfetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}

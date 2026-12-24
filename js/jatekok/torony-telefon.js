@@ -20,4 +20,4 @@ export default ({el,fejlec,rajzol,be,rezeg,idozit,veg,ebren})=>v=>{
   // Visszaszámláló karika, és biztosíték: ha elveszne a tévé válasza, a gomb magától újra él
   idozit(()=>{const m=performance.now();if(szurke&&m>szurke&&!kiut)kesz(0);if(hat){const h=hat-m;gomb.style.setProperty('--h',Math.max(0,h/hossz).toFixed(3));gomb.classList.toggle('siess',h<3000);also.textContent=h<3000?(h>0?`magától leesik: ${Math.ceil(h/1000)}`:'leesik!'):''}},100);
   const villan=c=>{document.body.animate([{boxShadow:`inset 0 0 0 100vmax ${c}`},{boxShadow:'inset 0 0 0 100vmax transparent'}],{duration:420})};
-  return m=>{if('ora'in m)orat(m);if('db'in m)dbir(m.db,m.sor??'');if('kesz'in m&&!kiut)kesz(m.kesz);if(m.esik&&!kiut)varj();if(m.tok)villan('#ffc83dcc')}};
+  return m=>{if('ora'in m)orat(m);if('db'in m)dbir(m.db,m.sor??'');if('kesz'in m&&!kiut){if(sor.textContent==='Mindjárt kezdődik!')sor.textContent='';kesz(m.kesz)}if(m.esik&&!kiut)varj();if(m.tok)villan('#ffc83dcc')}};

@@ -48,7 +48,7 @@ export class Palya{
       if(u.ember)mozgat(u.f,dt,un?'orom':a.hatra?'szomoru':'vezet')}
     for(const a of this.szurk)if(a.visible)mozgat(a,dt,this.unnep?'orom':'all');if(this.unnep&&Math.random()<dt*3.2)this.konfetti(vel(-24,24),24);
     const eg=[0xff4a4a,0xffc83d,0x4affa0,0x4ab8ff,0xff7ae0];eg.forEach((c,j)=>egoAnyag(c).color.set(c).multiplyScalar(.55+.6*(Math.sin(t*4+j*1.5)>-.1)));
-    const c=this.cam;c.position.set(Math.sin(t*.13)*.8,21,50);c.lookAt(0,9.2,0);this.eg.frissit(t,c);this.ho(t,c.position);this.lamp(t);this.kor(t);this.fa.userData.frissit(t);this.r.frissit(dt)}
+    const c=this.cam;const k=Math.max(1,1.7778/c.aspect);c.position.set(Math.sin(t*.13)*.8,9.2+11.8*k,50*k);c.lookAt(0,9.2,0);this.eg.frissit(t,c);this.ho(t,c.position);this.lamp(t);this.kor(t);this.fa.userData.frissit(t);this.r.frissit(dt)}
   konfetti(x,db){this.r.szor({x,y:9,z:vel(-3,3)},db,{szin:KONF,ero:6,m:.3,elet:2.6,fel:5,lap:1,szorodas:2})}
 }
 const koszoru=new T.TorusGeometry(.33,.12,8,18),ea=new Map(),egoAnyag=c=>{if(!ea.has(c))ea.set(c,new T.MeshBasicMaterial({color:c,toneMapped:false}));return ea.get(c)};

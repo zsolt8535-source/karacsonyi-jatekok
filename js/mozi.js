@@ -1,30 +1,22 @@
-// Az új játékválasztó („mozi”): nagy vetítővászon a kijelölt játék videójával, futó izzókkal; magától lapoz, ha senki nem nyúl semmihez.
-// Önálló kiegészítő: a gazda.js-hez nem nyúl. A kijelölést a kártyák .v osztályából olvassa, lapozni a jobbra nyíl lenyomásának utánzásával lapoz
-// (így az Enter és a telefon is azt indítja, ami a vásznon látszik). A címsorba írt ?regimenu a régi menüt adja.
+// A játékválasztó menü kiegészítője: a játékok kis kártyái alul, felettük nagyban a belépett figurák. (2026-12-24-én valaki kérésére kikerült
+// a középső nagy vetítővászon és az önálló lapozás: „elég a lenti kicsik”, „jobban látszódjanak a figurák”.)
+// Önálló kiegészítő: a gazda.js-hez nem nyúl. A címsorba írt ?regimenu a régi menüt adja.
 const REGI=new URLSearchParams(location.search).has('regimenu'),$=id=>document.getElementById(id),el=(t,o={},...gy)=>{const e=Object.assign(document.createElement(t),o);e.append(...gy.filter(Boolean));return e};
-const LAPOZ=9000,NEZ_CY=6.3,NEZ_Y=9.5;// ennyi tétlenség után lép a következő játékra (ms)
-let erkezes=null,varErk=false;// a „Kezdjük!” figyelése rögtön indul, akkor is, ha a vászon még nem épült fel
+let erkezes=null,varErk=false;// a „Kezdjük!” figyelése rögtön indul, akkor is, ha a menü még nem épült fel
 if(!REGI){document.body.classList.add('mozi');new MutationObserver((_,o)=>{if(!$('kezdo')){o.disconnect();erkezes?erkezes():varErk=true}}).observe(document.body,{childList:true});const var_=setInterval(()=>{if(window.__kupa&&$('jatekok')?.querySelector('.jatek')){clearInterval(var_);epit()}},200)}
 
-function epit(){const K=window.__kupa,menu=$('menu'),v=el('canvas',{width:960,height:540}),kep=el('img',{alt:''}),kat=el('small'),nev=el('b'),leir=el('span'),db=el('em'),rajz=v.getContext('2d',{alpha:false});
-  const mozi=el('div',{id:'mozi'},kep,v,el('div',{className:'felirat'},kat,nev,leir,db));menu.prepend(el('div',{id:'mozifatyol'}),mozi);
-  // futó izzók a keret közepén, körben
-  {const W=42,Hh=23.6,t=.9,l=[];for(let x=-t;x<=W+t+.01;x+=(W+2*t)/26)l.push([x,-t]);for(let y=-t+(Hh+2*t)/15;y<Hh+t-.01;y+=(Hh+2*t)/15)l.push([W+t,y]);for(let x=W+t;x>=-t-.01;x-=(W+2*t)/26)l.push([x,Hh+t]);for(let y=Hh+t-(Hh+2*t)/15;y>-t+.01;y-=(Hh+2*t)/15)l.push([-t,y]);
-    l.forEach(([x,y],i)=>mozi.append(el('i',{className:'izzo',style:`left:calc(${x.toFixed(2)}*var(--u));top:calc(${y.toFixed(2)}*var(--u));animation-delay:${(-(i%6)*.2).toFixed(2)}s`})))}
+// Honnan nézzen a kamera ennyi figuránál: minél kevesebben vannak, annál közelebbről, de a szélső se kerüljön a ponttábla vagy a QR-kód alá.
+// A talpuk a képernyő LAB részénél van (fentről mérve), épp a kártyák fölött.
+const LAB=.67,TAV=n=>n<=3?17:n===4?18.5:n===5?23:n===6?27.5:n<=8?30:31.5;
+export function nezet(n,arany,fel=Math.tan(38.5*Math.PI/360)){const tav=TAV(n)*Math.max(1,1.7778/arany),z=tav+2.2,y=tav*.25,szog=Math.atan(y/tav)-Math.atan((2*LAB-1)*fel);return{x:0,y,z,cx:0,cy:y-Math.tan(szog)*(z+2),cz:-2}}
+
+function epit(){const K=window.__kupa,menu=$('menu');menu.prepend(el('div',{id:'mozifatyol'}));
   [...document.querySelectorAll('#jatekok .jatek,#b-dij')].forEach((k,i)=>k.style.setProperty('--i',i));
-  const konnyu=()=>K.api.konnyu,lathato=()=>!menu.hidden&&!K.jatek&&!document.getElementById('kezdo');let most=-1,utolso=performance.now(),sajat=false;
-  const mutat=()=>{const i=K.kartyak.findIndex(x=>x.k.classList.contains('v'));document.body.classList.toggle('konnyu',konnyu());if(i<0)return;const x=K.kartyak[i],L=$('leiras'),keves=x.k.classList.contains('keves');
-    const sz=keves?x.em.textContent:(L.querySelector('em')?.textContent||'');if(db.textContent!==sz)db.textContent=sz;db.classList.toggle('baj',keves);if(i===most)return;
-    if(!sajat)utolso=performance.now();sajat=false;most=i;kep.src=x.ut+'.jpg';mozi.classList.remove('megy');nev.textContent=x.g.nev;leir.textContent=x.g.leiras;const cs=x.k.closest('.csoport');kat.textContent=x.k.classList.contains('gyerek')?'Kicsiknek is':cs?.querySelector('i')?.textContent||'';kat.style.setProperty('--k',x.k.classList.contains('gyerek')?'#5be38c':cs?.nextElementSibling?'#49c6ff':'#ff7ad1');
-    mozi.classList.remove('valt');void mozi.offsetWidth;mozi.classList.add('valt')};
-  new MutationObserver(mutat).observe($('jatekok'),{subtree:true,attributes:true,attributeFilter:['class']});new MutationObserver(mutat).observe($('leiras'),{childList:true,subtree:true});mutat();
-  for(const e of['pointermove','pointerdown','keydown','wheel','touchstart'])addEventListener(e,ev=>{if(ev.isTrusted!==false)utolso=performance.now()},{passive:true,capture:true});
-  // a kijelölt játék videója a nagy vásznon (a kártya már betöltött videójából), és a magától lapozás
-  const kocka=m=>{requestAnimationFrame(kocka);if(!lathato()){utolso=m;return}if(K.szin.nezet.cy!==NEZ_CY){K.szin.nezet.cy=NEZ_CY;K.szin.nezet.y=NEZ_Y}/* a kamera feljebb néz: a belépett figurák a vászon és a kártyák közé kerülnek */const x=K.kartyak[most],f=x?.film;
-    if(!konnyu()&&f&&f.readyState>=2&&f.currentTime>0){rajz.drawImage(f,0,0,960,540);mozi.classList.add('megy')}else if(konnyu()||!f)mozi.classList.remove('megy');
-    if(m-utolso>LAPOZ&&!document.querySelector('#eredmeny:not([hidden]),#ismerteto:not([hidden])')){utolso=m;sajat=true;dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}))}};requestAnimationFrame(kocka);
+  const lathato=()=>!menu.hidden&&!K.jatek&&!$('kezdo');let kulcs='',regi=null;
+  const kocka=()=>{requestAnimationFrame(kocka);if(!lathato()){kulcs='';return}document.body.classList.toggle('konnyu',!!K.api.konnyu);
+    const n=K.szin.f.size,a=innerWidth/innerHeight,k=n+'/'+a.toFixed(3);if(k!==kulcs||K.szin.nezet!==regi){kulcs=k;regi=K.szin.nezet=nezet(n,a,Math.tan(K.szin.cam.fov*Math.PI/360))}};requestAnimationFrame(kocka);
   // beérkezés: amikor a „Kezdjük!” eltünteti a nyitóképet
-  const erk=()=>{document.body.classList.add('erkezik');setTimeout(()=>document.body.classList.remove('erkezik'),2600);utolso=performance.now();if(!konnyu())konfetti()};
+  const erk=()=>{document.body.classList.add('erkezik');setTimeout(()=>document.body.classList.remove('erkezik'),2600);if(!K.api.konnyu)konfetti()};
   erkezes=erk;if(varErk){varErk=false;erk()}}
 
 function konfetti(){const c=el('canvas',{id:'mozikonfetti',width:innerWidth,height:innerHeight}),g=c.getContext('2d'),W=c.width,H=c.height,S=['#ffc64a','#ff4d6d','#49c6ff','#5be38c','#ff7ad1','#ffffff'],N=190,P=[];document.body.append(c);

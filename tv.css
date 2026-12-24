@@ -33,7 +33,7 @@ h1{font-weight:900;font-size:calc(4.4*var(--u));line-height:1.05;letter-spacing:
 .ketto .sor{font-size:calc(1.35*var(--u));grid-template-columns:1.6em calc(2.5*var(--u)) 1fr auto auto}
 .gombok{display:flex;justify-content:center;gap:calc(1.2*var(--u));margin-top:calc(1.6*var(--u))}.gombok button{background:#1a25501f;padding:.55em 1.3em;font-size:calc(1.6*var(--u));font-weight:800}.gombok button.fo{background:var(--piros);color:#fff;box-shadow:0 .25em 0 #93192b}.megj{text-align:center;font-weight:700;margin-top:calc(.9*var(--u))}
 #szunetjel{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#0d1b45b0;z-index:20}#szunetjel b{font-size:calc(9*var(--u));font-weight:900}#szunetjel span{font-size:calc(1.8*var(--u))}
-#uzenet{position:fixed;left:50%;top:calc(1*var(--u));transform:translateX(-50%);background:#fff;color:#a01328;padding:.5em 1.2em;border-radius:1em;font-size:calc(1.4*var(--u));z-index:40}
+#uzenet{position:fixed;left:50%;top:calc(1*var(--u));transform:translateX(-50%);background:#fff;color:#a01328;padding:.5em 1.2em;border-radius:1em;font-size:calc(1.4*var(--u));z-index:40;width:max-content;max-width:calc(42*var(--u));text-align:center;text-wrap:balance}
 #kezdo{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:calc(2.4*var(--u));background:radial-gradient(circle at 50% 40%,#1c338033,#0d1b45e6);z-index:50}#kezdo h1{font-size:calc(7*var(--u))}#kezdo button{background:var(--piros);padding:.5em 1.6em;font-size:calc(3.4*var(--u));font-weight:900;border-radius:9em;box-shadow:0 .18em 0 #93192b}#kezdo button:disabled{opacity:.6;cursor:default}#b-konnyu{position:fixed;left:calc(2*var(--u));bottom:calc(1*var(--u));background:#0d1b45cc;padding:.35em .8em;font-size:calc(1*var(--u));opacity:.75}#b-konnyu:hover{opacity:1}#b-konnyu.be{opacity:1;background:var(--arany);color:var(--tinta)}
 #utem{position:fixed;left:50%;top:calc(9*var(--u));transform:translateX(-50%);width:calc(48*var(--u));background:#fff;color:#a01328;border-radius:calc(1.2*var(--u));padding:.6em 1em;font-size:calc(1.35*var(--u));text-align:center}
 #kezdo p{font-size:calc(1.3*var(--u));opacity:.85}
@@ -43,7 +43,7 @@ h1{font-weight:900;font-size:calc(4.4*var(--u));line-height:1.05;letter-spacing:
 .kerdes{position:absolute;left:50%;top:calc(2.2*var(--u));transform:translateX(-50%);width:max-content;max-width:84vw;background:var(--krem);color:var(--tinta);border-radius:calc(1.6*var(--u));padding:.5em 1.1em;font-size:calc(3.6*var(--u));line-height:1.12;font-weight:900;text-align:center;text-wrap:balance;box-shadow:0 .4em 1.4em #0008}
 .kerdes.hosszu{font-size:calc(3*var(--u))}
 .kerdes small{display:block;font-size:.5em;font-weight:700;margin-bottom:.2em;opacity:.8}
-.alul{position:absolute;left:50%;bottom:calc(1.4*var(--u));transform:translateX(-50%);display:flex;gap:calc(1.2*var(--u));align-items:center;background:#0d1b45d9;border-radius:9em;padding:.35em 1.2em;font-size:calc(1.7*var(--u));font-weight:800;white-space:nowrap}.alul button{pointer-events:auto;background:var(--piros);color:#fff;padding:.3em .9em;font-size:.85em}
+.alul{position:absolute;left:50%;bottom:calc(1.4*var(--u));transform:translateX(-50%);display:flex;gap:calc(1.2*var(--u));align-items:center;background:#0d1b45d9;border-radius:9em;padding:.35em 1.1em;font-size:calc(1.48*var(--u));font-weight:800;white-space:nowrap}.alul button{pointer-events:auto;background:var(--piros);color:#fff;padding:.3em .9em;font-size:.85em}
 .futamok{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--krem);color:var(--tinta);border-radius:calc(2*var(--u));padding:calc(1.8*var(--u)) calc(2.6*var(--u));text-align:center;min-width:calc(52*var(--u))}.futamok h2{font-size:calc(3.2*var(--u));font-weight:900}.futamok p{font-size:calc(1.5*var(--u));margin-top:.4em}.arcok{display:flex;justify-content:center;gap:calc(1.6*var(--u));margin:calc(1.2*var(--u)) 0;flex-wrap:wrap}.arc{width:calc(8*var(--u));font-size:calc(1.45*var(--u));font-weight:800;line-height:1.1}.arc img{width:100%;border-radius:50%;background:var(--sz);border:calc(.4*var(--u)) solid #fff;box-shadow:0 .3em .9em #0004}.arc small{color:var(--piros)}.sok .arc{width:calc(6*var(--u));font-size:calc(1.2*var(--u))}
 #halozat.baj{color:#c21f36;font-weight:800;font-size:calc(1*var(--u))}
 /* fotók: a játékos színe keretként látszik, mert a fotó kitakarja a hátteret */
@@ -58,7 +58,7 @@ body:has(#sik) #vaszon{visibility:hidden}
 .szkartyak{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(1.6*var(--u));margin-top:calc(1.2*var(--u))}.szkartya{background:#fff;border-radius:calc(1.4*var(--u));padding:calc(.9*var(--u));box-shadow:0 .25em .8em #0003;display:grid;gap:calc(.6*var(--u));align-content:start}.szkartya svg{width:100%;display:block}.szkartya b{font-size:calc(2.15*var(--u));font-weight:900;line-height:1.1;text-wrap:balance;min-height:2.2em;display:grid;place-items:center}
 .szabaly .arcok{gap:calc(1.2*var(--u));margin:calc(1*var(--u)) 0 0;flex-wrap:nowrap}.szabaly .arc{width:calc(5*var(--u));font-size:calc(1.25*var(--u))}.szabaly .gombok{margin-top:calc(.9*var(--u));justify-content:center;pointer-events:auto}.szabaly .gombok button{pointer-events:auto;font-size:calc(2*var(--u));padding:.45em 1.4em}.szabaly p{min-height:1.2em}
 .kor.veg{left:50%;right:auto;top:calc(1*var(--u));transform:translateX(-50%);background:var(--piros);font-size:calc(7*var(--u));line-height:1;padding:.12em .45em;border-radius:calc(2*var(--u));text-align:center;animation:lukt 1s infinite}.kor.veg small{font-size:.24em;color:#fff}@keyframes lukt{0%{transform:translateX(-50%) scale(1.12)}40%{transform:translateX(-50%)}}
-.kor.cel{font-size:calc(3.6*var(--u));line-height:1.05;text-align:center}.kor.cel small{font-size:.5em;font-weight:800}
+.kor.cel{font-size:calc(3.6*var(--u));line-height:1.05;text-align:center}.kor.cel small{font-size:.5em;font-weight:800}.kor.cel small:empty{display:none}
 
 /* két sor, nagyobb kártyák; a „Legalább N játékos kell” a név alatt, nem a videón */
 #jatekok{display:grid;grid-template-columns:repeat(6,calc(12.6*var(--u)));justify-content:center;gap:calc(.6*var(--u));bottom:calc(4.4*var(--u))}
@@ -114,7 +114,7 @@ body:has(#sik) #vaszon{visibility:hidden}
 body:has(#jatekui .kerdes) #bemondo:not(.nev){top:auto;bottom:calc(6.4*var(--u))}
 
 /* súgó (nyilvános változat) */
-#kezdo #b-sugo-nyit{bottom:calc(10.4*var(--u));background:var(--krem);color:var(--tinta);font-size:max(14px,calc(1.7*var(--u)));font-weight:900;padding:.55em 1.3em;border-radius:9em;box-shadow:none}
+#kezdo #b-sugo-nyit{bottom:calc(10.4*var(--u));background:var(--krem);color:var(--tinta);font-size:max(14px,calc(1.45*var(--u)));font-weight:900;padding:.55em 1.2em;border-radius:9em;box-shadow:none}
 body.jatekban #b-sugo{display:none}
 #sugo{position:fixed;inset:0;z-index:60;overflow:auto;background:#0d1b45f2;padding:calc(2*var(--u));font-size:max(14px,calc(1.2*var(--u)));font-weight:600;line-height:1.4;text-align:left}
 #sugo .lap{max-width:calc(92*var(--u));min-width:0;margin:0 auto;background:var(--krem);color:var(--tinta);border-radius:calc(1.6*var(--u));padding:1.2em 1.4em 1.4em}

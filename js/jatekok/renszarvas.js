@@ -7,7 +7,7 @@ const HUZAS=7.5/100,HOPP=['renszarvas-hopp1','renszarvas-hopp2','renszarvas-hopp
 const stilus=document.createElement('link');stilus.rel='stylesheet';stilus.href=new URL('../../renszarvas.css',import.meta.url);document.head.append(stilus);
 const V=new T.Vector3();let szin,arany=0;
 export default{azon:'renszarvas',// a lágy elválasztójel miatt a keskeny menükártyán két sorba törik
-  nev:'Rénszarvas\u00adterelés',leiras:'Együtt tereljétek haza a Mikulás rénszarvasait! Négyévesek is játszhatják.',min:1,letszam:n=>n<2?'Egyedül is megy':'Mindenki együtt',
+  nev:'Rénszarvas\u00adterelés',leiras:'Együtt tereljétek haza a Mikulás rénszarvasait!',min:1,letszam:n=>n<2?'Egyedül is megy':'Mindenki együtt',
   elokeszit:()=>szin??=new Szin(),
   indit(api,opc={}){szin??=new Szin();const{sc,cam}=szin,el=api.el,huz=new Map(),resztvevok=new Set();szin.urit();arany=0;
     let fazis='tipp',elo=true,v=null,kor=0,futty=0,utHopp=0,utHaza=0,nyilIg=0,orul=false,teljes=0;document.body.classList.add('renszarvas');

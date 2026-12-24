@@ -60,7 +60,7 @@ body.vezindit :is(.v-kesz,.hfo,.gt-kesz .gt-gomb),body.vezindit .gomb2:has(.v-ke
 .gomb2.hat{grid-auto-rows:1fr;max-height:440px;min-height:0;gap:10px}.gomb2.hat button{min-height:0;padding:0;font-size:clamp(30px,8.5dvh,68px);line-height:1;overflow:hidden}.gomb2.hat button.var{opacity:.55}
 @media(orientation:landscape){.gomb2.hat{grid-template-columns:repeat(3,1fr);gap:8px;max-height:none}.gomb2.hat button{font-size:clamp(26px,11dvh,56px)}body.vezsav .gomb2.hat{min-height:0}}
 @media(orientation:landscape) and (max-height:300px){main:has(.hat) :is(h1,p){display:none}main:has(.hat){gap:6px}main:has(.hat) .also button{min-height:36px;padding:4px 14px}}
-#bk{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;flex-direction:column;gap:6px;padding:8px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));background:#0d1b45ee}
+#bk{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;gap:6px;padding:8px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));background:#0d1b45ee}
 #bk>div{display:flex;gap:6px}#bk button{flex:1;min-width:0;border:0;border-radius:14px;padding:8px 6px;font:900 24px/1.2 inherit;font-family:inherit;background:var(--krem);color:var(--tinta)}#bk button.szo{flex:1.8;font-size:15px}
 #bk input{flex:3;min-width:0;border:0;border-radius:14px;padding:9px 12px;font:600 16px inherit;font-family:inherit;background:#fff;color:var(--tinta);-webkit-user-select:text;user-select:text}#bk>div+div button{font-size:15px}#bk.var button{opacity:.4}
 body.vezsav #bk{bottom:var(--vs,0px);padding-bottom:6px}

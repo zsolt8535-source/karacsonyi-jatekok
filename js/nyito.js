@@ -2,8 +2,12 @@
 // A „Kezdjük!” után ugyanez a falu a menü háttere: a menube() ide hozza át a színpad játékosait, a menubol() visszaviszi őket. Gyorsaság: a falu néhány összeolvasztott idom, a lámpák fénye
 // a hó képére van festve (nem valódi fényforrás), az izzás fényudvarokból áll.
 import * as T from '../vendor/three.module.js';
-import {eg,hoeses,fenyok,hegyek,nagyFa,Reszek,fenykorok,fuzer,egok} from './vilag.js';
+import {eg,hoeses,fenyok,hegyek,nagyFa,Reszek,fenykorok,fuzer,egok,R} from './vilag.js';
 import {figura,mozgat,anyag,m,hoember,egyben,FAJNEVEK,SZINEK,sapkaG,SAPKACSUCS} from './allatok.js';
+// MODELLEK: a letöltött díszletmodellek (js/modellek.js). false = a régi, csak kódból rakott nyitókép, a modellek be sem töltődnek.
+// A falu így is a régi idomokkal épül fel azonnal, és csak a sikeres betöltés után cserél; hiba esetén magától a régi kép marad. Próbához a címsorba írt ?regikep is a régit adja.
+const MODELLEK=true&&!globalThis.location?.search.includes('regikep');
+const MODELLNEVEK=['train_locomotive','train_tender_empty','train_tender_presents_A','train_tender_presents_B','train_wagon','snowman_A','snowman_B','present_A_red','present_C_green','present_B_blue','present_E_yellow','present_D_white','present_F_red','present_B_green','present_A_yellow','present_A_white','present_sphere_A_blue','present_sphere_B_red','candycane_small','lantern_decorated','wreath','snowball_pile','gingerbread_man','gingerbread_house_decorated','bell_decorated'];
 const doboz=new T.BoxGeometry(1,1,1),gomb=new T.SphereGeometry(1,16,12),heng=new T.CylinderGeometry(1,1,1,14),kup=new T.ConeGeometry(1,1,14),szemcse=new T.OctahedronGeometry(1);
 const PI=Math.PI,LAMPA=[0xff4a4a,0xffc83d,0x4affa0,0x4ab8ff,0xff7ae0],HO=0xf6faff,FA=0x5b3626,V=new T.Vector3(),W=new T.Vector3();
 // mindig ugyanaz a falu épül, mert a véletlen is előre meghatározott
@@ -93,10 +97,12 @@ export class Nyito{
     for(const o of sc.children)if(o.isHemisphereLight){o.color.set(0xb4c6ff);o.groundColor.set(0x9a88cc);o.intensity=1.55}
     const utca=new T.DirectionalLight(0xffcb9c,1.35);utca.position.set(6,9,30);sc.add(utca);/* az utcai lámpák meleg visszfénye mindenen, ami a kamera felé néz */
     for(const[x,z]of[[-12.5,14.5],[12.5,14.5]]){const l=new T.PointLight(0xffb866,80,24,1.8);l.position.set(x,5.6,z);sc.add(l)}
-    this.falu(sc);this.elet(sc);this.r=new Reszek(sc,260);this.ho=hoeses(sc,1700,44);this.ho2=hoeses(sc,900,20);this.hoK2=new T.Vector3(0,12,20);this.hoK=new T.Vector3(0,14,2);cam.position.set(0,13,46);this.frissit(.016)}
+    this.falu(sc);this.elet(sc);this.r=new Reszek(sc,260);this.ho=hoeses(sc,1700,44);this.ho2=hoeses(sc,900,20);this.hoK2=new T.Vector3(0,12,20);this.hoK=new T.Vector3(0,14,2);cam.position.set(0,13,46);this.frissit(.016);
+    if(MODELLEK)import('./unnep.js').then(({unnepiEg})=>this.egi=unnepiEg(sc)).catch(e=>console.warn('Az ünnepi ég nem töltődött be.',e));
+    if(MODELLEK)this.diszlet().catch(e=>console.warn('A díszletmodellek nem töltődtek be, marad a kódból rakott nyitókép.',e))}
 
-  falu(sc){const fenyek=[],kemenyek=[],udvar=[],kozeli=new T.Group(),tavoli=new T.Group();// fenyek: a hóra festett fényfoltok
-    const tesz=(G,x,z,ry,sk,hova)=>{G.position.set(x,domb(x,z)-.05,z);G.rotation.y=ry;G.scale.setScalar(sk);hova.add(G);G.updateMatrixWorld(true);const u=G.userData;if(u.feny){V.set(...u.feny).applyMatrix4(G.matrixWorld);fenyek.push({x:V.x,z:V.z,r:5.2*sk,c:'255,160,70',a:.62});udvar.push({x:V.x,y:V.y,z:V.z,c:0xff9a3c,s:7*sk})}if(u.kemeny){V.set(...u.kemeny).applyMatrix4(G.matrixWorld);kemenyek.push(V.clone())}};
+  falu(sc){const fenyek=[],kemenyek=[],udvar=[],kozeli=new T.Group(),tavoli=new T.Group(),foglalt=this.foglalt=[];// fenyek: a hóra festett fényfoltok; foglalt: ahová a domboldalon már nem fér dísz
+    const tesz=(G,x,z,ry,sk,hova)=>{if(hova===tavoli)foglalt.push({x,z,r:4.5});G.position.set(x,domb(x,z)-.05,z);G.rotation.y=ry;G.scale.setScalar(sk);hova.add(G);G.updateMatrixWorld(true);const u=G.userData;if(u.feny){V.set(...u.feny).applyMatrix4(G.matrixWorld);fenyek.push({x:V.x,z:V.z,r:5.2*sk,c:'255,160,70',a:.62});udvar.push({x:V.x,y:V.y,z:V.z,c:0xff9a3c,s:7*sk})}if(u.kemeny){V.set(...u.kemeny).applyMatrix4(G.matrixWorld);kemenyek.push(V.clone())}};
     const SZ=[0xa8323e,0x35688f,0xc07a34,0x7b4a86,0x3f7d5a,0xb5553a,0x4a5a9a,0xb98a3a];
     // a tér körüli házak
     [[-23.75,-11.75,.72,{fajta:'bolt',szin:SZ[0],sz:2,w:6.2}],[-17.5,-24,.5,{fajta:'gerenda',sz:2,w:5.8}],[-10.2,-31.5,.25,{fajta:'orom',szin:SZ[1],sz:2,w:5.6}],[10.4,-31.5,-.25,{fajta:'eresz',szin:SZ[2],sz:2,w:6.8}],[17.6,-24,-.5,{fajta:'orom',szin:SZ[4],sz:2,w:5.8}],[23.75,-11.75,-.72,{fajta:'bolt',szin:SZ[3],sz:2,w:6.4}]].forEach(([x,z,r,o])=>tesz(epulet(o),x,z,r,1.08,kozeli));
@@ -106,25 +112,68 @@ export class Nyito{
       tesz(epulet({fajta:FT[k*3%5],szin:SZ[k*5%8],sz:k%3?1:2,w:vel(5,6.8),d:4.6,kozel:0}),x,z,(x>0?-1:1)*Math.min(.9,Math.abs(x)/52),vel(.95,1.12),tavoli)}});
     for(const[x,z,s2]of[[-27.5,-3,1.75],[-31,-9,2],[27.5,-3,1.75],[31.5,-9.5,2.05],[-23.5,-4.4,1.15],[23.7,-4.2,1.2],[-7,-27,1.2],[7,-27,1.15],[-14.6,-29.5,1.35],[14.8,-29.5,1.4]])fenyo.push({x,z,y:domb(x,z)-.1,s:s2,l:1});
     for(let i=0;i<46;i++){const a=PI*vel(.02,.98),r=vel(72,96),x=Math.cos(a)*r*1.12,z=-21-Math.sin(a)*r;fenyo.push({x,z,y:domb(x,z)-.4,s:vel(1.7,2.8),l:i%6===0})}
-    this.lamp=fenyok(sc,fenyo);for(const f of fenyo)if(f.l)udvar.push({x:f.x,y:f.y+5.05*f.s,z:f.z,c:0xffcf60,s:2.6*f.s});
+    this.lamp=fenyok(sc,fenyo);for(const f of fenyo)foglalt.push({x:f.x,z:f.z,r:2*f.s});for(const f of fenyo)if(f.l)udvar.push({x:f.x,y:f.y+5.05*f.s,z:f.z,c:0xffcf60,s:2.6*f.s});
     // lámpaoszlopok a tó és a tér körül
     const LO=[[-14.8,-5.9],[14.8,-5.9],[-17.4,4.2],[17.4,4.2],[-7.4,-10.2],[7.4,-10.2],[-13,-19.5],[13,-19.5]];for(const[x,z]of LO){tesz(lampaOszlop(),x,z,0,1.12,kozeli);fenyek.push({x,z,r:7.5,c:'255,190,100',a:.85});udvar.push({x,y:5.6,z:z+.3,c:0xffb54a,s:6.5})}
-    // ajándékhalom a fa alatt
-    const AJ=[0xd8344a,0x2f8a45,0x2f6fd0,0xffc83d,0x9b6bff,0xfff4e2];for(let i=0;i<15;i++){const a=.15+i/14*2.85,G=new T.Group(),w=vel(.9,1.5);ajandek(G,0,0,0,w,vel(.7,1.4),AJ[i%6],AJ[(i+3)%6]);G.position.set(FAHELY.x+Math.cos(a)*vel(5,6),0,FAHELY.z+Math.sin(a)*vel(4.6,5.4));G.rotation.y=vel(0,2);kozeli.add(G)}
+    // ajándékhalom a fa alatt; a modellek mellett külön csoport, hogy a csere ki tudja venni (ajHely: ugyanoda kerülnek az újak)
+    const AJ=[0xd8344a,0x2f8a45,0x2f6fd0,0xffc83d,0x9b6bff,0xfff4e2],ajG=this.regiAj=MODELLEK?new T.Group():kozeli;this.ajHely=[];for(let i=0;i<15;i++){const a=.15+i/14*2.85,G=new T.Group(),w=vel(.9,1.5);ajandek(G,0,0,0,w,vel(.7,1.4),AJ[i%6],AJ[(i+3)%6]);G.position.set(FAHELY.x+Math.cos(a)*vel(5,6),0,FAHELY.z+Math.sin(a)*vel(4.6,5.4));G.rotation.y=vel(0,2);ajG.add(G);this.ajHely.push([G.position.x,G.position.z,G.rotation.y,w])}
     // a tó hópartja, talpfák
     for(let i=0;i<70;i++){const a=i/70*2*PI+vel(-.04,.04),q=m(gomb,HO,TO.x+Math.cos(a)*(TO.a+.35),0,TO.z+Math.sin(a)*(TO.b+.3),1.3+vel(0,1),.16+vel(0,.2),.7+vel(0,.6),kozeli);q.rotation.y=-a+PI/2;q.castShadow=false}
     const nt=Math.round(ivh.o/1.25);for(let i=0;i<nt;i++){vagany(i*1.25,V);vagany(i*1.25+.1,W);const q=m(doboz,0x5a4032,V.x,.09,V.z,2.5,.16,.42,kozeli);q.rotation.y=Math.atan2(W.x-V.x,W.z-V.z)}
     // a házak alja melegebb színű, mintha az utca fénye verődne rájuk
-    egyben(kozeli);egyben(tavoli);for(const G of[kozeli,tavoli]){sc.add(G);G.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;if(G===tavoli)o.castShadow=false;else o.receiveShadow=o.castShadow;if(!o.material.isMeshStandardMaterial)return;if(!this.falAnyag){const a=this.falAnyag=new T.MeshStandardMaterial({vertexColors:true,roughness:.82});a.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vTal;'+DOMB).replace('#include <project_vertex>','#include <project_vertex>\nvec4 vil=modelMatrix*vec4(transformed,1.);vTal=vil.y-domb(vil.xz);');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vTal;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.52,.2)*.62*exp(-max(vTal,0.)*.24);')};}o.material=this.falAnyag})}
+    egyben(kozeli);egyben(tavoli);if(MODELLEK)egyben(ajG);for(const G of MODELLEK?[kozeli,tavoli,ajG]:[kozeli,tavoli]){sc.add(G);G.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=false;if(G===tavoli)o.castShadow=false;else o.receiveShadow=o.castShadow;if(!o.material.isMeshStandardMaterial)return;if(!this.falAnyag){const a=this.falAnyag=new T.MeshStandardMaterial({vertexColors:true,roughness:.82});a.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vTal;'+DOMB).replace('#include <project_vertex>','#include <project_vertex>\nvec4 vil=modelMatrix*vec4(transformed,1.);vTal=vil.y-domb(vil.xz);');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vTal;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.52,.2)*.62*exp(-max(vTal,0.)*.24);')};}o.material=this.falAnyag})}
     const sin=anyag(0xb9c4dd,{metalness:.7,roughness:.35});for(const e of[-.78,.78]){const p=[];for(let i=0;i<120;i++){const a=i/120*2*PI;p.push(new T.Vector3(SIN.x+Math.cos(a)*(SIN.a+e),.24,SIN.z+Math.sin(a)*(SIN.b+e)))}const g=new T.TubeGeometry(new T.CatmullRomCurve3(p,true),240,.08,5,true);sc.add(new T.Mesh(g,sin))}
     // a tér fölött: füzérek a fától a házakig és a lámpák között
-    const F=[];const huz=(a,b,db,be)=>F.push([a,b,db,be]);const cs={x:0,y:10.8,z:FAHELY.z+1.6};for(const[x,y,z]of[[-22.35,8.4,-8.85],[-15.6,8.6,-20.6],[-9.4,8.6,-27.6],[9.6,8.6,-27.6],[15.6,8.6,-20.6],[22.35,8.4,-8.85]])huz({...cs,x:Math.sign(x)*1.4},{x,y,z},17,1.7);
+    const F=[];const huz=(a,b,db,be)=>F.push([a,b,db,be]);
     huz({x:-14.8,y:5.9,z:-5.9},{x:-7.4,y:5.9,z:-10.2},10,.9);huz({x:14.8,y:5.9,z:-5.9},{x:7.4,y:5.9,z:-10.2},10,.9);huz({x:-17.4,y:5.9,z:4.2},{x:-14.8,y:5.9,z:-5.9},11,1);huz({x:17.4,y:5.9,z:4.2},{x:14.8,y:5.9,z:-5.9},11,1);
     const pontok=F.flatMap(f=>fuzer(...f)),drot=[];for(const[a,b,,be]of F)for(let i=0;i<16;i++)for(const u of[i/16,(i+1)/16])drot.push(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u-Math.sin(u*PI)*be+.14,a.z+(b.z-a.z)*u);egok(sc,pontok,.2);const dg=new T.BufferGeometry();dg.setAttribute('position',new T.Float32BufferAttribute(drot,3));sc.add(new T.LineSegments(dg,new T.LineBasicMaterial({color:0x1b2350})));
     udvar.push(...pontok.map(o=>({...o,s:1.9})),{x:0,y:13.7,z:FAHELY.z+1,c:0xffd060,s:11},{x:0,y:5,z:FAHELY.z+5.5,c:0xff9a40,s:15});this.kor=fenykorok(sc,udvar);this.fust=fustok(sc,kemenyek.filter((_,i)=>i<6||i%3===0));
     fenyek.push({x:0,z:FAHELY.z+3,r:17,c:'255,170,80',a:.95});for(const o of pontok)fenyek.push({x:o.x,z:o.z,r:1.9,c:new T.Color(o.c).getStyle().slice(4,-1),a:.16});
     this.talaj(sc,fenyek);
     this.fa=nagyFa();this.fa.position.set(FAHELY.x,0,FAHELY.z);sc.add(this.fa);hegyek(sc,420,24,.62)}
+
+  // A letöltött modellekből rakott díszlet: ajándékhalom, hóemberek, hosszabb vonat, mézeskalács házak és táncosok, lámpások, cukorbotok, koszorúk, hógolyók, harang.
+  // Előbb minden elkészül, és csak a végén, egy lépésben cserél, ezért hiba esetén a régi kép érintetlen marad. Az álló díszek három rajzolás (közeli, távoli, izzó), a táncosok egy tömb.
+  async diszlet(){const{modellek,olvaszt}=await import('./modellek.js'),{geo,ma,izzo}=await modellek(MODELLNEVEK),sc=this.sc,E=new T.Euler(),Q=new T.Quaternion(),S=new T.Vector3(),M=new T.Matrix4(),P=new T.Vector3();
+    const kozel=[],tavol=[],elol=[],izzok=[],udvar=[],foltok=[],mag=n=>geo[n].h.boundingBox;
+    // egy modell a helyén: a talpa az y magasságra (alapból a hóra) kerül; M0: ha egy épülethez képest adjuk meg a helyét
+    const hely=(n,x,z,s=1,ry=0,y=domb(x,z),M0)=>{const e={n,M:new T.Matrix4().compose(new T.Vector3(x,y-mag(n).min.y*s,z),new T.Quaternion().setFromEuler(E.set(0,ry,0)),new T.Vector3(s,s,s))};if(M0)e.M.premultiply(M0);return e};
+    const tomb=(l,a=ma,resz='h',arny=true)=>{const o=new T.Mesh(olvaszt(l.map(e=>({g:geo[e.n][resz],M:e.M}))),a);o.castShadow=o.receiveShadow=arny;o.frustumCulled=false;return o};
+    const lampas=(hova,x,z,s)=>{const e=hely('lantern_decorated',x,z,s);hova.push(e);izzok.push(e);udvar.push({x,y:domb(x,z)+3.33*s,z,c:0xffb54a,s:4.4*s});foltok.push({x,z,r:5.2*s,c:'255,190,100',a:.7})};
+    // ajándékhalom a fa alatt, a régiek helyén; a lapos dobozok tetejére még egy kisebb kerül
+    const AJM=[['present_A_red',2.3],['present_C_green',1.9],['present_B_blue',2.3],['present_E_yellow',1.3],['present_D_white',1.5],['present_F_red',.95],['present_B_green',2.3],['present_A_yellow',2.3]],FENT=[['present_sphere_A_blue',1.5],['present_A_white',1.4],['present_sphere_B_red',1.15]];
+    this.ajHely.forEach(([x,z,ry,w],i)=>{if(i%2)return;const[n,s0]=AJM[i%8],s=s0*(.8+w*.17);kozel.push(hely(n,x,z,s,ry));if(mag(n).max.y<.5){const[n2,s2]=FENT[(i>>1)%3];kozel.push(hely(n2,x,z,s2,ry+.7,mag(n).max.y*s))}});
+    for(const s of[-1,1]){
+      // a fa két oldalán és a hóemberek mellett cukorbot, a hógolyózók mellett hógolyókupac, a tér szélén mézeskalács ház és lámpás
+      
+      
+      // koszorú a bódék ponyváján
+      const B=new T.Matrix4().compose(P.set(s*10.6,-.05,-14.2),Q.setFromEuler(E.set(0,-s*.42,0)),S.set(1,1,1));kozel.push(hely('wreath',0,1.95,.95,0,4-.62,B));
+      // elöl kapu két nagy cukorbotból, a tövükben ajándék: a menü alatt nem látszik, mert a játékosok elé lógna
+      elol.push(hely('candycane_small',s*7.3,7.4,6,s>0?PI:0,-.2),hely('present_A_red',s*5.7,8,1.9,s*.4),hely('present_C_green',s*8.3,6.6,1.5,-s*.5))}
+    // a dombtetőn, a fenyők között: óriás hóemberek, mézeskalács házak, cukorbotok és lámpások, ahol épp van hely
+    const TAV=[['lantern_decorated',3],['gingerbread_house_decorated',5.5],['candycane_small',15],['lantern_decorated',3],['gingerbread_house_decorated',5]],fog=[...this.foglalt];let db=0;
+    for(const r of[76,84,92])for(let i=0;i<14&&db<4;i++){const a=PI*(.25+.5*((i*5)%14+.5)/14),x=Math.cos(a)*r*1.12,z=-21-Math.sin(a)*r;if(fog.some(o=>Math.hypot(o.x-x,o.z-z)<o.r+(o.uj?12:1.5)))continue;fog.push({x,z,r:0,uj:1});
+      const[n,s]=TAV[db++%TAV.length],ry=(x>0?-1:1)*Math.min(.9,Math.abs(x)/52),y=domb(x,z)-.3;if(n[0]==='l')lampas(tavol,x,z,s);else tavol.push(hely(n,x,z,s,ry,y));if(n[0]==='g')udvar.push({x,y:y+1.2*s,z:z+.9*s,c:0xff9a3c,s:2*s})}
+    const allo=tomb(kozel),messze=tomb(tavol,ma,'h',false),fenylo=tomb(izzok,izzo,'g',false),kapu=tomb(elol);
+    // hóemberek: finoman ringanak
+    const hok=[[-20.2,6.2,.5,'snowman_B',1.5],[20.2,6,-.5,'snowman_A',1.75]].map(([x,z,r,n,s])=>{const o=new T.Mesh(geo[n].h,ma);o.position.set(x,0,z);o.rotation.y=r;o.scale.setScalar(s);o.userData.s=s;o.castShadow=true;return o});
+    // táncoló mézeskalács emberkék a bódék előtt (a modell fekszik: felállítjuk, a talpa kerül a földre)
+    const mg=geo.gingerbread_man.h.clone().rotateX(PI/2);mg.translate(0,mag('gingerbread_man').max.z,0);const TANC=[];for(const s of[-1,1])for(const k of[-s])TANC.push(new T.Vector3(k*1.3,0,2.6).applyMatrix4(M.compose(P.set(s*10.6,0,-14.2),Q.setFromEuler(E.set(0,-s*.42,0)),S.set(1,1,1))));
+    const tanc=new T.InstancedMesh(mg,ma,TANC.length);tanc.castShadow=true;tanc.frustumCulled=false;
+    // harang a templomtorony világító ablaka előtt: a füle körül leng
+    const hg=geo.bell_decorated.h.clone();hg.translate(0,-.58,0);const harang=new T.Mesh(hg,ma);harang.position.set(0,11.95,-29.94);harang.scale.setScalar(1.25);
+    // vonat: mozdony és öt kocsi; a kocsik hossza a modellből jön
+    const K=4.4;let hatra=0,elozo=0;const vonat=['train_locomotive','train_tender_empty','train_tender_presents_A','train_tender_empty'].map((n,i)=>{const G=new T.Group(),b=mag(n),l=(b.max.z-b.min.z)*K;
+      for(const[g,a]of[[geo[n].h,ma],[geo[n].g,izzo]])if(g){const o=new T.Mesh(g,a);o.scale.setScalar(K);o.position.z=-(b.max.z+b.min.z)/2*K;o.castShadow=a===ma;G.add(o)}if(i)hatra+=elozo/2+l/2+.2;elozo=l;G.userData={ker:[],hatra,fel:Math.min(1.2,l*.3)};return G});
+    const uj=[allo,messze,fenylo,kapu,...hok,tanc,harang,...vonat],elo=new T.Group();
+    // az új anyagok előre lefordulnak, hogy a csere pillanatában ne akadjon meg a kép
+    try{elo.add(...uj);await R?.compileAsync(elo,this.cam,sc)}catch(e){}
+    // --- a csere: innentől csak áthelyezés
+    const regi=[this.regiAj,...this.hoemberek,...this.vonat];[['egér',1],['koala',3]].forEach(([f,i])=>{vonat[i].add(this.f[f]);this.f[f].position.set(0,1,0)});sc.remove(...regi);for(const o of regi)o.traverse(c=>c.geometry?.dispose());
+    sc.add(...uj);this.vonat=vonat;this.vonatY=.32;this.kemeny.set(0,.649*K+.3,(.158-.0465)*K);this.hoemberek=[...hok,kapu];for(const o of this.hoemberek)o.visible=!this.menu;this.kor2=fenykorok(sc,udvar);this.fenyFest(foltok);
+    this.mozgo=t=>{hok.forEach((o,i)=>{o.rotation.z=Math.sin(t*1.7+i*2)*.07;o.scale.y=o.userData.s*(1+Math.sin(t*3.4+i)*.025)});
+      TANC.forEach((p,i)=>{const u=t*4.2+i*1.9;tanc.setMatrixAt(i,M.compose(P.set(p.x,Math.abs(Math.sin(u))*.6,p.z),Q.setFromEuler(E.set(0,Math.sin(t*1.3+i)*.45,Math.sin(u)*.2)),S.setScalar(3.4)))});tanc.instanceMatrix.needsUpdate=true;harang.rotation.z=Math.sin(t*2.3)*.55};this.mozgo(this.t)}
 
   // A hó: domborzat, rá festett utak, lábnyomok és a lámpák fényfoltjai; a tó tükröződő fényei is festettek
   talaj(sc,fenyek){const X0=-64,Z0=-84,SZ=128,N=2048,px=x=>(x-X0)/SZ*N,pz=z=>(z-Z0)/SZ*N,E=N/SZ;
@@ -133,7 +182,8 @@ export class Nyito{
       g.filter='blur(7px)';g.fillStyle='#c3c9e6';g.beginPath();g.ellipse(px(0),pz(-19.5),16*E,9.2*E,0,0,7);g.fill();g.strokeStyle='#c3c9e6';g.lineCap='round';g.lineWidth=4*E;for(const l of[[[-19,-10],[-14,-16],[0,-12]],[[19,-10],[14,-16],[0,-12]],[[-17,8],[-19,-2],[-17,-12]],[[17,8],[19,-2],[17,-12]],[[-20,9],[0,9.5],[20,9]]]){g.beginPath();g.moveTo(px(l[0][0]),pz(l[0][1]));g.quadraticCurveTo(px(l[1][0]),pz(l[1][1]),px(l[2][0]),pz(l[2][1]));g.stroke()}
       g.lineWidth=2.9*E;g.strokeStyle='#a9acc6';g.beginPath();g.ellipse(px(SIN.x),pz(SIN.z),SIN.a*E,SIN.b*E,0,0,7);g.stroke();g.filter='none';
       g.fillStyle='#8f9ccb';for(let n=0;n<26;n++){let x=px(vel(-22,22)),y=pz(vel(-14,12)),a=vel(0,6.3);for(let i=0;i<14;i++){a+=Math.sin(i+n)*.22;x+=Math.cos(a)*13;y+=Math.sin(a)*13;g.beginPath();g.ellipse(x-Math.sin(a)*(i%2?5:-5),y+Math.cos(a)*(i%2?5:-5),4.4,3,a,0,7);g.fill()}}});
-    const feny=vaszon(1024,1024,g=>{g.fillStyle='#000';g.fillRect(0,0,1024,1024);g.globalCompositeOperation='lighter';for(const f of fenyek){const x=px(f.x)/2,y=pz(f.z)/2,r=f.r*E/2,a=g.createRadialGradient(x,y,0,x,y,r);for(let i=0;i<=6;i++)a.addColorStop(i/6,`rgba(${f.c},${(f.a*(1-i/6)**2).toFixed(3)})`);g.fillStyle=a;g.fillRect(x-r,y-r,2*r,2*r)}});
+    const folt=(g,l)=>{g.globalCompositeOperation='lighter';for(const f of l){const x=px(f.x)/2,y=pz(f.z)/2,r=f.r*E/2,a=g.createRadialGradient(x,y,0,x,y,r);for(let i=0;i<=6;i++)a.addColorStop(i/6,`rgba(${f.c},${(f.a*(1-i/6)**2).toFixed(3)})`);g.fillStyle=a;g.fillRect(x-r,y-r,2*r,2*r)}};
+    const feny=vaszon(1024,1024,g=>{g.fillStyle='#000';g.fillRect(0,0,1024,1024);folt(g,fenyek)});this.fenyFest=l=>{folt(feny.image.getContext('2d'),l);feny.needsUpdate=true};/* a később érkező lámpások fényfoltjai */
     const g=new T.PlaneGeometry(280,220,140,110).rotateX(-PI/2).translate(0,0,-50),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),d=domb(x,z);p.setY(i,d+(d>.2?Math.min(1,d*.3)*.5*Math.sin(x*.31+z*.17):0)-.02);uv.setXY(i,(x-X0)/SZ,1-(z-Z0)/SZ)}g.computeVertexNormals();
     const f=new T.Mesh(g,new T.MeshStandardMaterial({map:szin,emissive:0xffffff,emissiveMap:feny,emissiveIntensity:.95,roughness:.95}));f.receiveShadow=true;sc.add(f);
     // jég: a fa és a lámpák elnyúló, színes tükröződése, korcsolyanyomok
@@ -151,7 +201,7 @@ export class Nyito{
     const cs=new T.Group();ajandek(cs,0,0,0,.95,.8,0x2f6fd0,0xffc83d);egyben(cs);cs.position.set(0,.95,.95);this.f['bagoly'].userData.test.add(cs);const cs2=new T.Group();ajandek(cs2,0,0,0,.9,1,0xd8344a,0xfff4e2);egyben(cs2);cs2.position.set(0,.95,.95);this.f['rénszarvas'].userData.test.add(cs2);
     for(const[x,z,s,r]of[[-20.2,6.2,1.02,.5],[20.2,6,.95,-.5]]){const h=hoember(s);h.position.set(x,0,z);h.rotation.y=r;egyben(h);sc.add(h);this.hoemberek.push(h)}
     this.golyo=[0,1].map(i=>{const g=m(gomb,HO,0,-9,0,.36,.36,.36,sc);return{g,i,t:i?-1.7:0,ki:this.f[i?'kutya':'cica'],kit:this.f[i?'cica':'kutya'],talalt:9}});
-    this.vonat=[0,1,2,3].map(i=>{const G=kocsi(i);sc.add(G);return G});[['egér',1],['koala',3]].forEach(([f,i])=>{const G=fig(f,0,0,0,.82);G.position.set(0,.98,0);G.userData.lab.forEach(l=>l.visible=false);this.vonat[i].add(G)});
+    this.vonat=[0,1,2,3].map(i=>{const G=kocsi(i);G.userData.hatra=i?4.6+(i-1)*4.1:0;sc.add(G);return G});this.vonatY=.2;this.kemeny=new T.Vector3(0,3.9,1.5);/* hatra: a mozdony mögött ennyivel; vonatY: a kerék talpa; kemeny: innen száll a füst */[['egér',1],['koala',3]].forEach(([f,i])=>{const G=fig(f,0,0,0,.82);G.position.set(0,.98,0);G.userData.lab.forEach(l=>l.visible=false);this.vonat[i].add(G)});
     const S=this.szan=new T.Group();this.szanT=szan();this.szanT.position.z=-4.4;S.add(this.szanT);this.szarvasok=[[0,5.6],[-.95,2.4],[.95,2.4]].map(([x,z])=>{const G=renszarvas();G.position.set(x,0,z);S.add(G);return G});const gy=new T.Group();for(const s of[-1,1])m(heng,0xffcf5a,s*.55,1.5,1,.035,9,.035,gy).rotation.x=PI/2;egyben(gy);S.add(gy);S.traverse(o=>{o.castShadow=false});S.scale.setScalar(.92);sc.add(S);this.porT=0;this.fustT=0;this.p1=new T.Vector3();this.p2=new T.Vector3()}
 
   lep(G,t,seb=1){const u=G.userData;u.lab.forEach((l,i)=>{const s=t*seb+(i?PI:0);l.position.z=.05+Math.sin(s)*.34;l.position.y=.35+Math.max(0,Math.cos(s))*.22});u.test.position.y=Math.abs(Math.sin(t*seb))*.09;u.test.rotation.z=Math.sin(t*seb)*.05}
@@ -159,7 +209,7 @@ export class Nyito{
     if(!this.menu)this.allatok(dt,t,f,KAR);this.jarmuvek(dt,t,f);
     // lassan ringó kamera; az első másodpercekben közelebb úszik
     if(!this.menu){const be=Math.min(1,t/7),k=1-(1-be)**3;c.position.set(Math.sin(t*.11)*6*k,13+Math.sin(t*.17)*.9,46-8*k);c.lookAt(this.p1.set(Math.sin(t*.11)*1.6*k,7.1,-13))}
-    this.fa.userData.frissit(t);this.lamp(t);this.kor(t);this.fust(t,innerHeight);this.ho(t,this.hoK);this.ho2(t+40,this.hoK2);this.r.frissit(dt);this.eg.frissit(t,this.menu?this.szincam:c)}
+    this.mozgo?.(t);this.kor2?.(t);this.fa.userData.frissit(t);this.lamp(t);this.kor(t);this.fust(t,innerHeight);this.ho(t,this.hoK);this.ho2(t+40,this.hoK2);this.r.frissit(dt);this.egi?.(t,innerHeight,this.menu);this.eg.frissit(t,this.menu?this.szincam:c)}
   allatok(dt,t,f,KAR){
     // elöl: integetnek, néha ugranak
     [['róka',0],['nyuszi',1.4],['medve',2.6],['panda',4]].forEach(([n,e])=>{const G=f[n],p=(t+e)%7;mozgat(G,dt,p<4.6?'integet':p<6?'orom':'all')});
@@ -174,8 +224,8 @@ export class Nyito{
   }
   jarmuvek(dt,t,f){
     // vonat
-    const ut=t*4.8+16;this.vonat.forEach((G,i)=>{const s=ut-(i?4.6+(i-1)*4.1:0);vagany(s-1.2,this.p1);vagany(s+1.2,this.p2);G.position.set((this.p1.x+this.p2.x)/2,.2+Math.sin(t*9+i)*.02,(this.p1.z+this.p2.z)/2);G.rotation.y=Math.atan2(this.p2.x-this.p1.x,this.p2.z-this.p1.z);for(const w of G.userData.ker)w.rotation.x=ut/.29});mozgat(f['egér'],dt,'integet');mozgat(f['koala'],dt,'integet');
-    if((this.fustT+=dt)>.22){this.fustT=0;V.set(0,3.9,1.5).applyMatrix4(this.vonat[0].matrixWorld);this.r.szor(V,2,{szin:0xd5dcf5,ero:.6,fel:2.4,m:.42,elet:1.5,lap:0,szorodas:.15})}
+    const ut=t*4.8+16;this.vonat.forEach((G,i)=>{const u=G.userData,s=ut-u.hatra,h=u.fel||1.2;vagany(s-h,this.p1);vagany(s+h,this.p2);G.position.set((this.p1.x+this.p2.x)/2,this.vonatY+Math.sin(t*9+i)*.02,(this.p1.z+this.p2.z)/2);G.rotation.y=Math.atan2(this.p2.x-this.p1.x,this.p2.z-this.p1.z);for(const w of u.ker)w.rotation.x=ut/.29});mozgat(f['egér'],dt,'integet');mozgat(f['koala'],dt,'integet');
+    if((this.fustT+=dt)>.22){this.fustT=0;V.copy(this.kemeny).applyMatrix4(this.vonat[0].matrixWorld);this.r.szor(V,2,{szin:0xd5dcf5,ero:.6,fel:2.4,m:.42,elet:1.5,lap:0,szorodas:.15})}
     // a szán a fa körül kering, elöl alacsonyabban
     const w=t*.24+2.4,hely=(w,ki)=>ki.set(Math.cos(w)*24,15.9+Math.sin(w)*-.45+Math.sin(w*3)*.3,-18+Math.sin(w)*9);hely(w,this.szan.position);hely(w+.05,this.p1);this.szan.lookAt(this.p1);this.szan.rotateZ(-.12);this.szarvasok.forEach((G,i)=>{G.position.y=Math.sin(t*5+i*1.3)*.22;G.userData.lab.forEach((l,j)=>{l.rotation.x=Math.sin(t*9+i+(j%3?PI:0))*.75})});this.szanT.userData.kar.rotation.z=-.35+Math.sin(t*7)*.3;
     if(!this.menu&&(this.porT+=dt)>.06){this.porT=0;V.set(0,.3,-6.5).applyMatrix4(this.szan.matrixWorld);this.r.szor(V,2,{szin:[0xffe28a,0xffffff,0xffc83d],ero:.7,fel:.3,m:.17,elet:1.7,lap:1,szorodas:.7})}

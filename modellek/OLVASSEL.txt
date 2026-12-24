@@ -1,0 +1,2 @@
+A nyitókép díszletmodelljei: KayKit Holiday Bits 1.0 FREE (Kay Lousberg, kaylousberg.com), a csomag oldala szerint CC0 (közkincs); a letöltött csomagban külön licencfájl nem volt.
+A csomag 98 modelljéből csak az itt lévő 25 van használatban (js/nyito.js MODELLNEVEK), változtatás nélkül; a közös színtábla: holiday_bits_texture.png.

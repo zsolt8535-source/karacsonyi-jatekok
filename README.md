@@ -39,4 +39,4 @@ A bemondó minden mondata előre elkészített felvétel, mesterséges hanggal (
 
 A kapcsolat a laptop és a telefonok között a nyilvános PeerJS közvetítőn keresztül épül fel. Az oldal névtelenül, süti nélkül számolja, hányszor nyitották meg, melyik játék indult el, hány játékossal, meddig tartott és végigjátszották-e, és hogy rákattintottak-e a készítő linkjére (GoatCounter). A beírt neveket ez nem küldi el.
 
-Felhasznált programrészek: three.js és PeerJS (MIT licenc, lásd a `vendor` mappát).
+Felhasznált programrészek: three.js és PeerJS (MIT licenc, lásd a `vendor` mappát). A díszlet modelljei: KayKit Holiday Bits (Kay Lousberg, CC0, lásd a `modellek` mappát).

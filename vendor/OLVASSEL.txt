@@ -1,1 +1,2 @@
 three 0.188.0 (MIT) és peerjs 1.5.5 (MIT), a hivatalos npm-csomagokból, változtatás nélkül.
+GLTFLoader.js, BufferGeometryUtils.js, SkeletonUtils.js: a three 0.188.0 csomag examples/jsm mappájából (MIT, three-LICENSE.txt); egyetlen változtatás: a behívott fájlok útvonala relatív (./three.module.js, ./BufferGeometryUtils.js, ./SkeletonUtils.js).

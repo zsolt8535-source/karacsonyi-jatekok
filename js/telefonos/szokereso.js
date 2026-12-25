@@ -2,7 +2,7 @@
 // linkkel, QR-rel vagy kóddal csatlakoznak. Az indító is játszik. A szabályok és a telefonos nézetek a tévés játékéi.
 import {gazdaHalo,telefonHalo} from '../halo.js';import {arckep,SZINEK,FAJNEVEK} from '../allatok.js';import {qrVaszon} from '../qr.js';
 import {Szokereso,FORDULOK,IDO,SZAVAZIDO} from '../jatekok/szokereso-logika.js';import {KILENCESEK} from '../jatekok/szokereso-betuk.js';import {szokeresoNezetek} from '../jatekok/szokereso-telefon.js';
-import {el,keveres,rezeg,ebren,kepernyo,ujra,kilep,varakozas,hibaLap,NINCSJATEK,NINCSNET,mentes,felbehagyott,folytatasJelzo,TARTAS} from './alap.js';
+import {el,keveres,rezeg,ebren,kepernyo,ujra,kilep,varakozas,hibaLap,NINCSJATEK,NINCSNET,mentes,felbehagyott,folytatasJelzo,TARTAS,fomenu} from './alap.js';
 import {megosztoGomb} from './megosztas.js';
 let megoszto=null,megosztoKulcs='';
 // ugyanahhoz a végeredményhez egyszer készül kép, az újrarajzolás a meglévő gombot teszi vissza
@@ -30,7 +30,7 @@ function mutat(m){
   if(m.v==='szorako')frissito=nezetek.szorako(m);
   else if(m.v==='szoszavaz'){frissito=nezetek.szoszavaz(m);}
   else if(m.v==='indul')rajzol([fejlec(),el('div',{className:'kozep'},el('h1',{textContent:`${m.f}. forduló`}),el('p',{textContent:'Kilenc betű jön. Egy betűt többször is használhatsz!'}))]);
-  else if(m.v==='allas')rajzol([fejlec(),el('h1',{textContent:m.cim}),m.szoveg&&el('p',{textContent:m.szoveg}),sorLista(m.sorok),m.vege&&m.sorok.length?megosztas(m.sorok):false,m.gomb?gomb(m.gomb,'tovabb'):el('p',{className:'kicsiszoveg',textContent:m.var}),kilepo(!!m.gomb)]);
+  else if(m.v==='allas')rajzol([fejlec(),el('h1',{textContent:m.cim}),m.szoveg&&el('p',{textContent:m.szoveg}),sorLista(m.sorok),m.vege&&m.sorok.length?megosztas(m.sorok):false,m.gomb?gomb(m.gomb,'tovabb'):el('p',{className:'kicsiszoveg',textContent:m.var}),kilepo(!!m.gomb),m.vege&&fomenu()]);
   else if(m.v==='varo')varoLap(m)}
 function varoLap(m){const db=m.sorok.length;
   if(!m.gazda){rajzol([fejlec(),el('h1',{textContent:'Bent vagy!'}),el('p',{textContent:`Várjuk, hogy ${m.indito} elindítsa a játékot.`}),sorLista(m.sorok),kilepo(false)]);return}
@@ -134,7 +134,7 @@ function kezdo(kodot=false){const kod=location.hash.slice(1).toUpperCase(),beir=
   for(const m of [nevM,kodM])m&&m.addEventListener('keydown',e=>{if(e.key==='Enter')mehet()});
   rajzol([el('h1',{textContent:'Karácsonyi Szókereső'}),el('p',{textContent:kod||beir?'Írd be a neved, és már játszhatsz is!':'Rakjatok ki minél több szót kilenc betűből! Mindenki a saját telefonján játszik.'}),
     nevM,kodM,baj,el('button',{className:'fo',textContent:kod||beir?'Beszállok!':'Új játékot indítok',onclick:mehet}),
-    !kod&&el('button',{className:'alacsony',textContent:beir?'← Vissza':'Kódot kaptam valakitől',onclick(){kezdo(!beir)}})])}
+    !kod&&el('button',{className:'alacsony',textContent:beir?'← Vissza':'Kódot kaptam valakitől',onclick(){kezdo(!beir)}}),fomenu()])}
 addEventListener('hashchange',()=>location.reload());
 {const{itt,regi}=tarolo.keres();
   if(itt)gazda(itt.nev,itt);

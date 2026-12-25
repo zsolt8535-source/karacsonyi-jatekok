@@ -24,7 +24,9 @@ export function mentes(jatek,kodKulcs){
     keres(){const h=location.hash.slice(1).toUpperCase(),jo=m=>m&&(!h||h===m.kod)?m:null;return{itt:jo(olvas('sessionStorage')),regi:jo(olvas('localStorage'))}},
     // folytatás előtt: a halo.js innen veszi a kódot, a címből pedig kikerül a saját link
     elokeszit(m){try{sessionStorage.setItem(kodKulcs,m.kod)}catch{}history.replaceState(null,'',location.pathname+location.search)}}}
-export const felbehagyott=(folytat,uj)=>[el('h1',{textContent:'Van egy félbehagyott játékod'}),el('button',{className:'fo',textContent:'Folytatom',onclick:folytat}),el('button',{className:'alacsony',textContent:'Új játékot kezdek',onclick:uj})];
+// a telefonos játékok kezdő- és záróképernyőjéről vissza a játékválasztóba
+export const fomenu=()=>el('a',{className:'fomenu',href:'index.html',textContent:'← Vissza a főmenübe'});
+export const felbehagyott=(folytat,uj)=>[el('h1',{textContent:'Van egy félbehagyott játékod'}),el('button',{className:'fo',textContent:'Folytatom',onclick:folytat}),el('button',{className:'alacsony',textContent:'Új játékot kezdek',onclick:uj}),fomenu()];
 // újratöltés után tíz másodpercig látszik, és ez a kiút is a mentett játékból
 export function folytatasJelzo(){const d=el('div',{className:'folytatas',role:'status'},el('b',{textContent:'Folytatom a játékot, a pontok megvannak.'}),
   el('button',{textContent:'Inkább újat kezdek',onclick(){if(confirm('Ha újat kezdesz, ez a játék és a pontok elvesznek. Biztos?'))ujra()}}));document.body.append(d);setTimeout(()=>d.remove(),10000)}

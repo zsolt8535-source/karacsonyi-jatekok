@@ -56,3 +56,4 @@
 /* újratöltés utáni értesítés a gazda telefonon */
 .folytatas{position:fixed;z-index:10;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));max-width:440px;margin:0 auto;display:grid;gap:8px;padding:10px;border-radius:14px;background:#fff8ea;color:var(--tinta);text-align:center;box-shadow:0 4px 14px #0008}
 .folytatas button{min-height:48px;border-radius:12px;background:var(--piros);color:#fff;font-size:17px;font-weight:900}
+.fomenu{display:flex;align-items:center;justify-content:center;flex:none;min-height:52px;border:2px solid #ffffff66;border-radius:16px;color:#fff;font-size:18px;font-weight:900;text-decoration:none}

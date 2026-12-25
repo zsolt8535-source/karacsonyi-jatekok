@@ -4,7 +4,7 @@
 import {gazdaHalo,telefonHalo} from '../halo.js';import {arckep,SZINEK,FAJNEVEK} from '../allatok.js';import {qrVaszon} from '../qr.js';
 import {Megyecsata,CSAPATOK,csapatSzam,csataKorok} from '../jatekok/megyecsata-logika.js';import {W,H,MEGYEK} from '../jatekok/megyecsata-terkep.js';
 import {VALASZTOS,TIPPELOS} from '../jatekok/megyecsata-kerdesek.js';import {megyecsataNezetek} from '../jatekok/megyecsata-telefon.js';
-import {el,keveres,rezeg,ebren,kepernyo,ujra,varakozas,hibaLap,NINCSJATEK,NINCSNET} from './alap.js';
+import {el,keveres,rezeg,ebren,kepernyo,ujra,varakozas,hibaLap,NINCSJATEK,NINCSNET,fomenu} from './alap.js';
 import {megosztoGomb} from './megosztas.js';import {hang,nema,nemit} from './megyecsata-hang.js';
 
 const MAX=8,MENTES='mcs-mentes',KERDESVOLT='megyecsata-volt';
@@ -76,7 +76,7 @@ let megoszto={azon:null,g:null};
 function vegeLap(m){
   if(megoszto.azon!==m.azon)megoszto={azon:m.azon,g:megosztoGomb({jatek:'Megyecsata',cim:`Győzött: ${m.gyoztes}`,sorok:m.allas.map(s=>[s.nev,`${s.pont} pont`])})};
   lapos(el('h1',{className:'mcs-gyoz',textContent:m.cim}),terkep(m.gazda),allasLista(m.allas,m.allas.filter(s=>s.hely===1).map(s=>s.t)),m.sztar&&el('p',{className:'mct-jel',textContent:m.sztar}),
-    m.host?el('button',{className:'fo',textContent:'Még egy csata',onclick(){ebren();rezeg(20);kuld({t:'i',a:'uj'})}}):el('p',{className:'mct-jel',textContent:`${m.indito} indíthat új csatát.`}),megoszto.g,kilepo(m.host))}
+    m.host?el('button',{className:'fo',textContent:'Még egy csata',onclick(){ebren();rezeg(20);kuld({t:'i',a:'uj'})}}):el('p',{className:'mct-jel',textContent:`${m.indito} indíthat új csatát.`}),megoszto.g,kilepo(m.host),fomenu())}
 function varoLap(m){const db=m.sorok.filter(s=>s.el).length;
   const sorok=el('ol',{className:'allasl mcs-varok'},...m.sorok.map(s=>el('li',{className:s.k===m.en?'en-sor':''},arc(s),el('b',{textContent:s.nev}),!s.el&&el('small',{textContent:'nincs vonalban'}))));
   if(!m.gazda){lapos(el('h1',{textContent:'Bent vagy!'}),el('p',{textContent:`Várjuk, hogy ${m.indito} elindítsa a játékot.`}),sorok,kilepo(false));return}
@@ -242,7 +242,7 @@ const mentettAllas=()=>{try{const m=JSON.parse(tar.ad(MENTES));return m&&m.kod&&
 function folytatas(m){const en=m.jatekosok.find(j=>j.k===m.tok);
   rajzol([el('h1',{textContent:'Megyecsata'}),el('p',{textContent:`${en?.nev||''}, van egy félbehagyott játékod.`}),
     el('button',{className:'fo',textContent:'Folytatom a játékot',onclick(){ebren();gazda(null,m)}}),
-    el('button',{className:'alacsony',textContent:'Új játékot indítok',onclick(){tar.ki(MENTES);ules.ki('mckod');kezdo()}})])}
+    el('button',{className:'alacsony',textContent:'Új játékot indítok',onclick(){tar.ki(MENTES);ules.ki('mckod');kezdo()}}),fomenu()])}
 function kezdo(kodot=false){const kod=location.hash.slice(1).toUpperCase(),beir=!kod&&kodot;
   const nevM=el('input',{placeholder:'Ide írd a neved',maxLength:14,value:tar.ad('szonev')||'',autocomplete:'off',enterKeyHint:'go',ariaLabel:'A neved'}),
     kodM=beir&&el('input',{placeholder:'Ide írd a 6 betűs kódot',maxLength:6,autocomplete:'off',autocapitalize:'characters',enterKeyHint:'go',ariaLabel:'Kód'}),
@@ -254,7 +254,7 @@ function kezdo(kodot=false){const kod=location.hash.slice(1).toUpperCase(),beir=
   for(const m of [nevM,kodM])m&&m.addEventListener('keydown',e=>{if(e.key==='Enter')mehet()});
   rajzol([el('h1',{textContent:'Megyecsata'}),el('p',{textContent:kod||beir?'Írd be a neved, és már játszhatsz is!':'Foglaljátok el Magyarországot kvízkérdésekkel! Mindenki a saját telefonján játszik.'}),
     nevM,kodM,baj,el('button',{className:'fo',textContent:kod||beir?'Beszállok!':'Új játékot indítok',onclick:mehet}),
-    !kod&&el('button',{className:'alacsony',textContent:beir?'← Vissza':'Kódot kaptam valakitől',onclick(){kezdo(!beir)}})])}
+    !kod&&el('button',{className:'alacsony',textContent:beir?'← Vissza':'Kódot kaptam valakitől',onclick(){kezdo(!beir)}}),fomenu()])}
 addEventListener('hashchange',()=>location.reload());
 {const m=mentettAllas(),hash=location.hash.slice(1).toUpperCase(),nevem=tar.ad('szonev');
   if(m&&(!hash||hash===m.kod)){history.replaceState(null,'',location.pathname+location.search);

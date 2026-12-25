@@ -42,7 +42,7 @@ export default{azon:'csillag',nev:'Csillagos este',leiras:'Milyen volt az ég az
     function urlap(){fazis='urlap';jelzok={};cv.hidden=true;gyoker.classList.add('urlap');
       mutatGomb=el('button',{className:'cse-fo',textContent:'✨ Mutasd az eget',onclick:mutat});
       oldal.replaceChildren(el('h2',{textContent:'Csillagos este'}),el('p',{className:'cse-al',textContent:api.egyedul?'Válassz egy estét, és nézd meg az akkori eget. A horoszkóphoz két ember adata is beírható, de nem kötelező.':'Írjátok be itt vagy bármelyik telefonon. A horoszkóphoz a két ember adata nem kötelező.'}),
-        el('div',{className:'cse-kartyak'},mezok('este'),mezok('a'),mezok('b')),el('div',{className:'cse-gombok'},mutatGomb,el('button',{textContent:api.egyedul?'Vissza a kezdőlapra':'Vissza a menübe',onclick:()=>api.menu()})));
+        el('div',{className:'cse-kartyak'},mezok('este'),mezok('a'),mezok('b')),el('div',{className:'cse-gombok'},mutatGomb,el('button',{textContent:api.egyedul?'← Vissza a főmenübe':'Vissza a menübe',onclick:()=>api.menu()})));
       allapot();api.mindenNezet()}
 
     // --- 2. az égbolt és a lapok
@@ -132,7 +132,7 @@ export default{azon:'csillag',nev:'Csillagos este',leiras:'Milyen volt az ég az
       if(!/^[^\s@<>(),;:"']+@[^\s@<>(),;:"']+\.[A-Za-z]{2,}$/.test(cim)){jelez('Ez nem tűnik e-mail címnek.','baj');j&&api.uzen(j,{email:'baj',miert:'Ez nem tűnik e-mail címnek.'});return}
       jelez('Küldöm…');j&&api.uzen(j,{email:'megy'});const v=await elkuld(cim);if(!elo)return;
       if(v.ok){jelez('Elküldve! Nézzétek meg a postaládát (a levélszemetet is).','jo');api.H.hang('taps');j&&api.uzen(j,{email:'ok',rez:[60,60,60]})}else{jelez(v.miert,'baj');j&&api.uzen(j,{email:'baj',miert:v.miert})}}
-    function vegLap(){const vissza=el('button',{textContent:api.egyedul?'Vissza a kezdőlapra':'Vissza a menübe',onclick:()=>api.menu()});
+    function vegLap(){const vissza=el('button',{textContent:api.egyedul?'← Vissza a főmenübe':'Vissza a menübe',onclick:()=>api.menu()});
       if(!level)return[el('p',{textContent:'Kétoldalas, színes emléklap: az akkori égbolt, a Hold, a jegyek és a születésnapi csillagok.'}),el('p',{textContent:'Mentsd el magadnak, vagy küldd el, akinek szeretnéd.'}),...g.emberek.filter(Boolean).flatMap(sajat),el('button',{className:'cse-fo',textContent:'Emléklap mentése / elküldése',onclick:kiad}),vissza];
       const cim=el('input',{type:'email',placeholder:'valaki@pelda.hu',autocomplete:'off'}),gomb=el('button',{className:'cse-fo',textContent:'Küldés e-mailben'});
       // kétszer kell megnyomni: a második nyomás előtt látszik, hova megy

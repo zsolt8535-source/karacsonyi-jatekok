@@ -2,7 +2,14 @@
 
 Karácsonyi társasjáték az egész családnak. A laptop (vagy a rá kötött tévé) a játéktér, a telefonok vagy tabletek a kontrollerek. Nem kell semmit telepíteni.
 
-## Mi kell hozzá
+## Tévé nélkül, csak telefonnal
+
+A nyitóoldalt telefonon megnyitva ezek indulnak, laptop nélkül:
+
+- **Csillagos este**: válasszatok egy estét, és nézzétek meg az akkori eget, a születésnapi csillagot és a horoszkópot. A végén emléklap menthető vagy küldhető el (PDF, a telefonon készül). A csillagok és bolygók helye valódi számítás, a horoszkóp jellemzése csak játék.
+- **Minigolf** (1–4 játékos), **Szókereső** és **Megyecsata** több telefonnal.
+
+## Mi kell hozzá (nagy képernyős játékokhoz)
 
 - egy laptop vagy asztali gép böngészővel (Chrome vagy Edge a legjobb),
 - telefonok vagy tabletek, annyi, ahányan játszotok (legfeljebb 15),
@@ -39,4 +46,4 @@ A bemondó minden mondata előre elkészített felvétel, mesterséges hanggal (
 
 A kapcsolat a laptop és a telefonok között a nyilvános PeerJS közvetítőn keresztül épül fel. Az oldal névtelenül, süti nélkül számolja, hányszor nyitották meg, melyik játék indult el, hány játékossal, meddig tartott és végigjátszották-e, és hogy rákattintottak-e a készítő linkjére (GoatCounter). A beírt neveket ez nem küldi el.
 
-Felhasznált programrészek: three.js és PeerJS (MIT licenc, lásd a `vendor` mappát). A díszlet modelljei: KayKit Holiday Bits (Kay Lousberg, CC0, lásd a `modellek` mappát).
+Felhasznált programrészek: three.js és PeerJS (MIT licenc, lásd a `vendor` mappát). A csillagos játék számításai: Astronomy Engine (Don Cross, MIT licenc), csillag- és csillagkép-adatai: d3-celestial (Olaf Frohn, BSD 3-Clause licenc; a licencszöveg az adatfájl elején). A díszlet modelljei: KayKit Holiday Bits (Kay Lousberg, CC0, lásd a `modellek` mappát).

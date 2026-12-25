@@ -1,7 +1,10 @@
-<!DOCTYPE html><html lang="hu"><head><meta charset="utf-8"><title>Karácsonyi Családi Kupa</title><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="tv.css"><link rel="stylesheet" href="nyito.css"><link rel="stylesheet" href="mozi.css"></head><body>
+<!DOCTYPE html><html lang="hu"><head><meta charset="utf-8"><title>Karácsonyi Családi Kupa</title><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="tv.css"><link rel="stylesheet" href="nyito.css"><link rel="stylesheet" href="mozi.css"><link rel="stylesheet" href="allo.css"></head><body>
 <canvas id="vaszon"></canvas><div id="cimkek"></div><div id="jatekui"></div>
 <div id="menu" hidden>
   <header><h1 id="cim"></h1></header>
+  <section id="csaktelefon"><h2>Csak telefonnal, tévé nélkül</h2><a href="csillagos.html">✨ Csillagos este<small>az ég azon az estén</small></a><a href="minigolf.html">⛳ Minigolf<small>1–4 játékos</small></a><a href="szokereso.html">🔤 Szókereső<small>többen</small></a><a href="megyecsata.html">🗺️ Megyecsata<small>2–8 játékos</small></a></section>
+  <button id="tevesnyito" type="button" aria-expanded="false" onclick="const n=this.parentNode.classList.toggle('teves');this.setAttribute('aria-expanded',n);this.textContent=n?'▲ Tévés játékok elrejtése':'📺 Tévés játékok mutatása';try{sessionStorage.setItem('teves',n?1:'')}catch{}">📺 Tévés játékok mutatása</button>
+  <p id="tevehez"><b>Nagy képernyős játékok</b>Ezekhez tévé vagy gép kell: ott megy a kép, a telefonok az irányítók.</p>
   <section id="belepo"><div id="qr" title="Kattints, ha nem nyílik meg a telefonokon: másik cím jön"></div><b>Olvasd be telefonnal vagy tablettel!</b><span id="cimszoveg"></span><small id="halozat"></small></section>
   <section id="tabla"><h2>Ponttábla <span id="letszam"></span></h2><ol id="sorok"></ol><button id="nullaz" class="kicsi">Pontok nullázása</button></section>
   <a id="honlap" href="https://onlinekatapultstudio.hu/" target="_blank" rel="noopener">Készítette: Klima Zsolt<u>onlinekatapultstudio.hu</u></a>
@@ -9,10 +12,11 @@
   <p id="utem" role="status" hidden></p>
   <nav id="jatekok"></nav><p id="leiras"></p>
 </div>
+<script>try{if(sessionStorage.getItem('teves'))document.getElementById('tevesnyito').click()}catch{}</script>
 <div id="bemondo" hidden></div><div id="ismerteto" hidden></div><div id="szamlalo" hidden></div>
 <div id="eredmeny" hidden></div>
 <div id="szunetjel" hidden><b>Szünet</b><span>Folytatás: szóköz vagy a ▶ gomb</span></div>
 <div id="eszkoz"><button id="b-menu" title="Vissza a menübe (Esc)">Menü</button><button id="b-szunet" title="Szünet (szóköz)">Szünet</button><button id="b-hang" title="Hang (N)">Hang</button><button id="b-beszed" title="Felolvasás (B)">Felolvasás</button><button id="b-teljes" title="Teljes képernyő (F)">Teljes kép</button></div>
 <div id="uzenet" hidden></div>
-<div id="kezdo"><h1 id="kcim">Karácsonyi Családi Kupa</h1><button id="indul" disabled>Egy pillanat…</button><p>Ez a gomb kapcsolja be a zenét és a teljes képernyőt.</p><a href="https://onlinekatapultstudio.hu/" target="_blank" rel="noopener">Készítette: Klima Zsolt<u>onlinekatapultstudio.hu</u></a></div>
+<div id="kezdo"><h1 id="kcim">Karácsonyi Családi Kupa</h1><div id="telefonos"><b>Nincs tévé? Telefonon is megy:</b><a href="csillagos.html">✨ Csillagos este: a te csillagod</a><a href="minigolf.html">⛳ Minigolf (1–4 játékos)</a><a href="szokereso.html">🔤 Szókereső többen</a><a href="megyecsata.html">🗺️ Megyecsata (2–8 játékos)</a></div><button id="indul" disabled>Egy pillanat…</button><p>Ez a gomb kapcsolja be a zenét és a teljes képernyőt.</p><a href="https://onlinekatapultstudio.hu/" target="_blank" rel="noopener">Készítette: Klima Zsolt<u>onlinekatapultstudio.hu</u></a></div>
 <script type="module" src="js/gazda.js"></script><script type="module" src="js/mozi.js"></script></body></html>

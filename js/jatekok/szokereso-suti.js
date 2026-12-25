@@ -25,6 +25,12 @@ function rajzol(betu,C){const c=document.createElement('canvas');c.width=c.heigh
   return c}
 const kesz=new Map();
 // Új vászonelem a kért betűvel; betu=' ' az üres (még meg nem írt) lapka. px: a kép oldala képpontban.
-export function suti(betu,px){const C=Math.max(48,Math.min(420,Math.ceil(px/16)*16)),k=betu+C;if(!kesz.has(k)){if(kesz.size>160)kesz.clear();kesz.set(k,rajzol(betu,C))}const m=kesz.get(k),c=document.createElement('canvas');c.width=c.height=C;c.getContext('2d').drawImage(m,0,0);c.className='suti';return c}
+// A kész képeket a telefon háttérben eldobhatja (üres lapkák): visszatéréskor mindet újrarajzoljuk.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kesz.clear()});
+// A lecserélt vásznak memóriáját azonnal visszaadjuk: az iPhone Safari kerete szűk, és ha betelik, nem rajzol többet.
+export const elenged=e=>{for(const c of e.querySelectorAll('canvas'))c.width=c.height=0};
+export function suti(betu,px){try{const C=Math.max(48,Math.min(420,Math.ceil(px/16)*16)),k=betu+C;if(!kesz.has(k)){if(kesz.size>160)kesz.clear();kesz.set(k,rajzol(betu,C))}const m=kesz.get(k),c=document.createElement('canvas');c.width=c.height=C;c.getContext('2d').drawImage(m,0,0);c.className='suti';return c}
+  catch{// ha nincs rajzfelület, a betű akkor is látsszon
+    const c=document.createElement('b');c.className='suti';c.textContent=betu.toLocaleUpperCase('hu');c.style.cssText=`display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#c98241;color:#fff;font-weight:900;font-size:${Math.max(16,Math.round(px*.22))}px;clip-path:polygon(50% 0,92% 22%,92% 77%,50% 100%,8% 77%,8% 22%)`;return c}}
 // Méhsejtrács: sorok=[5,4] vagy [3,3,3] (egyforma soroknál minden második fél lapkával beljebb); a lapkák bal felső sarka és az egész mérete képméretben
 export function racs(sorok){const h=ARANY*.866,w=Math.max(...sorok),l=[],pl=sorok.length>1&&sorok.every(d=>d===w);sorok.forEach((db,s)=>{for(let i=0;i<db;i++)l.push({x:((pl?s%2*.5:(w-db)/2)+i)*ARANY,y:s*h})});return{l,w:(w-1+(pl?.5:0))*ARANY+1,h:(sorok.length-1)*h+1}}

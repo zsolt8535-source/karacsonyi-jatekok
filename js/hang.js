@@ -111,7 +111,7 @@ function eredetiNevMondas(xs,hossz=()=>{}){if(!ac||nema)return false;bemondoAll(
     m.forras.at(-1).onended=()=>{vege();g.disconnect()};setTimeout(vege,(t-t0)*1e3+400);hossz(t-t0)})().catch(vege);return true}
 
 // Felvett zene: a menüé és a játékoké. Egyszerre csak a szükséges sáv van a memóriában; ismétléskor és váltáskor 1 mp-es átúszás.
-const SAVOK={verseny:'verseny',leghoki:'verseny',kigyo:'jatek',hogolyo:'jatek',torony:'jatek',kiaz:'csendes',rajz:'csendes',hovar:'csendes',szokereso:'csendes',renszarvas:'jatek',hobuli:'jatek',puki:'jatek',mikulas:'csendes',grincs:'csendes',minigolf:'jatek',manocsuzli:'jatek',bujocska:'jatek',hatproba:'jatek',aknakereso:'jatek',gombfoci:'jatek'},USZAS=1;
+const SAVOK={verseny:'verseny',leghoki:'verseny',kigyo:'jatek',hogolyo:'jatek',torony:'jatek',kiaz:'csendes',rajz:'csendes',hovar:'csendes',szokereso:'csendes',renszarvas:'jatek',hobuli:'jatek',puki:'jatek',mikulas:'csendes',grincs:'csendes',minigolf:'jatek',manocsuzli:'jatek',bujocska:'jatek',hatproba:'jatek',aknakereso:'jatek',gombfoci:'jatek',csillag:'csendes'},USZAS=1;
 // Egy fajtához több sáv is van. A menüben véletlennel indul, és a sáv végén a következő jön; játékban indításonként másik szól, mint legutóbb.
 // Ha egy sáv fájlja nincs meg, a fajta első sávja szól helyette.
 const VALTOZAT={menu:['menu','menu-2','menu-3','menu-4'],jatek:['jatek','jatek-2'],verseny:['verseny','verseny-2'],csendes:['csendes','csendes-2']},zeneVolt=f=>{try{return localStorage.getItem('zene-'+f)}catch{return null}};

@@ -2,7 +2,7 @@
 // Gépi hang nincs: ha egy felvétel hiányzik, csak a felirat jelenik meg. A legelső fájl hiányából tudja, hogy még nincs felvétel.
 import {SZOVEG,LISTA} from './minigolf-szoveg.js';
 const MAPPA=new URL('../../minigolf-hang/',import.meta.url);let ac=null,ki,tolt=null,most=null,utolso=-1e9;const puffer=new Map(),pakli={};
-const keszAc=()=>{try{if(!ac){ac=new AudioContext();ki=ac.createDynamicsCompressor();ki.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}catch{return null}};
+const keszAc=()=>{try{if(!ac){ac=new AudioContext();ki=ac.createDynamicsCompressor();ki.connect(ac.destination)}if(ac.state!=='running')ac.resume();return ac}catch{return null}};
 const egy=async(f,c=ac)=>{const r=await fetch(new URL(f+'.mp3',MAPPA));if(!r.ok)return false;const b=await c.decodeAudioData(await r.arrayBuffer()),d=b.getChannelData(0);let s=0,n=0;for(let i=0;i<d.length;i+=4){const x=d[i]*d[i];if(x>4e-4){s+=x;n++}}puffer.set(f,{b,g:n?Math.max(.7,Math.min(2,.18/Math.sqrt(s/n))):1});return true};
 // Az ismertető mondatai előre, a menü betöltésekor: az elsőnek a játék indításakor rögtön szólnia kell. (A kicsomagoláshoz nem kell élő hangkör.)
 export const elotolt=()=>{const c=new OfflineAudioContext(1,1,44100);return Promise.all(LISTA.filter(x=>/^(kezdes|szabaly)-/.test(x.fajl)).map(x=>egy(x.fajl,c).catch(()=>{})))};

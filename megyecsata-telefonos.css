@@ -1,0 +1,68 @@
+/* Megyecsata tévé nélkül: a csak telefonos változat saját elemei (alap: telefon.css, telefonos.css, megyecsata.css) */
+#lap{gap:8px}
+#lap>*{flex-shrink:0}
+#lap>h1{text-align:center}
+.mcs-fej{display:flex;align-items:center;gap:8px;min-height:40px}
+.mcs-fej img,.mcs-potty{width:40px;height:40px;border-radius:50%;flex:none}
+.mcs-fej>b{flex:1;min-width:0;display:grid;line-height:1.1;font-size:18px;font-weight:900}
+.mcs-fej>b *{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcs-fej>b small{font-size:13px;font-weight:700;opacity:.85}
+.mcs-pont{flex:none;background:var(--c);color:#fff;border-radius:99px;padding:4px 12px;font-weight:900;white-space:nowrap;text-shadow:0 1px 2px #000a}
+#lap .mct-jel{font-size:15px}
+.mcs-mondat{text-align:center;font-weight:800;font-size:18px;display:grid;gap:2px}
+.mcs-mondat b{font-size:20px;color:var(--arany)}
+/* a #lap azért kell, mert a közös megyecsata.css később is betöltődik */
+#lap .mcs-terkep path{opacity:1;stroke-width:3}
+#lap .mcs-terkep path.uj{stroke:var(--arany);stroke-width:11}
+#lap .mcs-terkep path.harc{stroke:var(--arany);stroke-width:12;animation:mc-villog .6s ease-in-out infinite}
+#lap .mcs-terkep text{fill:#fff;font-size:36px;text-anchor:middle;paint-order:stroke;stroke:#0d1b45;stroke-width:6;pointer-events:none}
+.mcs-allas{list-style:none;padding:0;display:grid;gap:4px}
+.mcs-allas li{display:flex;align-items:center;gap:7px;min-height:32px;padding:3px 9px;border-radius:10px;background:#ffffff17;border-left:7px solid var(--c);font-size:15px}
+.mcs-allas li.v{background:#ffffff38;box-shadow:0 0 0 2px var(--c)}
+.mcs-allas i{font-style:normal;flex:none}
+.mcs-allas b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900}
+.mcs-allas small{flex:none;opacity:.8;font-size:13px}
+.mcs-allas span{flex:none;font-weight:900;min-width:3.6em;text-align:right}
+/* megoldás */
+.mcs-kicsik{font-size:17px}
+.mcs-valaszok{display:grid;gap:6px}
+.mcs-v{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;padding:6px 12px;border-radius:14px;background:var(--krem);color:var(--tinta);font-size:16px;font-weight:800;opacity:.65}
+.mcs-v.jo{background:#1d8a4b;color:#fff;opacity:1}
+.mcs-v>b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;font-size:14px}
+.mcs-v>span{flex:1;min-width:0}
+.mcs-v>p{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:100%;margin-left:auto}
+.mcs-v em{font-style:normal;font-size:13px;font-weight:900;background:var(--c);color:#fff;border-radius:99px;padding:1px 8px;text-shadow:0 1px 2px #000a;box-shadow:0 0 0 1px #fff}
+.mcs-helyes{text-align:center;font-size:24px;font-weight:900;color:#7ff0ae}
+.mcs-tippek{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcs-tippek>div{display:grid;align-content:start;gap:4px;border:3px solid var(--c);border-radius:14px;padding:8px;text-align:center;opacity:.65;overflow-wrap:anywhere}
+.mcs-tippek>div.nyer{opacity:1;background:#ffffff2b}
+.mcs-tippek b{font-weight:900}
+/* váró, vége */
+.mcs-varok img{width:34px;height:34px;border-radius:50%}
+.mcs-qr img{width:min(80vw,42dvh,300px);height:auto;border-radius:12px}
+.mcs-gyoz{font-size:25px}
+.mcs-kilep{margin-top:auto}
+#lap .mcs-gyoz~.mcs-kilep{min-height:42px}
+#lap .megoszt{flex:none}
+/* fejléc: némító gomb */
+.mcs-nemit{flex:none;width:38px;height:38px;border-radius:50%;background:#ffffff26;font-size:17px;padding:0}
+/* konfetti a győztesnek */
+.mcs-konfetti{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.mcs-konfetti i{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:mcs-hull linear both}
+@keyframes mcs-hull{to{transform:translate(var(--s),110dvh) rotate(900deg)}}
+@media(prefers-reduced-motion:reduce){.mcs-konfetti{display:none}}
+/* megyeválasztás: a térkép és a gomb mindig látszik, a névsor a maradék helyen görgethető */
+#lap .mct-terkep+button.fo{font-size:19px;line-height:1.15;min-height:52px;padding:4px 8px}
+#lap .mct-lista{grid-template-columns:repeat(3,1fr);gap:6px;flex:1 1 0;min-height:96px;overflow:auto;align-content:start;touch-action:pan-y}
+#lap .mct-lista button{min-height:42px;font-size:13px;line-height:1.1;padding:3px 4px;overflow-wrap:anywhere;hyphens:auto}
+@media(max-height:700px){.mcs-gyoz~.mcs-terkep{width:56%;align-self:center}}
+@media(max-height:620px){
+  #lap{gap:6px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .mcs-fej,.mcs-fej img,.mcs-potty{min-height:34px}.mcs-fej img,.mcs-potty{width:34px;height:34px}
+  #lap .mct-k{font-size:17px}#lap h1{font-size:22px}
+  .mcs-v{min-height:40px;padding:4px 10px;font-size:15px}.mcs-mondat{font-size:16px}.mcs-mondat b{font-size:17px}
+  .mcs-allas li{min-height:28px;padding:2px 8px;font-size:14px}
+  .mcs-gyoz~.mcs-terkep{width:50%;align-self:center}
+  .mcs-nemit{width:34px;height:34px}
+  #lap .mct-v{min-height:54px}
+}

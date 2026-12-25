@@ -43,3 +43,5 @@
 @media(max-height:620px){.skt-lista{height:48px}main:has(.skt-mez){gap:7px}main:has(.skt-mez) .en img{width:36px;height:36px}.skt-mez{min-height:180px}.skt-szo{height:48px}.skt-gombok button{min-height:62px}}
 /* fekvő telefon: a betűk balra, minden más jobbra */
 @media(orientation:landscape) and (max-height:430px){main:has(.skt-mez){display:grid;grid-template:auto auto auto auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);gap:7px 14px}main:has(.skt-mez) .en{display:none}.skt-mez{grid-column:1;grid-row:1/6;min-height:0;height:100%}.skt-fej,.skt-jel,.skt-szo,.skt-gombok,.skt-lista{grid-column:2;margin:0}.skt-szo{height:46px}.skt-gombok button{min-height:62px}.skt-lista{height:100%;min-height:0}}
+/* fekvő telefon, szavazás: a két gomb egymás mellett, hogy mindkettő látsszon */
+@media(orientation:landscape) and (max-height:430px){main:has(.skt-kerdes){gap:5px}main:has(.skt-kerdes) .en{display:none}.skt-dontes{grid-template-columns:1fr 1fr;flex:none;min-height:0;height:72px;gap:12px;margin-top:2px}.skt-dontes button{font-size:21px}.skt-nagyszo{margin:0}.skt-kerdes{font-size:20px}.skt-kie{font-size:15px}main:has(.skt-kerdes) .skt-jel{margin:0;font-size:15px}}

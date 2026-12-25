@@ -10,3 +10,8 @@
 /* Betöltés közben a játékok előre kirajzolása ne villogjon át: amíg a gomb tiltott, a háttér teljesen takar */
 #kezdo:has(#indul:disabled){background:radial-gradient(circle at 50% 40%,#1c3380,#0d1b45)}
 body:has(#kezdo) #eszkoz{opacity:.95;z-index:51}
+/* érintős eszközön: a tévé nélküli játékok belépői */
+#telefonos{display:none}
+@media(pointer:coarse) and (max-width:1100px){#kezdo #telefonos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;position:absolute;left:10px;right:10px;top:38%;font:800 15px/1.3 'Avenir Next',Roboto,system-ui,sans-serif;color:#fff;text-align:center;text-shadow:0 1px 4px #000}
+#kezdo #telefonos b{width:100%}
+#kezdo #telefonos a{position:static;padding:11px 14px;border-radius:14px;background:#fff8ea;color:#1a2550;font-size:16px;font-weight:900;text-shadow:none;box-shadow:0 3px 10px #0008}}

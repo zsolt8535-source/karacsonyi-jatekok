@@ -1,0 +1,84 @@
+/* „Csillagos este” – tévé (.cse) és telefon (.cset-) */
+.cse{position:absolute;inset:0;pointer-events:auto;background:linear-gradient(#070d2b,#121e55 60%,#2b2160);color:#fff;font-size:calc(1.45*var(--u,9px))}
+.cse-eg{position:absolute;inset:0;width:100%;height:100%}
+.cse-oldal{position:absolute;right:2vw;top:2vh;bottom:10vh;width:35vw;display:flex;flex-direction:column;gap:.7em;background:#0d1b45e0;border:2px solid #ffffff1f;border-radius:1.2em;padding:1.1em 1.3em;min-height:0}
+.cse h2{font-size:2.1em;color:#ffc83d;font-weight:900;margin:0;line-height:1.05}
+.cse p{margin:0;line-height:1.35;font-weight:600}
+.cse-test{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:.45em}
+.cse-test>*{flex:none}
+.cse button{font-weight:800;background:#ffffff24;padding:.5em 1.2em;font-size:1em}
+.cse button:disabled{opacity:.4;cursor:default}
+.cse .cse-fo{background:var(--piros,#d8344a);color:#fff}
+.cse-gombok{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.cse label{display:flex;flex-direction:column;gap:.2em;font-weight:700;font-size:.92em}
+.cse input,.cse select{font:inherit;color:#1a2550;background:#fff;border:0;border-radius:.5em;padding:.35em .6em;width:100%;box-sizing:border-box}
+/* az űrlap középen, három kártyán */
+.cse.urlap .cse-oldal{left:5vw;right:5vw;width:auto;background:none;border:0;justify-content:center;align-items:center;text-align:center}
+.cse.urlap h2{font-size:3em}
+.cse-al{color:#cdd9ff}
+.cse-kartyak{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em;width:100%;max-width:62em;text-align:left;margin:.6em 0}
+.cse-kartyak section{background:#1a2a6ecc;border:2px solid #ffffff26;border-radius:1em;padding:.8em 1.1em 1em;display:flex;flex-direction:column;gap:.55em}
+.cse-kartyak h3{margin:0;font-size:1.35em;color:#ffc83d}
+.cse-kartyak h3 i{font-style:normal;color:#7ee2a0}
+.cse.urlap .cse-gombok{justify-content:center}
+.cse.urlap .cse-fo{font-size:1.35em}
+.cse-mikor{color:#ffc83d;font-weight:900}
+.cse-jegy{display:flex;align-items:center;gap:.5em}
+.cse-jegy span{font-size:2.6em;line-height:1;color:#ffc83d}
+.cse-jegy b{font-size:1.8em}
+.cse-adatok{display:grid;grid-template-columns:1fr 1fr;gap:.45em}
+.cse-adat{background:#ffffff14;border-radius:.7em;padding:.25em .7em;display:flex;flex-direction:column}
+.cse-adat small{color:#aebdf0;font-weight:700;font-size:.75em}
+.cse-adat b{font-size:.98em;line-height:1.2}
+.cse-csillag{background:#ffc83d22;border-radius:.8em;padding:.5em .8em}
+.cse-nev{background:#ffc83d;color:#0b1440;border-radius:.8em;padding:.35em .8em;text-align:center;display:flex;flex-direction:column}
+.cse-nev b{font-size:2.1em;font-weight:900;line-height:1.1}
+.cse-nev span{font-weight:800;font-size:.98em}
+.cse-ma{border:2px solid #ffc83d;border-radius:.8em;padding:.4em .8em;display:flex;flex-direction:column;gap:.2em}
+.cse-ma>b{color:#ffc83d}
+.cse h5{margin:.2em 0 0;font-size:1.05em;color:#7ee2a0}
+.cse .cse-tudtad,.cse .cse-bolygo{font-size:.9em;color:#cdd9ff}
+.cse-paros{display:flex;justify-content:center;align-items:center;gap:.6em;font-size:1.15em;text-align:center}
+.cse-paros span{color:#ff8fc7;font-size:2em}
+.cse h4{margin:.2em 0 0;font-size:1.9em;color:#ffc83d;text-align:center}
+.cse-nagy{font-size:1.25em;text-align:center}
+.cse-apro{font-size:.82em;color:#aebdf0;text-align:center}
+.cse-uzen{min-height:1.35em;font-weight:800}
+.cse-uzen.jo{color:#7ee2a0}
+.cse-uzen.baj{color:#ff9d9d}
+/* a tévés lap alatt ne takarjon rá a felirat */
+body.csillag #bemondo:not(.nev){display:none}
+/* telefon */
+.cset-fulek{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cset-fulek button{min-height:46px;background:#ffffff1c;font-weight:800;padding:4px}
+.cset-fulek button.v{background:var(--arany,#ffc83d);color:var(--tinta,#1a2550)}
+.cset-urlap{display:flex;flex-direction:column;gap:10px}
+.cset-urlap label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.cset-urlap input,.cset-urlap select{font:inherit;font-size:18px;height:50px;width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:0 14px;background:#fff;color:#1a2550;-webkit-appearance:none;appearance:none;min-width:0}
+.cset-kuld{min-height:52px;background:var(--krem,#fff8ea);color:var(--tinta,#1a2550);font-weight:900;font-size:18px;flex:none}
+.cset-kicsi{min-height:46px;background:#ffffff1f;flex:none}
+.cset-uzen{min-height:1.4em;font-weight:800;text-align:center}
+.cset-uzen.jo{color:#7ee2a0}
+.cset-uzen.baj{color:#ff9d9d}
+.cset-lapozo{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.cset-lapozo button{min-height:58px;background:#ffffff24;font-weight:900}
+.cset-lapozo button.fo{background:var(--piros,#d8344a)}
+.cset-lapozo button:disabled{opacity:.4}
+.cset-kep{display:flex;flex-direction:column;gap:8px;text-align:center}
+.cset-kep img{width:100%;border-radius:14px;-webkit-touch-callout:default}
+.cset-kep a{color:var(--arany,#ffc83d);font-weight:900;font-size:19px;padding:8px}
+/* álló telefon: felül az égbolt, alatta a szöveg, az egész lap görgethető */
+@media (orientation:portrait) and (max-width:700px){
+.cse{position:fixed;font-size:16px;display:flex;flex-direction:column;overflow:auto;-webkit-overflow-scrolling:touch}
+.cse-eg{position:static;display:block;width:100%;height:112vw;flex:none}
+.cse-eg[hidden]{display:none}
+.cse.veg .cse-eg{height:72vw}
+.cse-oldal,.cse.urlap .cse-oldal{position:static;width:auto;flex:none;margin:0 10px calc(14px + env(safe-area-inset-bottom))}
+.cse.urlap .cse-oldal{margin-top:calc(14px + env(safe-area-inset-top));justify-content:flex-start}
+.cse-test{flex:none;overflow:visible}
+.cse-kartyak{grid-template-columns:1fr}
+.cse button{min-height:48px}
+.cse-gombok{position:sticky;bottom:0;background:#0d1b45;padding:.5em 0;z-index:1}
+.cse.urlap .cse-gombok{position:static;flex-direction:column;align-items:stretch;background:none}
+.cse input,.cse select{font-size:17px;min-height:46px;-webkit-appearance:none;appearance:none;min-width:0}
+}

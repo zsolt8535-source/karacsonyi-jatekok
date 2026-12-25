@@ -7,6 +7,7 @@ import bujocska from './jatekok/bujocska-telefon.js';
 import hatproba from './jatekok/hatproba-telefon.js';
 import aknakereso from './jatekok/aknakereso-telefon.js';
 import gombfoci from './jatekok/gombfoci-telefon.js';
+import csillag from './jatekok/csillag-telefon.js';
 import {megyecsataNezetek} from './jatekok/megyecsata-telefon.js';
 import {rajzNezetek} from './jatekok/rajz-telefon.js';import hogolyo from './jatekok/hogolyo-telefon.js';import {Kormany,Irany} from './huzokar.js';import vezeto from './vezeto.js';
 const lap=document.getElementById('lap'),vonal=document.getElementById('vonal');
@@ -115,6 +116,7 @@ N.bujocska=bujocska({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren});
 N.hatproba=hatproba({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren});
 N.aknakereso=aknakereso({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren});
 N.gombfoci=gombfoci({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren});
+N.csillag=csillag({el,rajzol,be,rezeg,veg,ebren});
 let friss=null;const vezerlo=vezeto({el,kuld,rezeg,ebren});// az elsőként belépő telefonján: játékválasztás, indítás, továbblépés
 // --- bekiabáló: csak akkor látszik, amikor épp nem te játszol (várakozol, kiestél, tippelsz)
 let bk=null;
@@ -126,13 +128,15 @@ function bekiabalo(kell){
     bk=el('form',{id:'bk',onsubmit(e){e.preventDefault();const sz=irj.value.trim();if(sz&&kuldd({sz})){irj.value='';irj.blur()}}},el('div',{},...en.bk.map((f,n)=>el('button',{type:'button',className:f.length>3?'szo':'',textContent:f,onclick:()=>kuldd({n})}))),el('div',{},irj,el('button',{textContent:'Küldés'})));
     document.body.append(bk)}
   lap.style.paddingBottom=bk.offsetHeight+8+'px'}
+// ha egy nézet kirajzolása elakad, fél másodperc múlva még egyszer megpróbálja
+function mutat(m,ujra=true){try{return(N[m.v]||N.var)(m)||null}catch(e){console.error(e);if(ujra)setTimeout(()=>{if(nez===m)friss=mutat(m,false)},500);return null}}
 function uz(m){
   if(m.t==='vez'){vezerlo.uz(m);return}
   if(['valaszt','nincsgazda','masutt','kirakva'].includes(m.t))vezerlo.lathato(false);else if(m.t==='v')vezerlo.lathato(true);
   if(m.t==='kep'){kepek.set(m.k,m.u);document.querySelectorAll('img').forEach(i=>{if(i.dataset.k===m.k)i.src=m.u});return}
   if(m.t==='valaszt'){friss=null;valaszt(m);return}
   if(m.t==='te'){en=m;document.documentElement.style.setProperty('--sz',m.szin);return}
-  if(m.t==='v'){nez=m;kv=null;friss=(N[m.v]||N.var)(m)||null;bekiabalo(m.v==='var'||m.v==='lista'||!!m.kiut||m.v==='hogolyo'&&m.szivek===0&&!m.vendeg);return}
+  if(m.t==='v'){nez=m;kv=null;friss=mutat(m);bekiabalo(m.v==='var'||m.v==='lista'||!!m.kiut||m.v==='hogolyo'&&m.szivek===0&&!m.vendeg);return}
   if(['valaszt','nincsgazda','masutt','kirakva'].includes(m.t))bekiabalo(false);
   if(m.t==='x'){if('pont'in m){en&&(en.pont=m.pont);const p=document.getElementById('pont');if(p)p.textContent=m.pont+' pont';if(m.plusz){const e=el('div',{className:'plusz',textContent:'+'+m.plusz+' pont'});document.body.append(e);setTimeout(()=>e.remove(),1500)}}if(m.rez)rezeg(m.rez);friss?.(m);return}
   if(m.t==='nincsgazda'){rajzol([el('p',{className:'kozep',textContent:'A tévén most nincs nyitva a játék. Amint elindul, magától kapcsolódom.'})]);return}
@@ -141,5 +145,6 @@ function uz(m){
   if(m.t==='kirakva'){kiv={nev:null,faj:null,mas:false,iras:'',kesz:false};en=null;kuld({t:'hello',k:tok})}
 }
 halo=await telefonHalo({uz,allapot(jo){vonal.hidden=jo},hiba(s){rajzol([el('p',{className:'kozep',textContent:s})])}});
+window.__megy=true;
 
 import {meresMegnyitas} from './meres.js';meresMegnyitas('/telefon');

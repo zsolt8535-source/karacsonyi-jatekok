@@ -1,0 +1,78 @@
+/* A főoldal álló telefonon: nem a tévés kép kicsinyítve, hanem telefonra rendezve, görgethető. Fektetve (és tévén) minden a régi.
+   A tv.css, nyito.css és mozi.css után töltődik be. */
+#csaktelefon,#tevehez,#tevesnyito{display:none}
+@media (orientation:portrait) and (max-width:700px){
+  html,body{font-size:15px}
+  /* ── nyitókép ── */
+  #kezdo#kezdo{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(62px + env(safe-area-inset-bottom))}
+  #kezdo#kezdo>*{position:static;transform:none;flex:none;max-width:100%}
+  #kezdo#kezdo h1{font-size:clamp(26px,8.4vw,36px);line-height:1.12;margin-bottom:auto;order:1}
+  #kezdo#kezdo #telefonos{display:flex;flex-direction:column;align-self:stretch;gap:8px;order:2;text-align:center;color:#fff;font-weight:900;font-size:16px;text-shadow:0 1px 5px #000}
+  #kezdo#kezdo #telefonos a{position:static;display:block;background:#fff8ea;color:#1a2550;border-radius:14px;padding:12px;font-size:18px;font-weight:900;text-shadow:none;box-shadow:0 3px 10px #0008}
+  #kezdo#kezdo #b-sugo-nyit{order:3;align-self:stretch;white-space:normal;font-size:14px;min-height:42px;padding:8px 14px;border-radius:14px}
+  #kezdo#kezdo #indul{order:4;font-size:24px;min-height:52px;padding:8px 40px;border-width:3px}
+  #kezdo#kezdo p{order:5;font-size:12px;line-height:1.35}
+  #kezdo#kezdo>a{order:6;font-size:12px;border-radius:10px;padding:6px 12px;text-align:center}
+  /* ── játékválasztó ── */
+  #menu#menu:not([hidden]){position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;gap:12px;overflow-y:auto;overscroll-behavior:contain;padding:calc(12px + env(safe-area-inset-top)) 10px calc(70px + env(safe-area-inset-bottom));background:linear-gradient(#0d1b45b0,#0d1b45e6 40%)}
+  #menu#menu>*{flex:none}
+  #menu#menu header{position:static;order:1}
+  #menu#menu h1{font-size:clamp(22px,7vw,30px);line-height:1.15}
+  #menu#menu #csaktelefon{display:grid;grid-template-columns:1fr 1fr;gap:8px;order:2}
+  #csaktelefon h2{grid-column:1/-1;font-size:17px;font-weight:900;text-align:center;color:#fff}
+  #csaktelefon a{display:grid;justify-items:center;align-content:center;gap:2px;min-height:76px;padding:10px 6px;background:#fff8ea;color:#1a2550;border-radius:16px;text-decoration:none;font-size:17px;font-weight:900;text-align:center;box-shadow:0 4px 0 #c9b98f}
+  #csaktelefon a small{font-size:12px;font-weight:700;opacity:.8}
+  #csaktelefon a:last-child:nth-child(even){grid-column:1/-1}
+  #menu#menu #tevehez{display:block;order:3;text-align:center;font-size:14px;line-height:1.35;color:#fff;margin-top:6px}
+  /* a tévés játékok alapból összecsukva: telefonon a három telefonos játék a lényeg */
+  #menu#menu #tevesnyito{display:block;order:3;align-self:stretch;min-height:50px;padding:10px;border-radius:14px;background:#ffffff26;color:#fff;font-size:16px;font-weight:900}
+  #menu#menu:not(.teves)>:is(#tevehez,#belepo,#tabla,#jatekok,#b-konnyu){display:none}
+  #menu#menu:not(.teves):not([hidden]){background:linear-gradient(#0d1b45d9,#0d1b4566 70%)}
+  #tevehez b{display:block;font-size:17px;font-weight:900;color:var(--arany)}
+  /* a QR-kód nagy, hogy egy másik telefon könnyen beolvassa */
+  #menu#menu #belepo{position:static;order:4;width:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border-radius:16px;text-align:center}
+  #menu#menu #belepo::before{align-self:stretch;height:8px}
+  #menu#menu #qr{width:min(82vw,340px)}
+  #menu#menu #belepo b{font-size:16px}
+  #menu#menu #cimszoveg{font-size:14px}
+  #menu#menu #halozat{font-size:12px}
+  #menu#menu #tabla{position:static;order:5;width:auto;padding:10px 12px;border-radius:16px}
+  #menu#menu #tabla h2{font-size:17px}
+  #menu#menu #sorok{display:block;columns:2;column-gap:12px;font-size:13px}
+  #menu#menu #sorok li{height:auto;font-size:13px;break-inside:avoid;margin-bottom:4px}
+  #menu#menu #nullaz{font-size:13px;min-height:36px;padding:6px 14px;margin-top:6px;border-radius:10px}
+  #menu#menu #jatekok{position:static;order:6;transform:none;width:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;pointer-events:auto}
+  #menu#menu #jatekok>.csoport{display:contents}
+  #menu#menu #jatekok>.csoport>i{grid-column:1/-1;writing-mode:horizontal-tb;transform:none;width:auto;height:auto;font-size:15px;line-height:1.2;padding:6px 10px;border-radius:10px;margin-top:4px}
+  #menu#menu #jatekok>.csoport>.jatek{width:auto;border-radius:12px}
+  #menu#menu #jatekok .elonezet{aspect-ratio:16/10;border-radius:12px}
+  #menu#menu #jatekok .jatek b{font-size:14px;line-height:1.15;padding:18px 6px 6px;border-radius:0 0 12px 12px}
+  #menu#menu #jatekok .jatek em{font-size:11px;top:5px;left:5px;padding:1px 7px}
+  #menu#menu #jatekok .jatek em[hidden]{display:none!important}
+  #menu#menu #jatekok .jatek.gyerek small{font-size:10px;top:5px;right:5px;line-height:1.6}
+  #menu#menu #jatekok #b-dij{width:auto;min-height:90px;border-radius:12px;padding:6px}
+  #menu#menu #jatekok #b-dij i{font-size:30px}
+  #menu#menu #jatekok #b-dij b{font-size:15px}
+  #menu#menu #b-konnyu{position:static;order:7;align-self:center;font-size:13px;min-height:40px;padding:8px 16px;border-radius:10px}
+  #menu#menu #honlap{position:static;order:8;width:auto;align-self:center;font-size:12px;text-align:center;border-radius:10px;padding:8px 14px}
+  #menu#menu #honlap u{font-size:13px}
+  #menu#menu #leiras{display:none}
+  /* ── alsó gombsor, üzenetek ── */
+  #eszkoz#eszkoz{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));gap:6px;opacity:1}
+  #eszkoz#eszkoz button{flex:1;min-height:42px;font-size:13px;padding:4px;border-radius:10px;background:#16296a}
+  body:has(#menu:not([hidden])) #eszkoz#eszkoz{left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0d1b45}
+  #bemondo#bemondo{font-size:16px;max-width:94vw;border-radius:16px}
+  #uzenet{font-size:13px;width:max-content;max-width:94vw}
+  /* a laptopos, „dugd be a töltőt” jellegű figyelmeztetés telefonon félrevezető */
+  #utem#utem{display:none}
+  /* ── ha mégis ezen a telefonon megy a játék ── */
+  .cimke,.cimke.nagy{font-size:12px}
+  #eredmeny#eredmeny{width:94vw;max-width:94vw;max-height:80vh;padding:14px;border-radius:18px}
+  #eredmeny#eredmeny h2{font-size:21px}
+  #eredmeny#eredmeny .sorok{grid-template-columns:1fr;gap:4px}
+  #eredmeny#eredmeny .sor{font-size:14px;grid-template-columns:1.6em 28px minmax(0,1fr) auto auto;gap:7px}
+  #eredmeny#eredmeny .sor img{width:28px;height:28px}
+  #eredmeny#eredmeny .gombok{flex-wrap:wrap;gap:8px;margin-top:12px}
+  #eredmeny#eredmeny .gombok button{font-size:16px;min-height:44px}
+  body:has(#menu[hidden]):not(:has(#kezdo:not([hidden])))::after{content:'↻ Fordítsd fektetve a telefont, úgy jobban látszik';position:fixed;left:8px;right:8px;bottom:calc(56px + env(safe-area-inset-bottom));padding:6px 10px;border-radius:10px;background:#0d1b45e0;color:#fff;font-size:13px;font-weight:800;text-align:center;pointer-events:none;z-index:29}
+}

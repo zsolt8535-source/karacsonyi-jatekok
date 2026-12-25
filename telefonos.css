@@ -1,0 +1,56 @@
+/* A tévé nélküli (csak telefonos) oldalak saját elemei; az alap a telefon.css */
+.egyedul{display:flex;flex-direction:column;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:none}
+#fej{display:flex;align-items:center;gap:8px;flex:none;padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left));background:#0a1536;white-space:nowrap}
+#fej button{flex:none;width:36px;height:36px;border-radius:50%;background:#ffffff26;font-size:16px}
+#fej b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:16px;font-weight:900}
+#fej span{flex:none;background:var(--arany);color:var(--tinta);border-radius:99px;padding:3px 10px;font-size:14px;font-weight:900}
+#fej i{flex:none;font-style:normal;font-weight:900;font-size:20px;min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums}#fej i.baj{color:#ff6b7d}
+#ter{flex:1;min-height:0;position:relative}
+#vaszon{position:absolute;inset:0;width:100%;height:100%;display:block}
+.egyedul #lap{position:absolute;inset:0;height:100%;z-index:2}
+.egyedul #lap.alap{background:linear-gradient(#0d1b45,#1d3a86)}
+.egyedul .mgcim h1{font-size:20px}.egyedul .mgido{display:none}
+/* ütés: a pálya a háttérben látszik, a húzómező átlátszó */
+.egyedul #lap:has(.mgmezo){padding:0;gap:0}.egyedul #lap:has(.mgmezo)>span{display:none}
+.egyedul .mgmezo{background:transparent;border-radius:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom));text-shadow:0 1px 3px #000c,0 0 10px #000a;box-shadow:none}
+.egyedul .mgmezo.m-mehet{box-shadow:inset 0 0 0 4px #5dff9a}.egyedul .mgmezo.m-bent{box-shadow:inset 0 0 0 4px var(--arany);color:var(--krem)}
+.egyedul .mgnagy{font-size:24px}.egyedul .mgalso{font-size:14px;line-height:1.2}
+.egyedul .mgkoz{display:none}.egyedul .mgero{right:8px;width:14px;top:30%;bottom:30%}
+#hir{position:absolute;left:50%;top:44px;transform:translateX(-50%);z-index:3;width:max-content;max-width:92%;background:#fff8ea;color:var(--tinta);border-radius:14px;padding:6px 14px;font-size:14px;font-weight:800;line-height:1.25;text-align:center;box-shadow:0 4px 14px #0008;pointer-events:none}
+#lapozo{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;gap:10px;padding:14px calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));background:#0d1b45ee;overflow:auto;touch-action:pan-y;text-align:center}
+#lapozo>:first-child{margin-top:auto}#lapozo>:last-child{margin-bottom:auto}
+#lapozo>*{flex:none;width:100%;max-width:440px;margin-inline:auto}
+#lapozo button{min-height:52px;background:#ffffff26;font-size:18px;font-weight:900}#lapozo button.fo{background:var(--piros);font-size:21px}
+#lapozo ol{list-style:none;padding:0;display:grid;gap:6px;text-align:left}
+#lapozo li,.allasl li{display:flex;align-items:center;gap:10px;background:#ffffff1c;border-radius:14px;padding:6px 12px;font-weight:900}
+#lapozo li img,.allasl li img{width:38px;height:38px;border-radius:50%;flex:none;background:var(--sz)}
+#lapozo li b,.allasl li b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lapozo li.en-sor,.allasl li.en-sor{background:var(--arany);color:var(--tinta)}
+#lapozo li small,.allasl li small{opacity:.8;white-space:nowrap}
+.allasl{list-style:none;padding:0;display:grid;gap:6px}
+.qrh{display:grid;place-items:center}.qrh canvas{width:min(84vw,max(240px,42vh),340px);height:auto;border-radius:12px}
+.sor2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sor2 button{min-height:50px;background:#ffffff26;font-weight:900}
+.kicsiszoveg{font-size:14px;opacity:.8;text-align:center}
+.alacsony{min-height:50px;flex:none;background:#ffffff26;font-weight:900}
+.egyedul .figurak{grid-template-columns:repeat(5,1fr)}.egyedul .figurak button{min-width:0;font-size:11px}
+@media(orientation:landscape){.egyedul .figurak{grid-template-columns:repeat(7,1fr);max-width:560px}#lapozo>.lepesek{font-size:18px;margin:0}#lapozo button:disabled{opacity:.6}}
+#lap.alap~#hir{top:auto;bottom:100px}
+@media(orientation:landscape){#lapozo li{padding:2px 10px}#lapozo li img{width:28px;height:28px}#lapozo ol{gap:3px}#lapozo{gap:6px}}
+/* minigolf többen */
+.egyedul.tobben .mgcim .mgido{display:grid}
+#enjel{position:absolute;z-index:1;transform:translate(-50%,-100%);background:var(--sz,var(--arany));color:var(--tinta);border-radius:99px;padding:1px 9px;font-size:13px;font-weight:900;box-shadow:0 2px 8px #0009;pointer-events:none;white-space:nowrap}
+#enjel[hidden]{display:none}
+#enjel::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--sz,var(--arany))}
+.egyedul #vonal{flex:none;background:var(--piros);color:#fff;text-align:center;font-size:14px;font-weight:800;padding:4px 10px}
+.egyedul #vonal[hidden]{display:none}
+#lapozo input{min-height:52px;font-size:19px}
+#lapozo>.hiba[hidden]{display:none}
+.sor3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#lapozo .sor3 button{min-height:44px;font-size:15px}
+#lapozo .sor3 button.v{background:var(--arany);color:var(--tinta)}
+#lapozo button.fo.masik{background:#1f9d5c}
+#lapozo button.ragad{position:sticky;bottom:0;z-index:1}
+#lapozo button.fo:disabled{opacity:.6}
+.egyedul #lapozo .figurak button{font-size:0;padding:2px;min-height:0}
+/* újratöltés utáni értesítés a gazda telefonon */
+.folytatas{position:fixed;z-index:10;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));max-width:440px;margin:0 auto;display:grid;gap:8px;padding:10px;border-radius:14px;background:#fff8ea;color:var(--tinta);text-align:center;box-shadow:0 4px 14px #0008}
+.folytatas button{min-height:48px;border-radius:12px;background:var(--piros);color:#fff;font-size:17px;font-weight:900}

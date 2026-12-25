@@ -1,20 +1,17 @@
 // Az autóverseny szabályai rajzolás nélkül. s = megtett út a pálya mentén (m), x = oldalra (m, jobbra pozitív).
-export const FEL=8.2,MAXV=24,SZEL=FEL-1.15;
+export const FEL=8.2,MAXV=24,SZEL=FEL-1.15,NITRO_VAR=60;
 const PONT=[[0,-115,0],[28.4,-115.3,2.1],[49.8,-94.8,3.5],[58.2,-65.7,4],[63.8,-44,4.7],[79.3,-30.1,7.1],[100.5,-12.2,11.4],[111.1,13.5,16.6],[104.1,39.5,20.9],[87.7,60.6,23.3],[69.5,78.4,24],[48.1,91.6,24.5],[23,93.5,25.9],[-0,85,28],[-19.5,78.9,29.2],[-43.2,82.2,28.3],[-74.4,84,25],[-100.8,69.6,20.6],[-107.7,40.8,17],[-98,11.9,14.8],[-87.5,-10.6,13.2],[-82.9,-31.4,11],[-76.8,-53,7.4],[-63.1,-71.3,3],[-44.8,-85.4,-0.3],[-24.8,-100.7,-1.2]];
 // A három pálya. A helyek a pálya hosszának hányadában: jeg=[ettől, eddig, oldalra, félszélesség] csúszós folt,
 // ugrato=bukkanó, gurulo=[hely, 'pingvin'?] keresztben mozgó akadály, hid=szakadék fölötti fahíd, to=befagyott tó, alagut=jégívek.
 export const PALYAK=[{id:'erdo',nev:'Hegyi szerpentin',pont:PONT,hid:[.45,.56],alagut:.66,
-    jeg:[[.17,.22,-3.5,4],[.29,.34,3,4],[.62,.66,-3.8,4],[.67,.71,3.8,4],[.85,.9,-2.5,4.5]],ugrato:[.25,.76],gurulo:[[.1,'szarvas'],[.39],[.81]],
-    fa:[[.135,-1],[.575,1],[.925,-1]],torlasz:[[.273,.29,-3.6,3.4],[.833,.848,3.6,3.4]],szivarvany:[[.728,.752,0,2.8]],
-    trambulin:[[.418,3.4]],sanc:[.955],lavina:[.615],pajzs:[[.16,0],[.57,-4]]},
+    // hegy: hóember és kidőlt fa
+    ugrato:[.25],fa:[[.135,-1],[.575,1]]},
   {id:'to',nev:'Jégtó',pont:[[0,-116.3,0],[29,-117.8,1.6],[53.4,-101.7,5.7],[66.6,-75.2,10.2],[73.9,-51,12.8],[83.8,-31.8,12.3],[93.3,-11.3,8.8],[93.3,11.3,4.2],[83.8,31.8,0.7],[73.9,51,0],[66.6,75.2,0],[53.4,101.7,0],[29,117.8,0],[-0,116.3,0],[-25.8,104.8,0],[-49,93.3,0],[-71,80.1,0],[-85.6,59.1,0],[-87,33,0.6],[-81.7,9.9,3.5],[-81.7,-9.9,7.5],[-87,-33,10.4],[-85.6,-59.1,10.8],[-71,-80.1,8.6],[-49,-93.3,4.8],[-25.8,-104.8,1.4]],to:{f:.5,r:64},alagut:.14,
-    jeg:[[.42,.47,-3.8,4],[.53,.58,3.8,4],[.1,.13,3,4],[.77,.83,-3,4.5],[.91,.94,0,4]],ugrato:[.22,.72,.88],gurulo:[[.46,'pingvin'],[.54,'pingvin'],[.69],[.76,'medve']],
-    lek:[[.415,3.6],[.492,-3.2],[.575,-3.6]],forgo:[.31,.625],szivarvany:[[.33,.355,0,2.8],[.962,.985,0,2.8]],
-    trambulin:[[.262,-3.2],[.845,3]],agyu:[[.39,0]],torlasz:[[.662,.678,-3.6,3.4]],fa:[[.75,-1]],pajzs:[[.065,3],[.6,3.2]]},
+    // tó: lék, jég, egy pingvin (hóember itt nincs)
+    hoember:0,jeg:[[.42,.47,-3.8,4],[.77,.83,-3,4.5]],gurulo:[[.69,'pingvin']],lek:[[.415,3.6],[.575,-3.6]],agyu:[[.39,0]]},
   {id:'falu',nev:'Dimbes-dombos falu',pont:[[0,-115.3,0],[27,-109.6,3.1],[47.6,-90.6,8.7],[61.9,-69.9,10.2],[76.8,-53,6.7],[94.7,-35.9,3.6],[108.2,-13.1,5.9],[108.2,13.1,11],[94.7,35.9,12.4],[76.8,53,7.8],[61.9,69.9,2.3],[47.6,90.6,2],[27,109.6,6.3],[-0,115.3,9],[-25.4,103.1,6.3],[-42.9,81.7,2],[-56.3,63.6,2.3],[-74.8,51.6,7.8],[-99.1,37.6,12.4],[-117.6,14.3,11],[-117.6,-14.3,5.9],[-99.1,-37.6,3.6],[-74.8,-51.6,6.7],[-56.3,-63.6,10.2],[-42.9,-81.7,8.7],[-25.4,-103.1,3.1]],
-    jeg:[[.15,.2,-3.5,4],[.43,.47,-3.5,4],[.57,.61,3,4],[.73,.77,3.5,4]],ugrato:[.1,.3,.5,.9],gurulo:[[.265,'szanko'],[.37],[.64],[.83],[.875,'szanko']],
-    forgo:[.135,.545,.71],torlasz:[[.02,.035,3.6,3.4],[.228,.243,-3.6,3.4],[.475,.49,3.6,3.4]],agyu:[[.405,-3.2]],
-    trambulin:[[.338,3.4]],fa:[[.665,1]],sanc:[.958],szivarvany:[[.855,.875,0,2.8]],pajzs:[[.32,-3],[.785,3]]}];
+    // falu: hóember és forgó cukorbot
+    forgo:[.135,.71],trambulin:[[.338,3.4]]}];
 export function palyaKeszit(P=PONT,elem=PALYAK.find(p=>p.pont===P)??{}){const n=P.length,nyers=[];const cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
   for(let i=0;i<n;i++)for(let j=0;j<120;j++){const t=j/120,q=k=>cr(P[(i+n-1)%n][k],P[i][k],P[(i+1)%n][k],P[(i+2)%n][k],t);nyers.push([q(0),q(2),q(1)])}
   let L=0;const h=[0];for(let i=1;i<=nyers.length;i++){const a=nyers[i-1],b=nyers[i%nyers.length];L+=Math.hypot(b[0]-a[0],b[2]-a[2]);h.push(L)}
@@ -41,13 +38,13 @@ export const karikak=(palya,e=palya.elem)=>(e.ugrato??[]).map((f,i)=>({s:f*palya
 const egyszeru=e=>({...e,fa:[],lek:[],forgo:[],lavina:[],torlasz:[],szivarvany:[],pajzs:[],agyu:[],sanc:[],trambulin:[],gurulo:(e.gurulo??[]).filter(([,mi])=>!mi||mi==='pingvin')});
 export class Verseny{
   constructor(palya,indulok,{korok=3,rnd=Math.random,mod='felnott',vihar=false,arany=false}={}){const gyerek=mod==='gyerek';Object.assign(this,{palya,korok,rnd,mod,t:0,esem:[],golyok:[],bombak:[],kesz:[],vege:false,elsoIdo:0});const L=palya.hossz;
-    this.cel=korok*L;this.autok=indulok.map((o,i)=>({id:o.id,robot:!!o.robot,gep:!!o.robot,ugyes:o.ugyes??.93,segit:o.segit!==false,sur:0,vissza:0,tetlen:0,s:-5-Math.floor(i/3)*6,x:(i%3-1)*4.4,v:0,vx:0,st:0,golyo:1,psi:0,lend:0,porog:0,vedett:0,szan:0,ido:0,hely:i+1,pajzs:0,magas:4.8,salto:false,repul:false,tl:false,sv:false,fal:0,gt:0,lev:0,levT:1,csusz:0,raketa:0,orias:0,nitro:gyerek?0:1,nitroT:0,bomba:gyerek?0:1,robb:0}));
+    this.cel=korok*L;this.autok=indulok.map((o,i)=>({id:o.id,robot:!!o.robot,gep:!!o.robot,ugyes:o.ugyes??.93,segit:o.segit!==false,sur:0,vissza:0,tetlen:0,s:-5-Math.floor(i/3)*6,x:(i%3-1)*4.4,v:0,vx:0,st:0,golyo:1,psi:0,lend:0,porog:0,vedett:0,szan:0,ido:0,hely:i+1,pajzs:0,magas:4.8,salto:false,repul:false,tl:false,sv:false,fal:0,gt:0,lev:0,levT:1,csusz:0,raketa:0,orias:0,nitro:gyerek?0:1,nitroT:0,nitroVar:0,bomba:gyerek?0:1,robb:0}));
     const e=gyerek?egyszeru(palya.elem):palya.elem;this.jeg=(e.jeg??[]).map(([a,b,x,w])=>({a:a*L,b:b*L,x,w}));this.ugrato=(e.ugrato??[]).map(f=>f*L);this.gurulo=(e.gurulo??[]).map(([f,mi],i)=>({s:f*L,x:0,fazis:i*2.3,mi,pingvin:mi==='pingvin'}));
-    this.karika=karikak(palya);this.vihar=vihar;this.szel=0;this.kuszob=arany?[.12,.3,.48,.66,.84]:[.3,(korok-1)/korok+.02];this.arany=(arany?[.1,.25,.4,.55,.7,.85]:[.2,.68]).map((f,i)=>({s:f*L,x:i%2?-2:2,ki:0,le:0,egyszer:false}));this.mikulasDb=0;this.ejt=null;this.aknak=[];
+    this.karika=karikak(palya);this.vihar=vihar;this.szel=0;this.kuszob=arany?[.2,.5,.8]:[.3,(korok-1)/korok+.02];this.arany=(arany?[.2,.55,.85]:[.45]).map((f,i)=>({s:f*L,x:i%2?-2:2,ki:0,le:0,egyszer:false}));this.mikulasDb=0;this.ejt=null;this.aknak=[];
     const rac=(db,f)=>Array.from({length:db},(_,i)=>f(i));
-    this.ajandek=rac(7,i=>i).flatMap(i=>[-4.6,0,4.6].filter((_,j)=>(i+j)%3!==0).map(x=>({s:(i+.55)/7*L,x,ki:0})));
-    this.gyors=rac(5,i=>({s:(i+.25)/5*L,x:[-4,3.5,0,4,-3][i]}));
-    this.hoember=rac(8,i=>({s:(i+.95)/8*L-14,x:[3.4,-4.4,.5,5,-2.2,-5,2,-.6][i],ki:0,r:2}));
+    this.ajandek=rac(2,i=>i).flatMap(i=>[-4.6,0,4.6].filter((_,j)=>(i+j)%3!==0).map(x=>({s:(i+.55)/2*L,x,ki:0})));
+    this.gyors=rac(2,i=>({s:(i+.25)/2*L,x:[-4,3.5][i]}));
+    const hn=palya.elem.hoember??3;this.hoember=rac(hn,i=>({s:(i+.6)/hn*L-14,x:[3.4,-4.4,.5][i%3],ki:0,r:2}));
     const sav=([a,b,x,w])=>({a:a*L,b:b*L,x,w});this.torlasz=(e.torlasz??[]).map(sav);this.szivarvany=(e.szivarvany??[]).map(sav);
     this.fa=(e.fa??[]).map(([f,o])=>({s:f*L,x:o*4.6,r:3.2}));this.lek=(e.lek??[]).map(([f,x])=>({s:f*L,x,r:2.2}));
     this.forgo=(e.forgo??[]).map((f,i)=>({s:f*L,a:i*1.7,w:i%2?-1.5:1.5}));this.lavina=(e.lavina??[]).map((f,i)=>({s0:f*L,s:f*L,x:0,i}));
@@ -66,9 +63,9 @@ export class Verseny{
   aktiv(){return this.autok.filter(a=>!a.ido)}
   jegen(s,x){const L=this.palya.hossz,m=((s%L)+L)%L;return this.jeg.some(j=>m>=j.a&&m<=j.b&&Math.abs(x-j.x)<j.w)}
   dob(id){const a=this.auto(id);if(!a||a.ido||a.golyo<1||a.szan>0||a.porog>0)return false;a.golyo--;this.golyok.push({id,s:a.s+3,x:a.x,v:a.v+34,t:0});this.esem.push({t:'dobas',id});return true}
-  nitroz(id){const a=this.auto(id);if(!a||a.ido||a.nitro<1||a.nitroT>0||a.szan>0)return false;a.nitro--;a.nitroT=1.6;a.porog=0;this.esem.push({t:'nitro',id});return true}
+  nitroz(id){const a=this.auto(id);if(!a||a.ido||a.nitro<1||a.nitroVar>0||a.szan>0)return false;a.nitro=0;a.nitroVar=NITRO_VAR;a.nitroT=1.6;a.porog=0;this.esem.push({t:'nitro',id});return true}
   // bomba az autó mögé: aki utánunk jön és ráhajt, annak felrobban (a sajátunk nem bánt)
-  lerak(id){const a=this.auto(id);if(!a||a.ido||a.bomba<1||a.szan>0)return false;a.bomba--;this.aknak.push({ki:id,s:a.s-4,x:a.x,t:0,vege:false});if(this.aknak.length>8)this.aknak.shift();this.esem.push({t:'lerak',id});return true}
+  lerak(id){const a=this.auto(id);if(!a||a.ido||a.bomba<1||a.szan>0)return false;a.bomba--;this.aknak.push({ki:id,s:a.s-4,x:a.x,t:0,vege:false});if(this.aknak.length>3)this.aknak.shift();this.esem.push({t:'lerak',id});return true}
   nezoDob(ki,celId){const a=this.auto(celId);if(!a||a.ido)return false;const T=1.25;this.bombak.push({ki,s:a.s+a.v*T,x:kozt(-FEL+1,FEL-1,a.x+(this.rnd()-.5)*5),t:T,T});return true}
   talal(a,ki){if(a.vedett>0||a.szan>0||a.ido||a.raketa>0||a.orias>0||a.pajzs>0)return;a.v*=.4;a.porog=.9;a.vedett=5;this.esem.push({t:'talalat',id:a.id,ki})}
   gondol(a,dt){a.gt-=dt;if(a.gt>0)return;a.gt=.12+this.rnd()*.12;let cel=kozt(-5,5,a.x*.6+Math.sign(this.palya.gorb(a.s+15))*Math.min(4,Math.abs(this.palya.gorb(a.s+15))*180)*.5),kozel=99;
@@ -111,6 +108,7 @@ export class Verseny{
     if(this.ejt!==null&&(this.ejt-=dt)<=0){this.ejt=null;for(const x of [-4.5,0,4.5])this.arany.push({s:Math.min(...akt.map(b=>b.s))+38,x,ki:0,le:.9,egyszer:true})}
     for(const a of this.autok){
       for(const k of ['lend','porog','vedett','fal','raketa','orias','nitroT','robb','pajzs'])a[k]=Math.max(0,a[k]-dt);
+      if(a.nitroVar>0){a.nitroVar=Math.max(0,a.nitroVar-dt);if(!a.nitroVar)a.nitro=1}
       if(a.ido){a.v+=(MAXV*.7-a.v)*dt;a.s+=a.v*dt;a.x+=(5.5-a.x)*dt;continue}
       if(a.szan>0){a.szan-=dt;a.psi=0;const tobbi=akt.filter(b=>b!==a&&!(b.szan>0)&&elso-b.s<40).map(b=>b.s),ide=Math.min(elso-13,Math.min(...tobbi,elso)-6);const u=1-Math.max(0,a.szan)/1.7;a.s=a.sz0+(Math.max(a.sz0,ide)-a.sz0)*u*u*(3-2*u);a.x*=1-dt*2;if(a.szan<=0){a.szan=0;a.v=MAXV*.9;a.vedett=2}continue}
       if(a.gep)this.gondol(a,dt);
@@ -140,7 +138,7 @@ export class Verseny{
       for(const o of this.aknak)if(!o.vege&&o.ki!==a.id&&o.t>.35&&!a.lev&&Math.abs(this.tav(o.s,a.s))<2&&Math.abs(o.x-a.x)<2.2){const ved=a.raketa>0||a.orias>0||a.pajzs>0;if(a.vedett>0&&!ved)continue;o.vege=true;if(!ved){a.v*=.3;a.porog=.9;a.vedett=3;a.robb=.8}this.esem.push({t:'robban',id:a.id,ki:o.ki,o,ved})}
       for(const o of this.arany)if(!o.ki&&!o.le&&!a.lev&&Math.abs(this.tav(o.s,a.s))<2.6&&Math.abs(o.x-a.x)<2.5){o.ki=o.egyszer?1e9:14;
         const mi=elso-a.s>4&&this.rnd()<.75?'raketa':'orias';a.raketa=mi==='raketa'?2.2:0;a.orias=mi==='orias'?4.5:0;a.porog=0;this.esem.push({t:'erd',id:a.id,mi})}
-      for(const o of this.ajandek)if(!o.ki&&Math.abs(this.tav(o.s,a.s))<2.3&&Math.abs(o.x-a.x)<2.3){o.ki=5;{const f=this.mod==='gyerek'?['golyo']:['golyo','bomba','nitro'],min=Math.min(...f.map(n=>a[n])),v=f.filter(n=>a[n]===min),mi=v[this.rnd()*v.length|0];a[mi]=Math.min(3,a[mi]+1)}this.esem.push({t:'ajandek',id:a.id,o})}
+      for(const o of this.ajandek)if(!o.ki&&Math.abs(this.tav(o.s,a.s))<2.3&&Math.abs(o.x-a.x)<2.3){o.ki=5;{const f=this.mod==='gyerek'?['golyo']:['golyo','bomba'],min=Math.min(...f.map(n=>a[n])),v=f.filter(n=>a[n]===min),mi=v[this.rnd()*v.length|0];a[mi]=Math.min(3,a[mi]+1)}this.esem.push({t:'ajandek',id:a.id,o})}
       for(const o of this.gyors)if(a.lend<.9&&Math.abs(this.tav(o.s,a.s))<2.6&&Math.abs(o.x-a.x)<2.4){a.lend=1.3;this.esem.push({t:'lendulet',id:a.id})}
       const atment=u=>{const d=this.tav(u,a.s);return d<=0&&d>-a.v*dt*1.5-.5},itt=(o,r)=>Math.abs(this.tav(o.s,a.s))<r&&Math.abs(o.x-a.x)<r,erinthetetlen=a.raketa>0||a.orias>0||a.pajzs>0;
       if(!a.lev&&a.v>12&&this.ugrato.some(atment))this.repit(a,.45+a.v/55,4.8,'ugras');

@@ -1,6 +1,6 @@
 // „Karácsonyi gombfoci”: két csapat a nagy asztalon, mindenki a saját (képes) gombját pöccinti a telefonján húzással.
 // 2 / 4 / 6 meccs, meccsenként más pálya és új csapatok; a pontokat a sorozat-modul gyűjti.
-import {Foci,IDO,W,H} from './gombfoci-logika.js';import {ujSorozat,hosszGombok,korVege} from '../sorozat.js';import {Szin,CSAPAT} from './gombfoci-szin.js';import {arckep} from '../allatok.js';import * as T from '../../vendor/three.module.js';
+import {Foci,IDO,W,H} from './gombfoci-logika.js';import {ujSorozat,hosszGombok,korVege} from '../sorozat.js';import {Szin,CSAPAT} from './gombfoci-szin.js';import {arckep,FAJNEVEK} from '../allatok.js';import * as T from '../../vendor/three.module.js';
 const stilus=document.createElement('link');stilus.rel='stylesheet';stilus.href=new URL('../../gombfoci.css',import.meta.url);document.head.append(stilus);
 const V=new T.Vector3(),GEPNEV=['Döme','Manci','Bubu','Pötyi','Zizi','Maszat'],GEPFAJ=['jegesmedve','egér','koala','tigris','nyuszi','medve','bagoly','pingvin'];
 const KORPERC=4.5;let szin;
@@ -25,7 +25,9 @@ export default{azon:'gombfoci',nev:'Karácsonyi gombfoci',leiras:'Igazi asztali 
     const szol=(cs,o={},mp=60)=>{const t=performance.now();if(t-(szoltMar.get(cs)??-1e9)<mp*1000||t-utoljara<4000&&!o.fontos)return false;if(!api.narr(cs,o))return false;szoltMar.set(cs,t);utoljara=t;return true};
     const kiir=(s,ms=2400,osztaly='')=>{nagy.textContent=s;nagy.className='gfnagy v '+osztaly;nagyT=ms/1000};
     const felvesz=(id,o)=>adat.set(id,{id,nev:o.nev,faj:o.faj,szin:o.szin});
-    const gepUj=()=>{const hasz=new Set([...adat.values()].map(a=>a.nev)),i=GEPNEV.findIndex(n=>!hasz.has(n)),k=i<0?adat.size:i,id='#'+k;felvesz(id,{nev:GEPNEV[k]||'Gép '+k,faj:GEPFAJ[k%GEPFAJ.length],szin:'#cccccc'});return id};
+    // olyan állat, amilyen embernek nincs (különben úgy látszik, mintha az én figurám lőne magától)
+    const gepFaj=()=>{const hasz=new Set([...adat.values()].map(a=>a.faj));return[...GEPFAJ,...FAJNEVEK].find(f=>!hasz.has(f))||'hóember'};
+    const gepUj=()=>{const hasz=new Set([...adat.values()].map(a=>a.nev)),i=GEPNEV.findIndex(n=>!hasz.has(n)),k=i<0?adat.size:i,id='#'+k;felvesz(id,{nev:GEPNEV[k]||'Gép '+k,faj:gepFaj(),szin:'#cccccc'});return id};
     // csapatok: a játékosok keverve, felváltva; mindkét oldal legalább három gomb
     function csapatok(){const js=api.bent().slice(0,api.HELY);for(let i=js.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[js[i],js[k]]=[js[k],js[i]]}adat.clear();const n=Math.max(3,Math.ceil(js.length/2)),l=[],db=[0,0];
       js.forEach((j,i)=>{felvesz(j.k,j);l.push({id:j.k,gep:!j.el,cs:i%2});db[i%2]++});for(const cs of[0,1])while(db[cs]<n){l.push({id:gepUj(),gep:true,cs});db[cs]++}return l}
@@ -80,8 +82,8 @@ export default{azon:'gombfoci',nev:'Karácsonyi gombfoci',leiras:'Igazi asztali 
         S.frissit(Math.min(.05,dt),b);
         if(fazis!=='osszes'&&!kartya.classList.contains('v'))for(const p of b.k){if(!S.fejhely(p.id,V))continue;const a=adat.get(p.id),j=J(p.id);V.z-=.95;api.cimke(p.id,a.nev,CSAPAT[p.cs].hex,V,S.cam,{ki:j?!j.el:false,nagy:false,j:null})}},
       uz(j,d){const p=b?.j(j.k);if(!p)return;if(d.a!=='c'&&d.a!=='l')return;const x=+d.x,y=+d.y;if(!Number.isFinite(x)||!Number.isFinite(y))return;if(d.a==='c'){jelT.set(j.k,performance.now());b.aim(j.k,x,y)}else{p.cel=null;if(fazis==='tipp'||fazis==='megy')b.lo(j.k,x,y)}},
-      csatlakozott(j){if(fazis==='osszes'||fazis==='kifut')return;utLo.set(j.k,b.t);let p=b.j(j.k);felvesz(j.k,j);if(p)p.gep=false;else{if(b.k.filter(q=>!q.gep).length>=api.HELY)return;p=b.jon(j.k);if(p.regi){adat.delete(p.regi);delete p.regi}}figurak();utAll.delete(j.k);api.nezet(j)},
-      visszatert(j){jat.csatlakozott(j)},megszakadt(j){const p=b.j(j.k);if(p){p.cel=null;if(fazis==='megy')p.gep=true}},
+      csatlakozott(j){if(fazis==='osszes'||fazis==='kifut')return;utLo.set(j.k,b.t);let p=b.j(j.k);felvesz(j.k,j);if(p)p.gep=false;else{if(b.k.filter(q=>!q.gep).length>=api.HELY)return;p=b.jon(j.k);if(p.regi){adat.delete(p.regi);delete p.regi}}for(const q of b.k)if(q.gep&&adat.get(q.id)?.faj===j.faj)adat.get(q.id).faj=gepFaj();figurak();utAll.delete(j.k);api.nezet(j)},
+      visszatert(j){jat.csatlakozott(j)},megszakadt(j){const p=b.j(j.k);if(p){p.cel=null;if(fazis==='megy')kiir(`${nev(j.k)} telefonja megszakadt: a gombja megvárja`,2600)}},
       kilepett(j){const p=b.j(j.k);if(!p)return;const id=gepUj();if(fazis!=='osszes')adat.delete(j.k);Object.assign(p,{id,gep:true,cel:null});figurak()},tovabb(){if(fazis==='tipp')kezd(2)},vezeto:()=>fazis==='tipp'?hosszGombok(KORPERC,kezd):null,
       vege(){elo=false;S.urit();document.body.classList.remove('gfoci','gftipp_')}};
     uj(true,'posz');if(opc.azonnal){Promise.resolve().then(()=>elo&&kezd(sor?.n))}else{lap();H_.zene('kivanunk')}return jat}};

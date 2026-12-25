@@ -1,11 +1,11 @@
 // „Ki van a hóemberben?”: a szabályok rajz és hang nélkül (node alól is próbálható). A tér közepe a 0,0; x jobbra, y hátrafelé (a tévén felfelé).
 // Sok egyforma hóember sétál; néhányban játékos bújik meg. Ajándékra állva kiássa, gyanús hóembert megbök. Tévedésnél a bökő bukik le.
-export const W=15,H=7.8,R=.95,SEB=3.1;
+export const W=15,H=7.8,R=.95,SEB=2.5;
 export const SZ={kever:5.5,bujik:170,olvad:45,hajra:22,asas:1,bok:2.9,hut:1.1,kint:3.8,ved:1,repul:2.7,turelem:.9,all:3,szet:.55,olv:2.6,no:.8,fogas:2};
 const hossz=Math.hypot,szogk=a=>Math.atan2(Math.sin(a),Math.cos(a)),kozt=(a,b,c)=>Math.max(a,Math.min(b,c));
 // a fenyőliget fái: kikerülendő körök, mögéjük el lehet bújni
 export const FAK=[[-10,2.6],[-9,-3.6],[-3.6,.4],[1.4,4.3],[2.2,-3.4],[8,1.4],[10.6,-3.9],[11,4.4]].map(([x,y])=>({x,y,r:1.05}));
-export const igaziDb=n=>Math.min(30,22+Math.round(n*.6));
+export const igaziDb=n=>Math.min(18,11+Math.round(n*.6));
 export class Banda{
   // ids: [{id,gep}]; gyak: gyakorlás, mindenki látszik, és semmiért nem jár büntetés
   constructor(ids,{rnd=Math.random,gyak=false,helyek=new Map(),csavar=''}={}){Object.assign(this,{rnd,gyak,csavar,fak:csavar==='liget'?FAK:[],szobor:null,sipT:18,aranyT:14,viharT:30,t:0,esem:[],vege:false,h:[],k:[],aj:[],ajKell:0,ujKell:[],fz:gyak?'gyak':'kever',sz:0,esoDb:0});

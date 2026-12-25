@@ -130,6 +130,14 @@ body:has(#jatekui .kerdes) #bemondo:not(.nev){top:auto;bottom:calc(6.4*var(--u))
 .mehetsor{align-items:center}.mehetsor p{flex:1;margin:0!important;font-size:calc(1.2*var(--u))!important}
 .futamok.palyas button.mehet{background:#2fae5b;color:#fff;font-size:calc(2.2*var(--u));font-weight:900;padding:calc(.6*var(--u)) calc(2.6*var(--u))}
 
+/* QR-kód nagyban (kattintásra) */
+#qrnagy{position:fixed;inset:0;z-index:999;background:#0b1030e8;display:grid;place-items:center;cursor:pointer}
+#qrnagy>div{background:var(--krem);color:var(--tinta);border-radius:2vmin;padding:2.5vmin;display:grid;gap:1.2vmin;justify-items:center;text-align:center;width:min(74vmin,92vw)}
+#qrnagy canvas{width:min(62vmin,82vw);display:block;image-rendering:pixelated}
+#qrnagy b{font-size:4vmin;font-weight:900}
+#qrnagy span{font-size:3.2vmin;word-break:break-all}
+#qrnagy button{font-size:2.2vmin;padding:.8vmin 2vmin;cursor:pointer}
+
 /* súgó (nyilvános változat) */
 #kezdo #b-sugo-nyit{bottom:calc(10.4*var(--u));background:var(--krem);color:var(--tinta);font-size:max(14px,calc(1.45*var(--u)));font-weight:900;padding:.55em 1.2em;border-radius:9em;box-shadow:none}
 body.jatekban #b-sugo{display:none}

@@ -87,7 +87,7 @@ export const vanFelvetel=n=>!!ac&&beszed.has(n);
 const narrUtolso=new Map(),narrVolt=new Map();
 export function narrValaszt(csoport,alap){const l=(NARRACIO[csoport]||[]).map((szoveg,i)=>({kulcs:`n-${csoport}-${i+1}`,szoveg}));if(alap)l.push({kulcs:alap});let van=l.filter(x=>beszed.has(x.kulcs));if(!van.length)return null;
   // a Szókeresőben egy mondat addig nem jön újra, amíg a helyzet mindegyik mondata el nem hangzott
-  if(/^(sz|mc|bj|hp|ak|gf|sor|leghoki|verseny)-/.test(csoport)){let v=narrVolt.get(csoport);v||narrVolt.set(csoport,v=new Set());let uj=van.filter(x=>!v.has(x.kulcs));if(!uj.length){v.clear();uj=van}const x=uj[Math.random()*uj.length|0];v.add(x.kulcs);return{...x,hossz:beszed.get(x.kulcs).b.duration}}
+  if(/^(sz|mc|bj|hp|ak|gf|sor|leghoki|verseny|rsz|torony|hogolyo|rajz|hovar|manocsuzli|puki)-/.test(csoport)){let v=narrVolt.get(csoport);v||narrVolt.set(csoport,v=new Set());let uj=van.filter(x=>!v.has(x.kulcs));if(!uj.length){v.clear();uj=van}const x=uj[Math.random()*uj.length|0];v.add(x.kulcs);return{...x,hossz:beszed.get(x.kulcs).b.duration}}
   let i=Math.random()*van.length|0;if(van.length>1&&van[i].kulcs===narrUtolso.get(csoport))i=(i+1)%van.length;narrUtolso.set(csoport,van[i].kulcs);return{...van[i],hossz:beszed.get(van[i].kulcs).b.duration}}
 export const NARR_ELLENORZES=()=>({kesz:narrKesz,keszJson:narrDb,betoltve:NARRACIO_LISTA.filter(x=>beszed.has(x.kulcs)).length});
 export function bemondoAll(){if(mond){const m=mond;mond=null;if(m.forras){m.g?.gain.setTargetAtTime(0,ac.currentTime,.02);for(const s of m.forras)s.stop(ac.currentTime+.1)}else{m.g.gain.setTargetAtTime(0,ac.currentTime,.02);m.s.stop(ac.currentTime+.1)}m.utana(false)}}

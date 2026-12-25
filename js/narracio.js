@@ -260,7 +260,7 @@ export const NARRACIO={
   'hp-fok2':["Most jön a java!", "Aki ezt túléli, kap egy bejglit. Talán."],
   'hp-hajra':["Utolsó húsz másodperc! Most vagy soha!", "Hajrá, mindjárt vége!","Még egy kis kitartás!","Most dől el minden!"],
   'hp-vezet':["Új vezetőnk van!", "Valaki nagyon belehúzott.", "Figyeljétek az élmezőnyt!"],
-  'hp-kozbe':["Ne a szomszédot nézd, hanem a lábad elé.", "A nagyi is ezt csinálná, csak lassabban.", "Ugrani ér, vetődni még jobban.", "Aki fél a jégtől, az ne menjen korcsolyázni.", "Ilyen mozgás után jár a süti.", "Látom, ki csal. Jó, nem látom.", "Egy kis testmozgás a bejgli után.", "Koncentrálj! A kanapé megvár.","A szomszéd szerint ez könnyű. Ő nem játszik.","Egyensúly, barátaim, egyensúly!","Valaki melegítsen be egy teát a vizeseknek."],
+  'hp-kozbe':["Ne a szomszédot nézd, hanem a lábad elé.", "A nagyi is ezt csinálná, csak lassabban.", "Ugrani ér, vetődni még jobban.", "Aki fél a jégtől, az ne menjen korcsolyázni.", "Ilyen mozgás után jár a süti.", "Látom, ki csal. Jó, nem látom.", "Egy kis testmozgás a bejgli után.", "Koncentrálj! A kanapé megvár.", "A szomszéd szerint ez könnyű. Ő nem játszik.", "Egyensúly, barátaim, egyensúly!", "Valaki melegítsen be egy teát a vizeseknek.", "Ugorj időben, ne utólag!", "A jég nem vár senkire.", "Aki megáll, az lemarad.", "Vetődj, ha közel van!", "Ezt most a kertből is hallani.", "Szép volt! Majdnem.", "Csak a talpad alá figyelj!", "Itt még bármi megfordulhat."],
   'ak-kor-ret':["Hógolyó-aknamező! A számok nem hazudnak, a szomszéd viszont igen. Ásás koppintással, zászló nyomva tartással."],
   'ak-kor-pingvin':["Pingvinjárat! Ők hason közlekednek, és nincs féklámpájuk."],
   'ak-kor-jeg':["Tükörjég! Megállni ma külön tudomány. Aki túlcsúszik, az rossz helyen ás."],
@@ -277,7 +277,7 @@ export const NARRACIO={
   'ak-arany':["Arany a hó alatt!", "Ez csillog! Öt pont."],
   'ak-tabla':["Az egész tábla tiszta! Új mező jön.", "Megtisztítottátok! Lássuk a következőt."],
   'ak-hajra':["Utolsó húsz másodperc a mezőn!", "Gyorsan, amíg olvad az idő!"],
-  'ak-kozbe':["Számolj, mielőtt ásol. Ez nem homokozó.", "Az egyes azt jelenti: egy. Csak mondom.", "Aki kapkod, az havat eszik.", "Kérdezd meg a szomszédot. Aztán ne hidd el.", "A zászló olcsóbb, mint a száraz sál.", "Látok valakit, aki csak tippel.", "Ez itt logika. Állítólag.", "Türelem, a hó nem szalad el.", "A nagymama szerint mindig a sarokban kell kezdeni.", "Két kettes egymás mellett. Na, gondolkozz!"],
+  'ak-kozbe':["Számolj, mielőtt ásol. Ez nem homokozó.", "Az egyes azt jelenti: egy. Csak mondom.", "Aki kapkod, az havat eszik.", "Kérdezd meg a szomszédot. Aztán ne hidd el.", "A zászló olcsóbb, mint a száraz sál.", "Látok valakit, aki csak tippel.", "Ez itt logika. Állítólag.", "Türelem, a hó nem szalad el.", "A nagymama szerint mindig a sarokban kell kezdeni.", "Két kettes egymás mellett. Na, gondolkozz!", "A zászló nem dísz, hanem figyelmeztetés.", "Ahol nulla, ott nyugodtan léphetsz.", "Valaki nagyon bátran ás.", "Szomszédolj okosan: nézd a számokat!", "Egy rossz lépés, és jön a hó a nyakba.", "Itt valaki biztosra megy. Vagy nem.", "Osszátok fel a táblát!", "Ez a sarok még érintetlen."],
   'gf-kor-posz':["Gombfoci! Húzd hátra, engedd el. Az ujjad a góllövő cipő."],
   'gf-kor-jeg':["Befagyott az asztal! Aki nagyot pöccint, az a kredencig csúszik."],
   'gf-kor-hoember':["Négy hóember bejött a pályára. Lapot nem kapnak, mert nincs zsebük."],
@@ -305,7 +305,16 @@ export const NARRACIO={
   'gf-felido':["Fele eltelt, még bármi lehet.", "Félidő! Edzői tanács: lőjetek gólt."],
   'gf-vege-piros':["Vége! A pirosak ünnepelnek.", "Piros győzelem, mint a Mikulás-sapka."],
   'gf-vege-kek':["Vége! A kékek viszik a meccset.", "Kék győzelem, fagyos öröm."],
-  'gf-vege-egal':["Döntetlen. Mindenki kap szaloncukrot."]
+  'gf-vege-egal':["Döntetlen. Mindenki kap szaloncukrot."],
+  'hatproba-ismerteto':["Sarki hatpróba! Hat pálya, egy bajnok. A telefonon mozogsz, ugrasz és vetődsz. Figyeld a tévét: minden pályának más a trükkje!"],
+  'aknakereso-ismerteto':["Hógolyó-aknamező! Sétálj a nagy táblán, áss, és tűzz zászlót oda, ahol hógolyó lapul. A szám megmutatja, hány van a szomszédban."],
+  'rsz-kozbe':["Kerüljetek mögéjük, ne elé!", "Lassan, mert megijednek!", "Az a rénszarvas rátok sem hederít.", "Fogjátok közre, onnan nem szökik meg.", "A Mikulás már az óráját nézi.", "Együtt könnyebb, mint külön.", "Ott, a szélén még kóborol egy!", "Ez nem fogócska. Vagy mégis?", "A karám arra van, nem emerre.", "A rénszarvasok szerint ők nyernek.", "Hahó, pásztorok, ébresztő!", "Egy kis répával gyorsabb lenne."],
+  'torony-kozbe':["Várd meg, amíg pont fölé ér!", "Aki siet, az dönt. Mármint tornyot.", "Ez a torony már majdnem egyenes.", "Nyugodt kéz, halk lélegzet.", "Fölfelé! A tető még messze van.", "A statikus most elfordult.", "Ferde torony is torony. Egy ideig.", "Ne nézz le, csak ejtsd!", "Még egy ajándék, még egy emelet!", "Lassan már a kéménynél jártok."],
+  'hogolyo-kozbe':["A hófal mögül biztonságosabb.", "Ne állj egy helyben!", "Gyúrj, célozz, dobj!", "Valaki nagyon bújkál.", "Aki nem dob, az nem is talál.", "Figyelj a hátad mögé!", "Ez nem békés kirándulás.", "A kesztyű már csurom víz.", "Célozz oda, ahová futni fog!", "Bátorság, a hó ingyen van!"],
+  'rajz-kozbe':["Tippeljetek bátran, a rossz tipp is tipp!", "Ez most fej vagy krumpli?", "A művész dolgozik, csendet!", "Írjatok be bármit, hátha!", "Nézzétek a részleteket!", "Szerintem ez nem ló. Vagy mégis?", "A vonalak titkot rejtenek.", "Aki előbb ír, több pontot kap.", "Egy kis fantázia még elfér.", "Forgassátok meg fejben!"],
+  'hovar-kozbe':["Titokban döntsetek, ne kukucskáljatok!", "A szomszéd túl ártatlanul mosolyog.", "Szövetség? Addig jó, amíg tart.", "Gyűjteni unalmas, de okos.", "Aki nem védekezik, fázni fog.", "Gondold meg, kit támadsz meg!", "Alkudozni szabad, hinni kockázatos.", "A vár nem épül magától.", "Valaki most nagy tervet sző.", "Döntés ideje, hadvezérek!"],
+  'manocsuzli-kozbe':["Húzd hátra, célozz, és engedd el!", "Magasan vagy laposan? Ez itt a kérdés.", "A várfal nem magától dől le.", "A manó már nagyon repülne.", "Nézd meg, hol a leggyengébb a fal!", "Egy jó lövés többet ér háromnál.", "Gondolkodni szabad, aludni nem.", "A másik csapat már izzad."],
+  'manocsuzli-epitkozbe':["Épül a vár! Csak ne boruljon fel.", "Ide egy kocka, oda egy kocka.", "Erős alap, erős vár.", "A manók szerint ez ferde.", "Gyorsan, mindjárt kezdődik a csata!", "A jégkirályt rejtsétek jó mélyre!", "Aki jól épít, az nevet a végén.", "Még egy darab, és tökéletes."]
 };
 // minden mondat a saját felvételnevével
 export const NARRACIO_LISTA=Object.entries(NARRACIO).flatMap(([cs,l])=>l.map((szoveg,i)=>({kulcs:`n-${cs}-${i+1}`,szoveg})));

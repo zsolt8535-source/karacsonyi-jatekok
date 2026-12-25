@@ -39,9 +39,14 @@ function belep(id,d){const v=vendeg.get(id);if(!v)return;const nev=String(d.nev|
   if(!j){if(J.size>=HELY){const r=lista().filter(x=>!x.el).sort((a,b)=>a.ki-b.ki)[0];if(!r)return valaszto(id,`Mind a ${HELY} hely foglalt.`);torol(r)}
     const szn=SZINEK.find(s=>!lista().some(x=>x.szin===s))||SZINEK[0];j={k:ujK(),tok:v.k,nev,szin:szn,pont:0,faj:faj||FAJNEVEK.find(f=>!fogl(f))};J.set(j.k,j)}
   else{if(!masik)j.nev=nev;if(faj)j.faj=faj}
+  j.akt=Date.now();const r=KIRAKOTT.get(v.k);if(r){Object.assign(j,r);KIRAKOTT.delete(v.k)}
   csatol(id,j);H.hang('be');bemond(`${j.nev} megérkezett!`,1800);if(kesz&&hangos&&!jatek)H.koszon(j.nev,()=>hangos&&!jatek)}
-function csatol(id,j){if(j.el&&j.id&&j.id!==id){NET.delete(j.id);kuld(j.id,{t:'masutt'})}vendeg.delete(id);NET.set(id,j.k);const uj=!j.volt;Object.assign(j,{id,el:true,utN:0,kepek:new Set(),volt:true,vezU:null});j.sor??=++vezSor;ment();if(uj)jatek?.csatlakozott?.(j);else jatek?.visszatert?.(j);frissit();nezetKuld(j);if(j.k!==vez)kuld(id,{t:'vez',f:''});vezFrissit()}
+function csatol(id,j){if(j.el&&j.id&&j.id!==id){NET.delete(j.id);kuld(j.id,{t:'masutt'})}vendeg.delete(id);NET.set(id,j.k);const uj=!j.volt;Object.assign(j,{id,el:true,utN:0,kepek:new Set(),volt:true,vezU:null});j.sor??=++vezSor;j.akt??=Date.now();ment();if(uj)jatek?.csatlakozott?.(j);else jatek?.visszatert?.(j);frissit();nezetKuld(j);if(j.k!==vez)kuld(id,{t:'vez',f:''});vezFrissit()}
 function torol(j){J.delete(j.k);if(j.id){NET.delete(j.id);kuld(j.id,{t:'kirakva'})}jatek?.kilepett?.(j);ment();frissit()}
+// Aki fél órája semmit nem nyomott a telefonján (akár kapcsolatban van, akár nem), kikerül a menüből; játék közben senkit nem veszünk ki.
+// Ha visszalép ugyanazzal a telefonnal, a pontjai is visszajönnek (amíg a tévé oldala nincs újratöltve).
+const TETLEN=30*60000,KIRAKOTT=new Map();
+setInterval(()=>{if(!kesz||jatek)return;const m=Date.now();for(const j of lista()){j.akt??=m;if(m-j.akt<TETLEN)continue;if(j.pont)KIRAKOTT.set(j.tok,{pont:j.pont,jp:j.jp});torol(j)}},15000);
 // --- vezető: az elsőként belépő telefonja is választhat játékot, indíthat, továbbléphet és visszaléphet a menübe (telefon: vezeto.js).
 // A telefon gombjai a tévén épp látható gombok másai, ezért minden játéknál ugyanazt teszik, mint a kattintás. Játék közben nincs gomb.
 // Ha a vezető kilép, azonnal, ha megszakad a kapcsolata, 4 mp után a következő belépő veszi át, és nála is marad.
@@ -72,6 +77,7 @@ const kez={
     if(d.t==='hello'){const k=String(d.k||'').slice(0,40);if(k.length<8)return;const j=tokHoz(k);if(j&&!d.valt){if(!vendeg.has(id)&&NET.get(id)===j.k)return nezetKuld(j);csatol(id,j);return}vendeg.set(id,{k,kepek:new Set()});valaszto(id);return}
     if(d.t==='be')return belep(id,d);
     const j=J.get(NET.get(id));if(!j)return;
+    j.akt=Date.now();// bármelyik gombnyomás: nem tétlen
     if(d.t==='valt'){vendeg.set(id,{k:j.tok,kepek:new Set()});valaszto(id);return}
     if(d.t==='lep'){torol(j);return}
     if(d.t==='bk')return bekiabal(j,d,arckep(j.faj,j.szin));
@@ -192,7 +198,11 @@ export const api={T,R,visszajatszas,HELY,H,lista,bent,el,bemond,mondd,felvetel,f
 // Szünetet tisztelő várakozás; igazat ad, ha a játék közben nem szakadt meg
 function varj(ms,el2=()=>true){return new Promise(k=>{let t=0,e=performance.now();const l=()=>{const m=performance.now();if(!szunet)t+=Math.min(300,m-e);e=m;if(!el2())return k(false);if(t>=ms)return k(true);setTimeout(l,40)};l()})}
 function tisztit(){api.eredmenyBe();$('szamlalo').hidden=true;$('bemondo').hidden=true;ismertetoVege();api.ui.replaceChildren();cimkek.forEach(c=>c.remove());cimkek.clear();szunetel(false);H.bemondoAll()}
-function indit(g,opc){const n=bent().length;if(n<g.min){bemond(n?`Min. ${g.min} játékos.`:'Előbb lépjen be valaki a telefonjával!');return}for(const id of NET.keys())vendeg.delete(id);/* aki közben nevet cserélne, az is a játékot kapja */if(jatek){jatek.vege();jatek=null}visszaTorol();tisztit();szin.nezet={x:0,y:5.2,z:30,cx:0,cy:3.2,cz:-2};utemMeres=0;utemek=[];$('b-konnyu').hidden=true;$('menu').hidden=true;videok();document.body.classList.add('jatekban');$('b-menu').hidden=$('b-szunet').hidden=false;H.zeneHely(g.azon);nyito?.menubol(szin);try{jatek=g.indit(api,opc);jatek.g=g;meresJatek(g.azon,n);api.mindenNezet()}catch(e){console.error(e);vissza();bemond('Ez a játék most nem indult el. Válassz másikat, vagy töltsd újra az oldalt!',5000)}}
+// csendtörő: ha játék közben sokáig senki nem szól, a mesélő közbeszól
+const CSEND={renszarvas:'rsz',torony:'torony',hogolyo:'hogolyo',rajz:'rajz',hovar:'hovar',hatproba:'hp',aknakereso:'ak'};
+let csend=0,csendAzon='';
+function csendTor(dt){const c=CSEND[csendAzon];if(!c||!['megy','rajz'].includes(jatek?.fazis)||H.beszel()||H.nevSzol()){csend=0;return}if((csend+=dt)>16){csend=-Math.random()*5;narr(c+'-kozbe')}}
+function indit(g,opc){csendAzon=g.azon;csend=0;const n=bent().length;if(n<g.min){bemond(n?`Min. ${g.min} játékos.`:'Előbb lépjen be valaki a telefonjával!');return}qrKi();for(const id of NET.keys())vendeg.delete(id);/* aki közben nevet cserélne, az is a játékot kapja */if(jatek){jatek.vege();jatek=null}visszaTorol();tisztit();szin.nezet={x:0,y:5.2,z:30,cx:0,cy:3.2,cz:-2};utemMeres=0;utemek=[];$('b-konnyu').hidden=true;$('menu').hidden=true;videok();document.body.classList.add('jatekban');$('b-menu').hidden=$('b-szunet').hidden=false;H.zeneHely(g.azon);nyito?.menubol(szin);try{jatek=g.indit(api,opc);jatek.g=g;meresJatek(g.azon,n);api.mindenNezet()}catch(e){console.error(e);vissza();bemond('Ez a játék most nem indult el. Válassz másikat, vagy töltsd újra az oldalt!',5000)}}
 function vissza(){if(jatek){jatek.vege();jatek=null}visszaTorol();tisztit();$('menu').hidden=!kesz;document.body.classList.remove('jatekban');$('b-konnyu').hidden=false;$('b-menu').hidden=$('b-szunet').hidden=true;szin.nezet={x:0,y:6,z:35,cx:0,cy:0,cz:-2};if(kesz)nyito?.menube(szin);for(const o of szin.f.values())o.cel=0;H.zeneHely('menu');H.zene('csendes');szin.szel=17;frissit();api.mindenNezet()}
 function szunetel(b){szunet=b;$('szunetjel').hidden=!b;$('b-szunet').textContent=b?'▶ Folytatás':'Szünet'}
 const meret=()=>{meretez();if(kesz&&!jatek)utemMeres=26;for(const c of [szin?.cam,jatek?.sik?null:jatek?.cam])if(c){c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix()}for(const c of cimkek.values())c.w=0};addEventListener('resize',meret);
@@ -203,21 +213,27 @@ function utemBe(ms){MIN.utem(ms);const lassu=ms>24;$('utem').hidden=!lassu;clear
 let konnyu=localStorage.getItem('konnyu')==='1';
 function konnyuBe(b){konnyu=b;localStorage.setItem('konnyu',b?'1':'0');konnyuGrafika(b);MIN.konnyu(b);const g=$('b-konnyu');g.textContent='Könnyű grafika: '+(b?'be':'ki');g.classList.toggle('be',b);videok()}
 function kocka(m){requestAnimationFrame(kocka);const nyers=(m-ut)/1000,dt=Math.min(.25,nyers),t0=performance.now();ut=m;if(utemMer(nyers*1000))return;MIN.alkalmaz();fps.push(nyers);if(fps.length>240)fps.shift();vaz++;
-  if(!szunet){if(jatek)jatek.frissit(dt);if(nyito&&!jatek)nyito.frissit(dt);if(!jatek&&(kesz||!nyito)||jatek?.szinpados){szin.frissit(Math.min(.05,dt));for(const j of lista()){const h=szin.fejhely(j.k);if(h)cimke(j.k,j.nev,j.szin,h,szin.cam,{ki:!j.el,plusz:jatek?.cimkePlusz?.(j)||'',j:jatek||J.size<9?j:null})}}
+  if(!szunet){if(jatek){jatek.frissit(dt);csendTor(dt)}else csend=0;if(nyito&&!jatek)nyito.frissit(dt);if(!jatek&&(kesz||!nyito)||jatek?.szinpados){szin.frissit(Math.min(.05,dt));for(const j of lista()){const h=szin.fejhely(j.k);if(h)cimke(j.k,j.nev,j.szin,h,szin.cam,{ki:!j.el,plusz:jatek?.cimkePlusz?.(j)||'',j:jatek||J.size<9?j:null})}}
     for(const[k,c]of cimkek)if(c.vaz!==vaz){c.remove();cimkek.delete(k)}cimkeRendez(dt)}
   if(!jatek?.sik){const c=jatek&&!jatek.szinpados?jatek:!jatek&&!kesz&&nyito||szin;if(c.cam.aspect!==innerWidth/innerHeight){c.cam.aspect=innerWidth/innerHeight;c.cam.updateProjectionMatrix()}ORA.kezd();R.render(c.sc,c.cam);ORA.vege();if(jatek&&!szunet&&!konnyu&&VISSZAJATSZOK.includes(jatek.g?.azon))rogzit(R.domElement);MIN.frissit(nyers*1000,performance.now()-t0,ORA.ms,!jatek||jatek.fazis!=='megy')}}
 // a hosszú internetes címet értelmes helyen törjük: oldal, mappa, kód (a wifis cím egy sor marad)
 function cimKiir(s){const m=s.length>24&&s.match(/^([^/]+)(\/(?:[^#]*\/)?)([^#/]*)(#.+)?$/);$('cimszoveg').replaceChildren(...(m?m.slice(1).filter(Boolean).map(t=>Object.assign(document.createElement('span'),{textContent:t,className:t[0]==='#'?'kod':''})):[s]))}
-function cimMutat(){const l=halo.cimek.length?halo.cimek:halo.cim?[halo.cim]:[],c=l[cimI%Math.max(1,l.length)];if(!c){$('cimszoveg').textContent='A laptop most nincs wifin. Csatlakoztasd, és töltsd újra az oldalt.';return}$('qr').replaceChildren(qrVaszon(c));cimKiir(c.replace(/^https?:\/\//,''));$('halozat').textContent=halo.mod==='helyi'?'Ugyanazon a wifin legyen, mint a gép!'+(l.length>1?` (${cimI%l.length+1}/${l.length}. cím, kattints a kódra a másikhoz)`:''):'Interneten keresztül';const zart=eler&&eler[new URL(c).hostname]===false;$('halozat').classList.toggle('baj',!!zart);if(zart)$('halozat').textContent='A Mac tűzfala nem engedi be a telefonokat. Zárd be a fekete ablakot, indítsd újra, és ha kérdez a „node”-ról: Engedélyezés.'}
+function cimMutat(){const l=halo.cimek.length?halo.cimek:halo.cim?[halo.cim]:[],c=l[cimI%Math.max(1,l.length)];if(!c){$('cimszoveg').textContent='A laptop most nincs wifin. Csatlakoztasd, és töltsd újra az oldalt.';return}$('qr').replaceChildren(qrVaszon(c));cimKiir(c.replace(/^https?:\/\//,''));qrNagyRajzol();$('halozat').textContent=halo.mod==='helyi'?'Ugyanazon a wifin legyen, mint a gép!'+(l.length>1?` (${cimI%l.length+1}/${l.length}. cím, a nagy kódnál válthatsz)`:''):'Interneten keresztül';const zart=eler&&eler[new URL(c).hostname]===false;$('halozat').classList.toggle('baj',!!zart);if(zart)$('halozat').textContent='A Mac tűzfala nem engedi be a telefonokat. Zárd be a fekete ablakot, indítsd újra, és ha kérdez a „node”-ról: Engedélyezés.'}
 // Elérik-e a telefonok ezt a gépet? A kiszolgáló a saját wifi-címén próbál bejönni (csak a laptopról futó változatnál).
 let eler=null;async function elerProba(){if(halo.mod!=='helyi')return;try{eler=await(await fetch('/api/proba')).json();cimMutat()}catch{}}
-$('qr').onclick=()=>{cimI++;cimMutat()};
-$('nullaz').onclick=e=>{const b=e.currentTarget;if(b.dataset.b){lista().forEach(j=>{j.pont=0;j.jp={}});ment();frissit();api.mindenNezet();delete b.dataset.b;b.textContent='Pontok nullázása'}else{b.dataset.b=1;b.textContent='Biztos? Kattints még egyszer';setTimeout(()=>{delete b.dataset.b;b.textContent='Pontok nullázása'},3000)}};
+// QR-kód nagyban: a kicsire kattintva bejön, bárhová kattintva (vagy Esc, Enter) bezárul
+let qrNagy=null;
+function qrKi(){qrNagy?.remove();qrNagy=null}
+function qrNagyRajzol(){if(!qrNagy)return;const l=halo.cimek.length?halo.cimek:halo.cim?[halo.cim]:[],c=l[cimI%Math.max(1,l.length)];if(!c)return qrKi();
+  const masik=l.length>1?el('button',{textContent:'Nem nyílik meg? Másik cím',onclick:e=>{e.stopPropagation();cimI++;cimMutat()}}):'';
+  qrNagy.replaceChildren(el('div',{},qrVaszon(c),el('b',{textContent:'Olvasd be telefonnal!'}),el('span',{textContent:c.replace(/^https?:\/\//,'')}),masik,el('small',{textContent:'Bezárás: kattints bárhová'})))}
+$('qr').onclick=()=>{if(!halo||!(halo.cim||halo.cimek.length))return;qrKi();qrNagy=el('div',{id:'qrnagy',onclick:qrKi});document.body.append(qrNagy);qrNagyRajzol()};
+$('nullaz').onclick=e=>{const b=e.currentTarget;if(b.dataset.b){lista().forEach(j=>{j.pont=0;j.jp={}});KIRAKOTT.clear();ment();frissit();api.mindenNezet();delete b.dataset.b;b.textContent='Pontok nullázása'}else{b.dataset.b=1;b.textContent='Biztos? Kattints még egyszer';setTimeout(()=>{delete b.dataset.b;b.textContent='Pontok nullázása'},3000)}};
 const teljes=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
 const hangGomb=()=>{$('b-hang').className=H.nemaE()?'ki':'';$('b-beszed').className=hangos?'':'ki'};
 $('b-menu').onclick=vissza;$('b-szunet').onclick=()=>szunetel(!szunet);$('b-hang').onclick=()=>{H.nemit();if(H.nemaE())H.bemondoAll();hangGomb()};$('b-beszed').onclick=()=>{hangos=!hangos;localStorage.setItem('beszed',hangos?'1':'0');if(!hangos)H.bemondoAll();hangGomb()};$('b-teljes').onclick=teljes;$('b-konnyu').onclick=()=>{if(!jatek){konnyuBe(!konnyu);bemond(konnyu?'Könnyű grafika bekapcsolva: a Sálkígyó 2D-s lesz, a többi egyszerűbb.':'Szép grafika bekapcsolva.',3200)}};
 $('eszkoz').addEventListener('click',e=>e.target.blur());
-addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();if(!kesz){if(k==='enter'){e.preventDefault();$('indul').click()}return}
+addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();if(qrNagy){if(k==='escape'||k==='enter'||k===' '){e.preventDefault();qrKi()}return}if(!kesz){if(k==='enter'){e.preventDefault();$('indul').click()}return}
   if(k==='escape'&&jatek){vissza();return}if(k==='f')teljes();if(k==='n')$('b-hang').click();if(k==='b')$('b-beszed').click();if(k==='k'&&!jatek)$('b-konnyu').click();
   if(jatek){if(k===' '){e.preventDefault();szunetel(!szunet)}if(k==='enter'){e.preventDefault();const f=$('eredmeny').fo;if(f){api.eredmenyBe();f.t()}else jatek.tovabb?.()}}
   else{if(k==='arrowright'||k==='arrowleft'){kival=(kival+(k==='arrowright'?1:JATEKOK.length-1))%JATEKOK.length;jatekKartyak()}if(k==='enter'){e.preventDefault();indit(JATEKOK[kival])}}});

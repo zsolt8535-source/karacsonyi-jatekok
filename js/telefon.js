@@ -60,7 +60,7 @@ const N={
   // Közben a másik ujj bárhová koppintva is dob, így egyik kéznek sem kell odanéznie.
   kormany(v){const fegyver=(a,ikon,nev)=>{const jel=el('span'),g=el('div',{className:'fegyver f-'+a},el('em',{textContent:ikon}),el('b',{textContent:nev}),jel);
       g.onpointerdown=e=>{e.preventDefault();e.stopPropagation();ebren();rezeg(20);g.classList.add('le');setTimeout(()=>g.classList.remove('le'),140);be(a)};
-      return{g,db:n=>{g.classList.toggle('van',n>0);jel.textContent=n>0?'●'.repeat(n):'szedj ajándékot'}}};
+      return{g,db:(n,mp)=>{g.classList.toggle('van',n>0);g.classList.toggle('tolt',!n&&mp>0);jel.textContent=n>0?'●'.repeat(n):mp>0?`${mp} mp`:a==='n'?'mindjárt':'szedj ajándékot'}}};
     const nitro=fegyver('n','🔥','Nitró'),bomba=fegyver('b','💣','Bomba'),golyo=fegyver('d','❄️','Hógolyó'),nyil=d=>{const e=el('div');e.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;return e},b=nyil('M17 3v18L4 12z'),j=nyil('M7 3v18l13-9z'),gomb=el('i'),sav=el('div',{className:'sav'},b,j,gomb,el('p',{textContent:'Húzd jobbra-balra!'}));
     const k=new Kormany();let u=null,utobbi=0;const kld=()=>kormanyoz('k',{st:utobbi,g:1},16);// g: a frissítés előtti tévé-oldalnak kell
     const mutat=()=>{const st=+k.ertek(performance.now()).toFixed(2);b.classList.toggle('v',st<-.08);j.classList.toggle('v',st>.08);sav.classList.toggle('v',k.lent);gomb.style.transform=`translateX(${st*Math.min(110,sav.clientWidth*.3)}px)`;if(st!==utobbi){utobbi=st;kld()}};
@@ -68,11 +68,11 @@ const N={
     rajzol([fejlec(),el('div',{className:'kormany'},nitro.g,bomba.g,golyo.g,sav)],true);
     lap.onpointerdown=e=>{e.preventDefault();ebren();if(u!==null){if(e.pointerId!==u)dob();return}u=e.pointerId;try{lap.setPointerCapture(u)}catch{}const r=sav.getBoundingClientRect();k.le(e.clientX,r.left,r.right,performance.now());mutat()};
     lap.onpointermove=e=>{if(e.pointerId===u){k.mozd(e.clientX);mutat()}};lap.onpointerup=lap.onpointercancel=e=>{if(e.pointerId===u)el_()};
-    nitro.db(v.nitro||0);bomba.db(v.bomba||0);golyo.db(v.golyo||0);nitro.g.hidden=bomba.g.hidden=v.nitro==null;golyo.g.parentNode.classList.toggle('egy',v.nitro==null);
+    nitro.db(v.nitro||0,v.nitroVar);bomba.db(v.bomba||0);golyo.db(v.golyo||0);nitro.g.hidden=bomba.g.hidden=v.nitro==null;golyo.g.parentNode.classList.toggle('egy',v.nitro==null);
     // elveszett ujj ellen 0,7 mp-enként megismétli az állást
     idozit(()=>{if(utobbi)kld()},700);idozit(()=>{if(k.var())mutat()},40);
     const ki=()=>{if(u!==null)el_()};addEventListener('blur',ki);document.addEventListener('visibilitychange',ki);veg(()=>{removeEventListener('blur',ki);document.removeEventListener('visibilitychange',ki);lap.onpointerdown=lap.onpointermove=lap.onpointerup=lap.onpointercancel=null});
-    return x=>{if('golyo'in x)golyo.db(x.golyo);if('bomba'in x)bomba.db(x.bomba);if('nitro'in x)nitro.db(x.nitro)}},
+    return x=>{if('golyo'in x)golyo.db(x.golyo);if('bomba'in x)bomba.db(x.bomba);if('nitro'in x)nitro.db(x.nitro,x.nitroVar)}},
   // kígyó: bárhová téve az ujjat, onnan számít, merre húzod; elengedve megy tovább egyenesen
   bot(v){const i=el('i'),kor=el('div',{className:'kor'},i),b=el('div',{className:'bot'},kor,el('p',{textContent:'Tedd le bárhová az ujjad, és húzd arra, amerre menni akarsz a tévén!'})),szam=el('b'),mi=el('span',{textContent:v.cel||''}),e2=el('div',{className:'salhossz'},szam,mi),k=new Irany();let u=null,ua=null,mt=0;szam.textContent=v.hossz??'';
     const mutat=()=>{const r=b.getBoundingClientRect();kor.style.transform=`translate(${k.x0-r.left-r.width/2}px,${k.y0-r.top-r.height/2}px)`;i.style.transform=`translate(${k.x-k.x0}px,${k.y-k.y0}px)`;const a=k.ertek();if(a!==null&&(ua===null||Math.abs(Math.atan2(Math.sin(a-ua),Math.cos(a-ua)))>.04)){ua=a;kormanyoz('sz',{r:+a.toFixed(2)},16)}};

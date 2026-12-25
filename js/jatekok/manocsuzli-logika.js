@@ -5,7 +5,7 @@ export const rng=s=>{s=s>>>0||1;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>
 // suly: tömeg négyzetegységenként; elet: mennyi ütést bír; mu: súrlódás
 export const ANYAG={jeg:{nev:'Jég',suly:2,elet:26,mu:.38,db:4,mire:'Nehéz, de reped.'},fa:{nev:'Fa',suly:1.35,elet:48,mu:.6,db:2,mire:'Ez bírja a legtöbbet.'},mez:{nev:'Mézeskalács',suly:1.1,elet:13,mu:.95,db:5,mire:'Finom, de gyenge.'},ajandek:{nev:'Robbanó ajándék',suly:1.2,elet:9,mu:.6,db:0,mire:'Ha eltalálják, felrobban. Dugd messze a királytól!'}};
 export const ANYAGOK=['jeg','fa','mez','ajandek'];
-export const MANOK={sulyos:{nev:'Dömper',mire:'Nehéz, mindent letarol.',r:.62,m:2.9},harmas:{nev:'Hármaska',mire:'A levegőben háromfelé válik.',r:.43,m:1},bombas:{nev:'Durranó',mire:'Becsapódáskor felrobban.',r:.52,m:1.2},furo:{nev:'Fúrócska',mire:'Három elemen is átfúrja magát.',r:.46,m:1.5},pattogo:{nev:'Pattogi',mire:'Pattog, mint a gumilabda.',r:.5,m:1.5}};
+export const MANOK={sulyos:{nev:'Dömper',mire:'Nehéz. Koppintásra lezuhan, mint a kő.',gomb:'Zuhanj!',r:.62,m:2.9},harmas:{nev:'Hármaska',mire:'Koppintásra háromfelé válik.',gomb:'Válj háromfelé!',r:.43,m:1},bombas:{nev:'Durranó',mire:'Koppintásra a levegőben robban.',gomb:'Robbanj!',r:.52,m:1.2},furo:{nev:'Fúrócska',mire:'Átfúrja magát. Koppintásra turbózik.',gomb:'Turbó!',r:.46,m:1.5},pattogo:{nev:'Pattogi',mire:'Pattog. Koppintásra nagyot ugrik.',gomb:'Ugorj!',r:.5,m:1.5},csomagos:{nev:'Csomagos',mire:'Koppintásra robbanó csomagot ejt.',gomb:'Ejtsd a csomagot!',r:.5,m:1.3},bumi:{nev:'Bumi',mire:'Koppintásra visszafordul, és hátulról támad.',gomb:'Fordulj vissza!',r:.46,m:1.4}};
 export const MANOLISTA=Object.keys(MANOK);
 // Várformák. e: elemek [x,y közép, szélesség, magasság], alulról felfelé; +x mindig az ellenfél felé néz. k: hová állhat a Jégkirály (talp)
 const o=(x,y,w,h)=>[x,y+h/2,w,h];
@@ -20,7 +20,10 @@ const xe=(cs,x)=>cs?VARX-x:-VARX+x;
 // mennyi jut az egyes anyagokból: pontosan annyi elem van, ahány üres hely
 export const keszlet=f=>{const n=FORMAK[f].e.length,a=2,j=Math.round((n-a)*.36),h=Math.round((n-a)*.36);return{jeg:j,fa:h,mez:n-a-j-h,ajandek:a}};
 export class Var{constructor(forma=0){this.formaz(forma)}
-  formaz(f){this.forma=f;this.e=FORMAK[f].e.map(()=>null);this.k=0;this.volt=false}
+  formaz(f){this.forma=f;this.e=FORMAK[f].e.map(()=>null);this.k=0;this.volt=false;this.regi=[]}
+  // lerakás úgy, hogy a „Vissza” gombbal visszavehető legyen
+  allit(i,t){const r=[[...this.e],this.k];if(!this.rak(i,t))return false;if(r[1]!==this.k||r[0].some((q,j)=>q!==this.e[j]))this.regi.push(r);return true}
+  visszavon(){const r=this.regi.pop();if(!r)return false;[this.e,this.k]=r;return true}
   maradt(){const m=keszlet(this.forma);for(const t of this.e)if(t)m[t]--;return m}
   get ures(){return this.e.filter(t=>!t).length}
   rak(i,t){if(t==='kiraly'){if(!FORMAK[this.forma].k[i])return false;this.k=i;this.volt=true;return true}if(!(i in this.e)||!ANYAG[t])return false;if(this.e[i]===t)return true;if(this.maradt()[t]<1)return false;this.e[i]=t;this.volt=true;return true}
@@ -49,6 +52,10 @@ export const AKADALY=[[{x:0,y:-4.2,r:6.2,mu:.3,fajta:'domb'}],[{x:0,y:.45,hx:3.1
 export class Vilag{
   constructor(hely=0,mag=1){this.hely=hely;this.mag=mag;this.r=rng(mag);this.t=0;this.id=1;this.b=[];this.par=new Map();this.esem=[];this.ebren=[false,false];this.lassu=[0,0];this.kesik=[];this.lov=null;this.kir=[null,null];this.uj({x:0,y:-3,hx:80,hy:3,mu:.75,all:1,fajta:'fold'});for(const a of AKADALY[hely])this.uj({...a,all:1})}
   uj(o){const t=new Test(this.id++,o);this.b.push(t);return t}
+  // kész pálya (manocsuzli-palyak.js): emelvények, rombolható elemek és hókoboldok a jobb oldalon
+  palya(P){this.maxDarab=170;for(const[x,w,h]of P.sz)this.uj({x,y:h/2,hx:w/2,hy:h/2,all:1,mu:.75,fajta:'szikla'});for(const[a,x,y,w,h]of P.e)this.elem(1,a,x,y+h/2,w,h).elet*=.6;for(const[x,y]of P.k)this.uj({x,y:y+KOBOLD.r,r:KOBOLD.r,m:KOBOLD.m,mu:.8,cs:1,fajta:'kobold',elet:KOBOLD.elet,y0:y+KOBOLD.r});this.alap()}
+  get koboldok(){return this.b.filter(t=>t.fajta==='kobold').length}
+  kinyir(t){if(t.nincs)return;this.torol(t);this.ebreszt(t.cs);this.esem.push({t:'kobold',id:t.id,x:t.x,y:t.y})}
   torol(t){t.nincs=1;const i=this.b.indexOf(t);if(i>=0)this.b.splice(i,1)}
   epit(cs,var_){const F=FORMAK[var_.forma];F.e.forEach(([x,y,w,h],i)=>{const t=var_.e[i];if(t)this.elem(cs,t,xe(cs,x),y,w,h,i)});const[x,y]=F.k[var_.k];this.kir[cs]=this.uj({x:xe(cs,x),y:y+KIRALY.hy,hx:KIRALY.hx,hy:KIRALY.hy,m:KIRALY.m,mu:.7,cs,fajta:'kiraly',elet:1,sziv:KIRALY.sziv,seb:0,y0:y+KIRALY.hy,elo:true})}
   elem(cs,t,x,y,w,h,hely){const A=ANYAG[t];return this.uj({x,y,hx:w/2,hy:h/2,m:A.suly*w*h,mu:A.mu,cs,anyag:t,elet:A.elet*(.75+.25*Math.min(2,w*h)),e:.04,hely})}
@@ -59,27 +66,28 @@ export class Vilag{
   get mozog(){return!!this.lov||this.ebren[0]||this.ebren[1]||this.kesik.length>0}
   ebreszt(cs){if(cs<0)return;this.ebren[cs]=true;this.lassu[cs]=0}
   serul(t,d,ok){if(t.nincs||!(d>0)||t.fajta==='mano'||t.fajta==='szilank'||t.all)return;if(t.fajta==='kiraly'){t.seb+=d;if(t.seb>=KIRALY.seb)this.bukik(t,'talalat');return}
+    if(t.fajta==='kobold'){t.elet-=d;if(t.elet<=0)this.kinyir(t);return}
     t.elet-=d;
     if(t.elet<=0){if(t.anyag==='ajandek')this.gyujt(t,.05);else this.tor(t)}else if(d>1.5)this.esem.push({t:'reped',id:t.id})}
   gyujt(t,ms){if(t.ég)return;t.ég=1;this.kesik.push({t:ms,id:t.id});this.esem.push({t:'sziszeg',id:t.id,x:t.x,y:t.y})}
   bukik(k,ok){if(!k.elo||k.most)return;k.most=1;k.sziv--;k.elo=k.sziv>0;this.esem.push({t:'kiraly',cs:k.cs,x:k.x,y:k.y,ok,sziv:k.sziv});if(this.lov)this.lov.kiraly=true}
   // lövés után a király feltápászkodik: a legmagasabb vízszintes helyre áll a saját vára fölött (de nem feljebb, mint ahonnan esett). Visszaadja, honnan hová ugrik
   talpra(cs){const k=this.kir[cs];if(!k)return null;k.seb=0;k.most=0;const dolt=Math.abs(k.s)>.12;if(!k.elo||!dolt&&k.y>k.y0-.5){if(k.elo&&!dolt)k.y0=Math.min(k.y0,k.y);return null}
-    const B=this.b.filter(t=>t!==k&&!t.vege&&!t.r&&(t.cs===cs||t.fajta==='fold')),kp=xe(cs,0);const J=[];for(let x=kp-4;x<=kp+4.01;x+=.1)for(const t of B){const f=t.fajta==='fold',ny=Math.abs(t.s)<.05||Math.abs(t.c)<.05;if(!ny)continue;const w=Math.abs(t.s)<.05?t.hx:t.hy,h=Math.abs(t.s)<.05?t.hy:t.hx,y=t.y+h;if(!f&&Math.abs(x-t.x)>w-KIRALY.hx*.75)continue;if(y+KIRALY.hy>k.y0+.3)continue;
-      const p={x,y:y+KIRALY.hy+.004,c:1,s:0,hx:KIRALY.hx+.04,hy:KIRALY.hy-.02,R:1};if(B.some(q=>q!==t&&Math.abs(q.x-x)<q.R+1&&Math.abs(q.y-p.y)<q.R+1&&dobozok(p,q)))continue;J.push({x,y:p.y,e:y-Math.abs(x-kp)*.15,f})}
+    const B=this.b.filter(t=>t!==k&&!t.vege&&!t.r&&(t.cs===cs||t.fajta==='fold')),G0=this.b.filter(t=>t.r&&!t.vege),kp=xe(cs,0);const J=[];for(let x=kp-4;x<=kp+4.01;x+=.1)for(const t of B){const f=t.fajta==='fold',ny=Math.abs(t.s)<.05||Math.abs(t.c)<.05;if(!ny)continue;const w=Math.abs(t.s)<.05?t.hx:t.hy,h=Math.abs(t.s)<.05?t.hy:t.hx,y=t.y+h;if(!f&&Math.abs(x-t.x)>w-KIRALY.hx*.75)continue;if(y+KIRALY.hy>k.y0+.3)continue;
+      const p={x,y:y+KIRALY.hy+.004,c:1,s:0,hx:KIRALY.hx+.04,hy:KIRALY.hy-.02,R:1};if(G0.some(g=>Math.abs(g.x-x)<g.r+p.hx&&Math.abs(g.y-p.y)<g.r+p.hy)||B.some(q=>q!==t&&Math.abs(q.x-x)<q.R+1&&Math.abs(q.y-p.y)<q.R+1&&dobozok(p,q)))continue;J.push({x,y:p.y,e:y-Math.abs(x-kp)*.15,f})}
     // a legmagasabb helyeket előbb kipróbálja egy másolaton: ha ott két másodpercen belül megbillenne, lejjebb keres. A föld a végső menedék
-    J.sort((a,b)=>b.e-a.e);const jeloltek=[];for(const q of J)if(jeloltek.length<6&&!q.f&&jeloltek.every(w=>Math.abs(w.x-q.x)+Math.abs(w.y-q.y)>.45))jeloltek.push(q);const fold=J.find(q=>q.f);if(fold)jeloltek.push(fold);
-    const tesz=(q,j)=>Object.assign(q,{x:j.x,y:j.y,a:0,c:1,s:0,vx:0,vy:0,w:0,y0:j.y});let jo=null;for(const j of jeloltek){const w=this.masolat(),q=w.kir[cs];tesz(q,j);w.ebreszt(cs);for(let i=0;i<220;i++)w.lep();if(q.sziv===k.sziv&&Math.hypot(q.x-j.x,q.y-j.y)<.3&&Math.abs(q.s)<.12){jo=j;break}}jo??=jeloltek.at(-1);
+    J.sort((a,b)=>b.e-a.e);const jeloltek=[];for(const q of J)if(jeloltek.length<6&&!q.f&&jeloltek.every(w=>Math.abs(w.x-q.x)+Math.abs(w.y-q.y)>.45))jeloltek.push(q);for(const q of J)if(q.f&&jeloltek.filter(w=>w.f).length<4&&jeloltek.every(w=>Math.abs(w.x-q.x)+Math.abs(w.y-q.y)>1.1))jeloltek.push(q);
+    const tesz=(q,j)=>Object.assign(q,{x:j.x,y:j.y,a:0,c:1,s:0,vx:0,vy:0,w:0,y0:j.y});let jo=null;for(const j of jeloltek){const w=this.masolat(),q=w.kir[cs];tesz(q,j);w.ebreszt(cs);w.ebreszt(1-cs);for(let i=0;i<250;i++)w.lep();if(q.sziv===k.sziv&&Math.hypot(q.x-j.x,q.y-j.y)<.3&&Math.abs(q.s)<.12){jo=j;break}}jo??=jeloltek.at(-1);
     if(!jo)return null;const r={cs,x0:k.x,y0:k.y,a0:k.a,x:jo.x,y:jo.y};tesz(k,jo);return r}
   tor(t){if(t.nincs)return;this.torol(t);this.ebreszt(t.cs);if(this.lov)this.lov.tort++;this.esem.push({t:'tor',id:t.id,anyag:t.anyag,x:t.x,y:t.y,w:t.hx*2,h:t.hy*2,a:t.a,cs:t.cs});
-    const A=ANYAG[t.anyag],n=A.db,hossz=t.hx>=t.hy,k=t.anyag==='fa'?[n,1]:hossz?[Math.ceil(n/2)+1,2]:[2,Math.ceil(n/2)+1],sw=t.hx/k[0],sh=t.hy/k[1];if(this.b.length>110)return;const[nx,ny]=t.anyag==='fa'&&!hossz?[1,n]:k,wx=t.hx/nx,wy=t.hy/ny;
+    const A=ANYAG[t.anyag],n=A.db,hossz=t.hx>=t.hy,k=t.anyag==='fa'?[n,1]:hossz?[Math.ceil(n/2)+1,2]:[2,Math.ceil(n/2)+1],sw=t.hx/k[0],sh=t.hy/k[1];if(this.b.length>(this.maxDarab||110))return;const[nx,ny]=t.anyag==='fa'&&!hossz?[1,n]:k,wx=t.hx/nx,wy=t.hy/ny;
     for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const lx=(2*i+1-nx)*wx,ly=(2*j+1-ny)*wy;this.uj({x:t.x+t.c*lx-t.s*ly,y:t.y+t.s*lx+t.c*ly,a:t.a,vx:t.vx+(this.r()-.5)*4,vy:t.vy+this.r()*3,w:t.w+(this.r()-.5)*8,hx:wx*.88,hy:wy*.88,m:A.suly*wx*wy*4,mu:.6,cs:t.cs,fajta:'szilank',anyag:t.anyag,elet:1,vege:2.2+this.r()*1.6,e:.15})}}
   robban(x,y,R,ero,seb,forras){this.esem.push({t:'robban',x,y,R,forras});if(this.lov)this.lov.robbant++;for(const t of [...this.b]){if(t.all||t.nincs)continue;const dx=t.x-x,dy=t.y-y,d=Math.max(.01,Math.hypot(dx,dy)-Math.min(t.R,.6)*.6);if(d>R)continue;const k=1-d/R,h=Math.hypot(dx,dy)||1;this.ebreszt(t.cs);const J=ero*k*Math.min(1.6,.5+t.m*.6);t.vx+=dx/h*J*t.im;t.vy+=(dy/h*J+J*.35)*t.im;t.w+=(this.r()-.5)*7*k;if(t.anyag==='ajandek'&&t.fajta==='elem')this.gyujt(t,.12+d*.06);else this.serul(t,seb*k*(t.fajta==='kiraly'?.8:1))}}
   lep(){const dt=DT;this.t+=dt;const L=this.lov,B=this.b;if(L)L.t+=dt;
     for(let i=this.kesik.length;i--;){const k=this.kesik[i];k.t-=dt;if(k.t<=0){this.kesik.splice(i,1);const t=B.find(q=>q.id===k.id);if(t){this.torol(t);this.robban(t.x,t.y,3.7,11,32,'ajandek')}}}
     for(let i=B.length;i--;){const t=B[i];if(t.vege&&(t.vege-=dt)<=0){this.torol(t);if(t.fajta==='mano')this.esem.push({t:'pukk',x:t.x,y:t.y,id:t.id})}}
     const el=t=>!t.all&&(t.fajta==='mano'||t.fajta==='szilank'||t.cs>=0&&this.ebren[t.cs]);
-    for(const t of B)if(t.el=el(t)){t.vy-=G*dt;t.vx*=1-.05*dt;t.w*=1-(t.r?1.2:.35)*dt}
+    for(const t of B)if(t.el=el(t)){t.vy-=G*dt;const k=t.fajta==='kobold';t.vx*=1-(k?1.2:.05)*dt;t.w*=1-(k?3:t.r?1.2:.35)*dt}
     if(L)this.manok(L,dt);
     // ütközések
     const uj=new Map(),D=[...B],N=D.length;for(let i=0;i<N;i++){const A=D[i];for(let j=i+1;j<N&&!A.nincs;j++){const C=D[j];if(!A.el&&!C.el||C.nincs)continue;const nagy=A.fajta==='fold'||C.fajta==='fold';if(!nagy){const dx=A.x-C.x,dy=A.y-C.y,r=A.R+C.R;if(dx*dx+dy*dy>r*r)continue}else{const q=A.fajta==='fold'?C:A;if(q.y-q.R>0)continue}
@@ -91,7 +99,9 @@ export class Vilag{
         vx=C.vx-c.by*C.w-A.vx+c.ay*A.w;vy=C.vy+c.bx*C.w-A.vy-c.ax*A.w;d=-c.mt*(vx*tx+vy*ty);r=c.pt;const h=p.mu*c.pn;c.pt=Math.max(-h,Math.min(h,r+d));d=c.pt-r;if(A.el)lok(A,-tx*d,-ty*d,c.ax,c.ay);if(C.el)lok(C,tx*d,ty*d,c.bx,c.by)}}
     for(const t of B)if(t.el){const v=Math.hypot(t.vx,t.vy);if(v>40){t.vx*=40/v;t.vy*=40/v}t.x+=t.vx*dt;t.y+=t.vy*dt;t.a+=t.w*dt;t.c=Math.cos(t.a);t.s=Math.sin(t.a);if(Math.abs(t.x)>27||t.y<-2){if(t.fajta==='kiraly')this.bukik(t,'esett');if(t.fajta!=='kiraly')this.torol(t);else{t.x=Math.sign(t.x)*26.5;t.vx=0;t.y=Math.max(t.y,.7)}}}
     // ütések ereje: ami nagyot kap, reped vagy törik
-    for(const p of P){let J=0;for(const c of p.p)J+=c.pn;if(J<5)continue;const{A,C}=p,mano=A.fajta==='mano'?A:C.fajta==='mano'?C:null,x=p.p[0].x,y=p.p[0].y;if(J>6)this.esem.push({t:'utes',x,y,e:J,mano:!!mano,ny:Math.abs(p.ny)});const d=(J-5)*(mano?mano.mano==='sulyos'?1.15:mano.mano==='pattogo'?1.35:1.1:.4);this.serul(A,A.fajta==='kiraly'&&!mano?d*.8:d);this.serul(C,C.fajta==='kiraly'&&!mano?d*.8:d)}
+    for(const p of P){let J=0;for(const c of p.p)J+=c.pn;const{A,C}=p,ko=A.fajta==='kobold'||C.fajta==='kobold';if(J<(ko?2:5))continue;const mano=A.fajta==='mano'?A:C.fajta==='mano'?C:null,x=p.p[0].x,y=p.p[0].y;if(J>6)this.esem.push({t:'utes',x,y,e:J,mano:!!mano,ny:Math.abs(p.ny)});const d=Math.max(0,J-5)*(mano?mano.mano==='sulyos'?1.15:mano.mano==='pattogo'?1.35:1.1:.4),mi=t=>t.fajta==='kobold'?(J-2)*1.5:t.fajta==='kiraly'&&!mano?d*.8:d;this.serul(A,mi(A));this.serul(C,mi(C))}
+    // a kobold, amelyik nagyot esik, kiesett a játékból
+    for(let i=B.length;i--;){const t=B[i];if(t&&t.fajta==='kobold'&&t.el&&t.y<t.y0-1.6)this.kinyir(t)}
     // a király bukása: leesett a helyéről
     for(const k of this.kir)if(k&&k.elo&&k.el&&k.y<k.y0-1.1)this.bukik(k,'esett');
     // elalvás: ha egy vár minden darabja megnyugodott
@@ -104,10 +114,24 @@ export class Vilag{
       if(A.cs!==C.cs&&A.cs>=0&&C.cs>=0&&A.fajta!=='szilank'&&C.fajta!=='szilank')for(const q of [A,C])if(!q.el)this.ebreszt(q.cs);return false}
     if(t.fajta==='szilank')return true;const L=this.lov,v=Math.hypot(g.vx,g.vy);if(t.cs>=0){if(!this.ebren[t.cs]&&v>.7){this.ebreszt(t.cs);t.el=true}if(L&&!L.ert){L.ert=true;this.esem.push({t:'becsap',x:g.x,y:g.y,v,mano:g.mano,cs:t.cs})}}
     if(!g.vege)g.vege=g.mano==='pattogo'?4.2:2.6;
-    if(g.mano==='bombas'&&!g.nincs){this.torol(g);this.robban(g.x,g.y,g.orias?4.6:3.6,g.orias?16:11,g.orias?46:32,'mano');return true}
+    if(g.mano==='bombas'&&!g.nincs){this.torol(g);this.robbant(g);return true}
     if(g.mano==='furo'&&t.fajta==='elem'&&g.furas>0&&v>5){g.furas--;g.vx*=.86;g.vy*=.86;if(t.anyag==='ajandek')this.gyujt(t,.05);else this.tor(t);this.esem.push({t:'furas',x:g.x,y:g.y});return true}
     return false}
-  manok(L){for(const g of L.golyok){if(g.nincs)continue;L.maxh=Math.max(L.maxh,g.y);if(g.mano==='harmas'&&!g.szet&&!g.vege&&g.vy<1.5&&L.t>.35){g.szet=1;const v=Math.hypot(g.vx,g.vy),a=Math.atan2(g.vy,g.vx);this.esem.push({t:'szet',x:g.x,y:g.y});for(const d of [-.13,.13]){const h=this.uj({x:g.x,y:g.y+d*2,vx:Math.cos(a+d)*v*(1+d*.15),vy:Math.sin(a+d)*v+d*3,r:g.r,m:g.m,mu:g.mu,e:g.e,fajta:'mano',mano:'harmas',orias:g.orias,lovo:g.lovo,szet:1,w:g.w});L.golyok.push(h);h.el=true}break}
+  robbant(g){const k=g.csomag;this.robban(g.x,g.y,g.orias?4.6:k?3.2:3.6,g.orias?16:11,g.orias?46:k?28:32,'mano')}
+  szetvalik(L,g){g.szet=1;const v=Math.hypot(g.vx,g.vy),a=Math.atan2(g.vy,g.vx);this.esem.push({t:'szet',x:g.x,y:g.y});for(const d of [-.13,.13]){const h=this.uj({x:g.x,y:g.y+d*2,vx:Math.cos(a+d)*v*(1+d*.15),vy:Math.sin(a+d)*v+d*3,r:g.r,m:g.m,mu:g.mu,e:g.e,fajta:'mano',mano:'harmas',orias:g.orias,lovo:g.lovo,szet:1,w:g.w});L.golyok.push(h);h.el=true}}
+  // a lövő koppintása repülés közben: minden manónak saját trükkje van, lövésenként egyszer
+  bevet(){const L=this.lov,g=L?.golyok[0];if(!g||L.bevetve||g.nincs||g.vege&&g.mano!=='pattogo')return false;const m=g.mano,v=Math.hypot(g.vx,g.vy)||1,x=g.x,y=g.y;
+    if(m==='sulyos'){g.vx*=.35;g.vy=-30}
+    else if(m==='harmas'){if(g.szet)return false;this.szetvalik(L,g)}
+    else if(m==='bombas'){this.torol(g);this.robbant(g)}
+    else if(m==='furo'){const k=Math.min(38,v*1.6)/v;g.vx*=k;g.vy*=k;g.furas+=2}
+    else if(m==='pattogo'){g.vy=Math.max(g.vy,0)*.4+15}
+    else if(m==='csomagos'){const h=this.uj({x,y:y-g.r-.5,vx:g.vx*.3,vy:-17,r:.4,m:1,mu:.4,e:.1,fajta:'mano',mano:'bombas',csomag:1,orias:g.orias,lovo:g.lovo,w:0});L.golyok.push(h);h.el=true;g.vy=Math.max(g.vy,0)+9}
+    else if(m==='bumi'){g.vx*=-1.15;g.vy=Math.max(g.vy,0)+5;g.w*=-1}
+    else return false;
+    L.bevetve=1;this.esem.push({t:'bevet',x,y,mano:m});return true}
+  manok(L){for(const g of L.golyok){if(g.nincs)continue;L.maxh=Math.max(L.maxh,g.y);// aki nem koppint, annak a Hármaska lefelé jövet magától szétválik
+      if(g.mano==='harmas'&&!g.szet&&!g.vege&&L.t>.35&&(g.vy<-6||g.vy<1.5&&Math.abs(g.x-xe(1-g.lovo,0))<9)){this.szetvalik(L,g);break}
       if(L.t>9&&!g.vege)g.vege=.1}}
   // egy teljes lövés lejátszása kép nélkül (próbához és a gép gondolkodásához)
   vegig(max=16){let n=max/DT;while(this.mozog&&n-->0)this.lep();return this}
@@ -121,7 +145,7 @@ export function eroKell(cs,cx,cy,szog){const dx=Math.abs(cx-(cs?CSUZLIX:-CSUZLIX
 const akad=(hely,cs,szog,ero,cx)=>iv(cs,szog,ero,90,.03).some(([x,y])=>Math.abs(x)<Math.abs(cx)-1&&AKADALY[hely].some(a=>a.r?Math.hypot(x-a.x,y-a.y)<a.r+.6:Math.abs(x-a.x)<a.hx+.6&&Math.abs(y-a.y)<a.hy+.6));
 // --- gépi lövő. szint: 0 könnyű, 1 közepes, 2 nehéz. A jelölteket adja; nehéz szinten mindet kipróbálja egy másolaton (lepesenkent: egy hívás = egy próba)
 export const SZORAS=[[.14,.11],[.042,.034],[.012,.01]];
-export class Gep{constructor(v,cs,szint,manok,r=Math.random,orias=false){this.v=v;this.cs=cs;this.szint=szint;this.r=r;this.orias=orias;this.legjobb=null;const e=1-cs,K=v.kir[e],cel=[];if(K)cel.push([K.x,K.y,3]);for(const t of v.b)if(t.cs===e&&t.fajta==='elem'){if(t.anyag==='ajandek')cel.push([t.x,t.y,2]);else cel.push([t.x,t.y,t.y<3?1:.6])}
+export class Gep{constructor(v,cs,szint,manok,r=Math.random,orias=false){this.v=v;this.cs=cs;this.szint=szint;this.r=r;this.orias=orias;this.legjobb=null;const e=1-cs,K=v.kir[e],cel=[];if(K)cel.push([K.x,K.y,3]);for(const t of v.b)if(t.cs===e&&t.fajta==='kobold')cel.push([t.x,t.y,3]);else if(t.cs===e&&t.fajta==='elem'){if(t.anyag==='ajandek')cel.push([t.x,t.y,2]);else cel.push([t.x,t.y,t.y<3?1:.6])}
     const J=[];for(const[x,y,s]of cel)for(const a of [.3,.5,.72,.95,1.15]){const p=eroKell(cs,x,y,a);if(p>1||p<.3||akad(v.hely,cs,a,p,x))continue;J.push({szog:a,ero:p,s:s*(.4+r()),mano:manok[r()*manok.length|0]})}
     J.sort((a,b)=>b.s-a.s);if(!J.length)J.push({szog:.75,ero:.85,s:1,mano:manok[0]});this.j=J.slice(0,szint===2?9:szint===1?2:1);if(szint===0&&r()<.5)this.j=[J[r()*J.length|0]]}
   // apró lépésekben gondolkodik, hogy a kép közben ne akadjon; ha kész, a választott lövést adja vissza
@@ -129,6 +153,8 @@ export class Gep{constructor(v,cs,szint,manok,r=Math.random,orias=false){this.v=
     if(c?.m){const m=c.m;while(db-->0&&c.n-->0&&m.mozog)m.lep();if(c.n>0&&m.mozog)return null;const K=m.kir[1-this.cs];c.pont=(K?.most?60:0)+(c.a-m.all(1-this.cs))*3+(K?.seb||0)}
     if(c){this.c=null;if(!this.legjobb||c.pont>this.legjobb.pont)this.legjobb={...c.q,pont:c.pont}}
     if(this.j.length)return null;const b=this.legjobb,[sa,sp]=SZORAS[this.szint],n=()=>this.r()+this.r()+this.r()-1.5;return{mano:b.mano,szog:Math.max(SZOGMIN,Math.min(SZOGMAX,b.szog+n()*sa*1.6)),ero:Math.max(.2,Math.min(1,b.ero*(1+n()*sp*1.6)))}}}
+// --- kész pályák
+export const KOBOLD={r:.55,m:1.2,elet:6};
 // --- szabályok
 export const KOROK=8,ORIASTOL=5,NYERES=2,MANODB=2;
 export const manoKeszlet=()=>Object.fromEntries(MANOLISTA.map(m=>[m,MANODB]));

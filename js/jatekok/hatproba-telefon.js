@@ -1,4 +1,4 @@
-// „Sarki hatpróba” a telefonon: jobb oldalt a mozgató kör, bal oldalt a nagy Ugrás gomb, felül a pontod.
+// „Sarki hatpróba” a telefonon: alul a mozgató kör, fölötte a nagy Ugrás gomb (fektetve: bal oldalt a gomb, jobb oldalt a kör), legfelül a pontod.
 const stilus=document.createElement('link');stilus.rel='stylesheet';stilus.href=new URL('../../hatproba.css',import.meta.url);document.head.append(stilus);
 const NYIL='<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 3L54 28H41V45H23V28H10Z" fill="#fff" stroke="#14204a" stroke-width="4" stroke-linejoin="round"/></svg>';
 const SZIN={piros:['#e8384f','PIROS'],kek:['#2f7fff','KÉK'],zold:['#2fbf5f','ZÖLD'],sarga:['#ffc21f','SÁRGA'],lila:['#9b5cf0','LILA']};

@@ -78,7 +78,7 @@ export default{azon:'hogolyo',nev:'Hógolyócsata',leiras:'Bújj a hófal mögé
         const r=v.k.find(p=>p.kilepett===j.nev);if(r){const a=adat.get(r.id);tabl.torol(r.id);adat.delete(r.id);const G=figs.get(r.id);figs.delete(r.id);r.id=j.k;if(G)figs.set(j.k,G);adat.set(j.k,{...a,id:j.k});Object.assign(r,{robot:false,gep:false,kilepett:null,mx:0,my:0});return}
         if(v.k.length>=16)return;const cs=csapat()?csapata(j):null;felvesz(j.k,j,{cs});v.vendeg(j.k,cs)},
       visszatert(j){const p=v?.j(j.k);if(p){p.gep=false;p.mx=p.my=0;p.tart=false}if(fazis==='tipp')lap()},
-      megszakadt(j){const p=v?.j(j.k);if(p){p.gep=true;p.tart=false}if(fazis==='tipp')lap()},
+      megszakadt(j){const p=v?.j(j.k);if(p){p.mx=p.my=0;p.tart=false}if(fazis==='tipp')lap()},
       kilepett(j){const p=v?.j(j.k);if(p){p.gep=p.robot=true;p.kilepett=j.nev;p.tart=false}if(fazis==='tipp')lap()},
       // a „Másik játékmód” után a telefonról is lehessen módot váltani
       vezeto:()=>fazis!=='tipp'?null:[{f:'Indulhat!',t:()=>kezd()},{f:csapat()?'Inkább mindenki mindenki ellen':'Inkább két csapatban',t(){mod=csapat()?'egyeni':'csapat';ir('hogolyomod',mod);lap();api.mindenNezet()}}],

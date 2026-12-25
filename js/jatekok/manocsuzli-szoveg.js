@@ -2,6 +2,11 @@
 // Ha itt változik valami, futtasd: node teszt/manocsuzli-hangok.mjs (abból lesz a felvételi lista). Új mondatot csak a csoport végére írj, hogy a sorszámok ne csússzanak el.
 export const SZOVEG={
 kezdes:['Üdv a Manócsúzliban! Két vár, két csapat, és rengeteg önként jelentkező manó.','Ez itt a Manócsúzli! A manók sisakot kértek, de csak bojtos sapkát kaptak.'],
+pkezdes:['Manócsúzli! A hókoboldok beköltöztek a jégvárakba. Lőjétek ki őket!'],
+pkobold:['Egy kobold kipipálva!','Repül a kobold! Majd küld képeslapot.','Ez a kobold ma már nem vigyorog.'],
+pdupla:['Egy lövéssel több is! Ez már művészet.','Micsoda lövés! A koboldok csomagolnak.'],
+pkesz:['Tiszta a pálya! A koboldok elköltöztek.','Mind kirepült! Gyönyörű munka.'],
+pnem:['Elfogytak a lövések, és még vigyorog egy kobold. Na majd a következő pályán!'],
 szabaly:['Építsetek várat, aztán húzzátok hátra a csúzlit, és engedjétek el! Aki előbb elveszi a másik Jégkirály három szívét, azé a forduló.'],
 hely1:['Első helyszín: a befagyott tó! Aki leesik, puhára esik. Vagy nem.'],
 hely2:['Második helyszín: a nagyi padlása! Középen a rugós matrac, rajta ugrálni most kivételesen szabad.'],

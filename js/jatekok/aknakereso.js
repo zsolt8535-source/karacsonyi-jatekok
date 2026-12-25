@@ -26,7 +26,7 @@ export default{azon:'aknakereso',nev:'Hógolyó-aknamező',leiras:'Közös aknak
     const kiir=(s,ms=2400)=>{nagy.textContent=s;nagy.classList.add('v');nagyT=ms/1000};
     const felvesz=(id,o)=>adat.set(id,{id,nev:o.nev,faj:o.faj,szin:o.szin});
     const figurak=()=>{S.jatekosok(b.k.map(p=>{const a=adat.get(p.id);return{id:p.id,faj:a.faj,szin:a.szin,kulcs:a.faj+a.szin}}))};
-    const lista=gep=>{const js=api.bent().slice(0,api.HELY),l=js.map(j=>{felvesz(j.k,j);return{id:j.k,gep:!j.el}});if(gep){const fogl=new Set(api.lista().map(j=>j.faj)),faj=GEPFAJ.filter(f=>!fogl.has(f));for(let i=0;l.length<3;i++){const id='#'+i;felvesz(id,{nev:GEPNEV[i],faj:faj[i]||GEPFAJ[i],szin:GEPSZIN[i]});l.push({id,gep:true})}}return l};
+    const lista=gep=>{const js=api.bent().slice(0,api.HELY),l=js.map(j=>{felvesz(j.k,j);return{id:j.k,gep:false}});if(gep){const fogl=new Set(api.lista().map(j=>j.faj)),faj=GEPFAJ.filter(f=>!fogl.has(f));for(let i=0;l.length<3;i++){const id='#'+i;felvesz(id,{nev:GEPNEV[i],faj:faj[i]||GEPFAJ[i],szin:GEPSZIN[i]});l.push({id,gep:true})}}return l};
     const uj=(gyak,palya)=>{b=new Mezo(lista(!gyak),{gyak,palya});figurak();utAll.clear();S.ujTabla()};
     const mp=el('b',{textContent:hatra}),gyak=el('div',{className:'akgyak'},el('strong',{textContent:'GYAKORLÁS'}),el('span',{},'Az igazi játék ',mp,' másodperc múlva magától indul'));
     function lap(){document.body.classList.add('aktipp');api.ui.replaceChildren(el('div',{className:'aklap'},el('h2',{textContent:'Hógolyó-aknamező'}),el('div',{className:'akkartyak'},...RAJZ.map(([r,s])=>{const d=el('div');d.innerHTML=`<svg viewBox="0 0 160 92" aria-hidden="true">${r}</svg>`;d.append(el('span',{textContent:s}));return d})),el('div',{className:'hosszgombok'},...hosszGombok(KORPERC,kezd).map((g,i)=>el('button',{className:i?'':'fo',textContent:g.f,onclick:g.t})))),gyak,lebego);api.ismerteto('aknakereso',undefined,{lapon:true})}
@@ -78,7 +78,7 @@ export default{azon:'aknakereso',nev:'Hógolyó-aknamező',leiras:'Közös aknak
         if(fazis!=='osszes'&&!kartya.classList.contains('v'))for(const p of b.k){if(!S.fejhely(p.id,V))continue;const a=adat.get(p.id),j=J(p.id);api.cimke(p.id,a.nev,a.szin,V,S.cam,{ki:j?!j.el:false,nagy:p.all==='zar',j:b.k.length<9?j:null})}},
       uz(j,d){const p=b?.j(j.k);if(!p)return;if(d.a==='h'){const x=+d.x,y=+d.y;if(!Number.isFinite(x)||!Number.isFinite(y))return;jelT.set(j.k,performance.now());b.irany(j.k,x,y)}if(fazis!=='tipp'&&fazis!=='megy')return;if(d.a==='as')b.as(j.k);if(d.a==='zl')b.zaszlo(j.k);if(d.a==='zar'&&Number.isFinite(+d.v))b.zar(j.k,+d.v)},
       csatlakozott(j){if(fazis==='osszes'||fazis==='kifut')return;let p=b.j(j.k);felvesz(j.k,j);if(p)p.gep=false;else{if(b.k.length>=api.HELY)return;p=b.jon(j.k)}figurak();utAll.delete(j.k);api.nezet(j)},
-      visszatert(j){jat.csatlakozott(j)},megszakadt(j){const p=b.j(j.k);if(p){p.mx=p.my=0;if(fazis==='megy')p.gep=true}},
+      visszatert(j){jat.csatlakozott(j)},megszakadt(j){const p=b.j(j.k);if(p)p.mx=p.my=0},
       kilepett(j){b.elmegy(j.k);if(fazis!=='osszes')adat.delete(j.k);figurak()},tovabb(){if(fazis==='tipp')kezd(2)},vezeto:()=>fazis==='tipp'?hosszGombok(KORPERC,kezd):null,
       vege(){elo=false;S.urit();document.body.classList.remove('akna','aktipp')}};
     S.palya('ret');uj(true,'ret');if(opc.azonnal){Promise.resolve().then(()=>elo&&kezd(sor?.n))}else{lap();H.zene('kivanunk')}return jat}};

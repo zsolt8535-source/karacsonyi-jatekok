@@ -28,7 +28,7 @@ export default{azon:'bujocska',nev:'Ki van a hóemberben?',leiras:'Bújj el a h�
     const kiir=(s,ms=2600)=>{nagy.textContent=s;nagy.classList.add('v');nagyT=ms/1000};
     const felvesz=(id,o)=>adat.set(id,{id,nev:o.nev,faj:o.faj,szin:o.szin});
     const figurak=()=>{S.jatekosok(b.k.map(p=>{const a=adat.get(p.id);return{id:p.id,faj:a.faj,szin:a.szin,kulcs:a.faj+a.szin}}))};
-    const lista=()=>{const js=api.bent().slice(0,api.HELY),l=js.map(j=>{felvesz(j.k,j);return{id:j.k,gep:!j.el}}),fogl=new Set(api.lista().map(j=>j.faj)),faj=GEPFAJ.filter(f=>!fogl.has(f));for(let i=0;l.length<4;i++){const id='#'+i;felvesz(id,{nev:GEPNEV[i],faj:faj[i]||GEPFAJ[i],szin:GEPSZIN[i]});l.push({id,gep:true})}return l};
+    const lista=()=>{const js=api.bent().slice(0,api.HELY),l=js.map(j=>{felvesz(j.k,j);return{id:j.k,gep:false}}),fogl=new Set(api.lista().map(j=>j.faj)),faj=GEPFAJ.filter(f=>!fogl.has(f));for(let i=0;l.length<4;i++){const id='#'+i;felvesz(id,{nev:GEPNEV[i],faj:faj[i]||GEPFAJ[i],szin:GEPSZIN[i]});l.push({id,gep:true})}return l};
     const uj=(gyak,helyek)=>{const l=lista();b=new Banda(gyak?l.filter(o=>!o.id.startsWith('#')):l,{gyak,helyek,csavar:gyak?'':csavar()});figurak();utAll.clear()};
     const mp=el('b',{textContent:GYAKORLAS}),gyak=el('div',{className:'bujgyak'},el('strong',{textContent:'GYAKORLÁS'}),el('span',{},'Az igazi játék ',mp,' másodperc múlva magától indul'));
     function lap(){document.body.classList.add('bujtipp');api.ui.replaceChildren(el('div',{className:'bujlap'},el('h2',{textContent:'Ki van a hóemberben?'}),el('div',{className:'bujkartyak'},...RAJZ.map(([r,s])=>{const d=el('div');d.innerHTML=`<svg viewBox="0 0 160 92" aria-hidden="true">${r}</svg>`;d.append(el('span',{textContent:s}));return d})),el('div',{className:'hosszgombok'},...hosszGombok(KORPERC,kezd).map((g,i)=>el('button',{className:i?'':'fo',textContent:g.f,onclick:g.t})))),gyak);api.ismerteto('bujocska',undefined,{lapon:true})}
@@ -79,7 +79,7 @@ export default{azon:'bujocska',nev:'Ki van a hóemberben?',leiras:'Bújj el a h�
         if(fazis!=='osszes')for(const p of b.k){if(!S.fejhely(p.id,V))continue;const a=adat.get(p.id),j=J(p.id);api.cimke(p.id,a.nev,a.szin,V,S.cam,{ki:j?!j.el:false,nagy:p.all==='repul'||p.a?.kint>0,j:b.k.length<9?j:null})}},
       uz(j,d){const p=b?.j(j.k);if(!p)return;if(d.a==='h'){const x=+d.x,y=+d.y;if(!Number.isFinite(x)||!Number.isFinite(y))return;jelT.set(j.k,performance.now());b.irany(j.k,x,y)}if(d.a==='b'&&(fazis==='tipp'||fazis==='megy'))b.bok(j.k)},
       csatlakozott(j){if(fazis==='osszes'||fazis==='kifut')return;let p=b.j(j.k);felvesz(j.k,j);if(p)p.gep=false;else{if(b.k.length>=api.HELY)return;p=b.jon(j.k)}figurak();utAll.delete(j.k);api.nezet(j)},
-      visszatert(j){jat.csatlakozott(j)},megszakadt(j){const p=b.j(j.k);if(p){p.mx=p.my=0;if(fazis==='megy')p.gep=true}},
+      visszatert(j){jat.csatlakozott(j)},megszakadt(j){const p=b.j(j.k);if(p)p.mx=p.my=0},
       kilepett(j){b.elmegy(j.k);if(fazis!=='osszes')adat.delete(j.k);figurak()},tovabb(){if(fazis==='tipp')kezd(2)},vezeto:()=>fazis==='tipp'?hosszGombok(KORPERC,kezd):null,
       vege(){elo=false;S.urit();document.body.classList.remove('bujj','bujtipp')}};
     uj(true);if(opc.azonnal){b.aj=[];b.h=b.h.filter(a=>a.ki);Promise.resolve().then(()=>elo&&kezd(sor?.n))}else{lap();H.zene('kivanunk')}return jat}};

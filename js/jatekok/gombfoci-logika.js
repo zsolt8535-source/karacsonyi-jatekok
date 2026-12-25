@@ -1,6 +1,6 @@
 // „Karácsonyi gombfoci”: asztali gombfoci rajz és hang nélkül. Mindenki a saját gombját pöccinti (húzás, elengedés),
 // egyszerre, lövés után rövid töltéssel. A 0. csapat jobbra, az 1. balra támad. A pálya közepe a 0,0.
-export const W=14,H=7.8,RG=.85,RL=.55,KAPU=3.4,IDO=220,TOLT=2.1,ERO=25;
+export const W=14,H=7.8,RG=.85,RL=.55,KAPU=4.1,IDO=220,TOLT=1.6,ERO=25;
 const hossz=Math.hypot,kozt=(a,b,c)=>Math.max(a,Math.min(b,c));
 // felállás a saját térfélen (a bal oldalra számolva, a jobb oldal a tükörképe)
 const HELY=[[-3.4,0],[-7,-3.6],[-7,3.6],[-10,0],[-4.6,-6],[-4.6,6],[-11.4,-3.2],[-11.4,3.2]];
@@ -37,8 +37,8 @@ export class Foci{
 
   mozog(dt,allj){const N=5,h=dt/N,jeg=this.palya==='jeg';
     for(let s=0;s<N;s++){
-      for(const d of[...this.k,...this.lab]){const l=d.tolt===undefined,v=hossz(d.vx,d.vy);if(!v)continue;const k=(jeg?.35:1.5)*(l?.55:1),a=(jeg?.5:2.4)*(l?.45:1),u=Math.max(0,v*Math.exp(-k*h)-a*h)*(allj?Math.exp(-5*h):1);d.vx*=u/v;d.vy*=u/v;d.x+=d.vx*h;d.y+=d.vy*h}
-      for(const g of this.kapus){const l=this.lab.filter(q=>!q.be).sort((a,b)=>Math.abs(a.x-g.x)-Math.abs(b.x-g.x))[0],cel=this.gy+kozt(-KAPU+2,(l?l.y-this.gy:0),KAPU-2),lep=kozt(-1.05*h,cel-g.y,1.05*h);g.y+=lep;g.vy=lep/h}
+      for(const d of[...this.k,...this.lab]){const l=d.tolt===undefined,v=hossz(d.vx,d.vy);if(!v)continue;const k=(jeg?.8:1.5)*(l?.55:1),a=(jeg?1.3:2.4)*(l?.45:1),u=Math.max(0,v*Math.exp(-k*h)-a*h)*(allj?Math.exp(-5*h):1);d.vx*=u/v;d.vy*=u/v;d.x+=d.vx*h;d.y+=d.vy*h}
+      for(const g of this.kapus){const l=this.lab.filter(q=>!q.be).sort((a,b)=>Math.abs(a.x-g.x)-Math.abs(b.x-g.x))[0],cel=this.gy+kozt(-KAPU+2,(l?l.y-this.gy:0),KAPU-2),lep=kozt(-.5*h,cel-g.y,.5*h);g.y+=lep;g.vy=lep/h}
       // a palánk mentén kicsit lejt az asztal: a labda nem ragad be a sarokba
       for(const l of this.lab){if(l.be)continue;if(Math.abs(l.x)>W-1.6&&Math.abs(l.y-this.gy)>KAPU-.3){l.vx-=Math.sign(l.x)*6*h;l.vy-=Math.sign(l.y)*2*h}if(Math.abs(l.y)>H-1.3)l.vy-=Math.sign(l.y)*4.5*h}
       this.utkozesek()}
@@ -52,7 +52,7 @@ export class Foci{
       if(al!==bl){const g=al?b:a,l=al?a:b;this.erintes(g,l)}}
     for(const c of d){const l=c.tolt===undefined,r=l?RL:RG;
       // kapusok (álló szakasz), hóemberek, kapufák: mozdíthatatlanok
-      for(const g of this.kapus)this.lepattan(c,r,g.x,kozt(g.y-.3,c.y,g.y+.3),.36,.75,g.vy,l?'vedes':null,g.cs);
+      for(const g of this.kapus)this.lepattan(c,r,g.x,kozt(g.y-.05,c.y,g.y+.05),.34,.75,g.vy,l?'vedes':null,g.cs);
       for(const o of this.akadaly)if(this.lepattan(c,r,o.x,o.y,o.r,1.05,0,null)){o.u=.3}
       for(const sx of[-W,W])for(const sy of[-KAPU,KAPU])if(this.lepattan(c,r,sx,this.gy+sy,.3,.8,0,l?'kapufa':null));
       if(Math.abs(c.y)>H-r){c.y=Math.sign(c.y)*(H-r);c.vy*=-.72}

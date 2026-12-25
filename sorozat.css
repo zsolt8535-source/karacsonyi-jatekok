@@ -19,3 +19,6 @@
 .korkartya strong{display:block;font-size:calc(4.6*var(--u));line-height:1.1;margin:calc(.3*var(--u)) 0}
 .korkartya span{display:block;font-size:calc(2.2*var(--u));font-weight:600;text-wrap:balance}
 .korkartya em{display:block;margin-top:calc(.6*var(--u));font-style:normal;font-size:calc(1.9*var(--u));font-weight:900;color:#c22440}
+/* a hosszválasztó gombnak látszódjon minden játék induló lapján */
+.hosszgombok button{pointer-events:auto;cursor:pointer;font:inherit;font-size:calc(1.4*var(--u));font-weight:900;white-space:nowrap;color:var(--tinta);background:#fff;border:0;border-radius:9em;padding:calc(.55*var(--u)) calc(1*var(--u));box-shadow:0 .2em 0 #b9c6e0}
+.hosszgombok button.fo{background:var(--piros);color:#fff;box-shadow:0 .2em 0 #93192b}

@@ -114,6 +114,10 @@ body:has(#sik) #vaszon{visibility:hidden}
 body:has(#jatekui .kerdes) #bemondo:not(.nev){top:auto;bottom:calc(6.4*var(--u))}
 
 /* autóverseny: mód- és pályaválasztó, fölötte látszik a mozgó előnézet */
+.bajsor,.utvonal{display:flex;justify-content:center;gap:calc(1*var(--u))}.bajsor button{flex:1}
+.utvonal{flex-wrap:wrap;gap:calc(.6*var(--u));margin-top:calc(.8*var(--u))}.utvonal span{background:#1a255014;border-radius:9em;padding:calc(.45*var(--u)) calc(1.1*var(--u));font-size:calc(1.45*var(--u));font-weight:800}
+.utvonal[hidden],.pksor[hidden]{display:none}
+.szeljel{position:absolute;left:50%;top:calc(10*var(--u));transform:translateX(-50%);background:#0d1b45d9;border-radius:9em;padding:.25em 1em;font-size:calc(3*var(--u));font-weight:900;white-space:nowrap;opacity:0;transition:opacity .3s}.szeljel.v{opacity:1}
 .futamok.palyas{top:auto;bottom:calc(6.2*var(--u));transform:translateX(-50%);width:calc(86*var(--u));padding:calc(.8*var(--u)) calc(1.4*var(--u))}
 .futamok.palyas h2{display:none}
 .futamok.palyas .arcok{margin:calc(.4*var(--u)) 0}

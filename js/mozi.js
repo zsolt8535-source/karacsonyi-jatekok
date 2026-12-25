@@ -7,7 +7,7 @@ if(!REGI){document.body.classList.add('mozi');new MutationObserver((_,o)=>{if(!$
 
 // Honnan nézzen a kamera ennyi figuránál: minél kevesebben vannak, annál közelebbről, de a szélső se kerüljön a ponttábla vagy a QR-kód alá.
 // A talpuk a képernyő LAB részénél van (fentről mérve), épp a kártyák fölött.
-const LAB=.67,TAV=n=>n<=3?17:n===4?18.5:n===5?23:n===6?27.5:n<=8?30:31.5;
+const LAB=.555,TAV=n=>n<=3?17:n===4?18.5:n===5?23:n===6?27.5:n<=8?30:31.5;
 export function nezet(n,arany,fel=Math.tan(38.5*Math.PI/360)){const tav=TAV(n)*Math.max(1,1.7778/arany),z=tav+2.2,y=tav*.25,szog=Math.atan(y/tav)-Math.atan((2*LAB-1)*fel);return{x:0,y,z,cx:0,cy:y-Math.tan(szog)*(z+2),cz:-2}}
 
 function epit(){const K=window.__kupa,menu=$('menu');menu.prepend(el('div',{id:'mozifatyol'}));

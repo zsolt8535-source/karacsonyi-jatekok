@@ -4,6 +4,9 @@ import torony from './jatekok/torony-telefon.js';import hovar from './jatekok/ho
 import {minigolf} from './jatekok/minigolf-telefon.js';
 import {manocsuzli} from './jatekok/manocsuzli-telefon.js';
 import bujocska from './jatekok/bujocska-telefon.js';
+import hatproba from './jatekok/hatproba-telefon.js';
+import aknakereso from './jatekok/aknakereso-telefon.js';
+import gombfoci from './jatekok/gombfoci-telefon.js';
 import {megyecsataNezetek} from './jatekok/megyecsata-telefon.js';
 import {rajzNezetek} from './jatekok/rajz-telefon.js';import hogolyo from './jatekok/hogolyo-telefon.js';import {Kormany,Irany} from './huzokar.js';import vezeto from './vezeto.js';
 const lap=document.getElementById('lap'),vonal=document.getElementById('vonal');
@@ -80,8 +83,10 @@ const N={
   // választás játékosok (vagy bármi más) közül: tipp, szavazás, célzás, később kvíz
   palyaval(v){const gomb=(valt,oszt,t,...gy)=>el('button',{className:oszt+(valt?' v':''),onclick(){rezeg(20);ebren();t()}},...gy);
     rajzol([fejlec(),el('div',{className:'palyaval'},el('h2',{textContent:'Te jössz! Válassz módot és pályát'}),
+      v.bajnok&&el('div',{className:'bajn'},...v.bajnok.map(b=>gomb(b.n===v.bajn,'',()=>be('bajn',{v:b.n}),el('b',{textContent:b.cim}),el('small',{textContent:b.mi})))),
       el('div',{className:'modok'},...v.modok.map(m=>gomb(m.id===v.mod,'',()=>be('mod',{v:m.id}),el('b',{textContent:m.cim}),el('small',{textContent:m.mi})))),
-      ...v.palyak.map((p,i)=>gomb(i===v.pi,'pk',()=>be('palya',{v:i}),el('img',{alt:'',draggable:false,src:new URL('../videok/palya-'+p.id+'.jpg',import.meta.url).href}),el('span',{},el('b',{textContent:p.nev}),el('small',{textContent:p.mi})))))])},
+      v.utvonal&&el('ol',{},...v.utvonal.map(t=>el('li',{textContent:t}))),
+      ...(v.utvonal?[]:v.palyak).map((p,i)=>gomb(i===v.pi,'pk',()=>be('palya',{v:i}),el('img',{alt:'',draggable:false,src:new URL('../videok/palya-'+p.id+'.jpg',import.meta.url).href}),el('span',{},el('b',{textContent:p.nev}),el('small',{textContent:p.mi})))))])},
   lista(v){let val=v.valasztott??null,t=0;const csik=v.tolt?el('div',{className:'csik'},el('i')):null,gr=el('div',{className:'valasztok'+(v.elemek.length<=6?' keves':v.elemek.length>9?' sok':'')},...v.elemek.map(e=>{const b=el('button',{onclick(){if(v.tolt&&performance.now()<t)return;rezeg(20);if(!v.tolt){val=e.id;[...gr.children].forEach(c=>c.classList.toggle('v',c.dataset.id===e.id))}be(v.a||'v',{v:e.id})}},e.kep&&img(e.kep),el('span',{textContent:e.nev}));b.dataset.id=e.id;b.style.setProperty('--c',e.szin||'#fff');if(e.id===val)b.classList.add('v');return b}));
     const m=el('p',{textContent:v.szoveg||''});rajzol([fejlec(),el('h1',{textContent:v.cim,className:v.cim.length>60?'hosszu':''}),(v.szoveg||v.tolt)&&m,csik,gr]);
     const tolt=(ms,ossz=v.tolt*1000)=>{t=performance.now()+ms;gr.classList.add('tolt');csik.firstChild.dataset.o=ossz};if(v.tolt){if(v.maradt>0)tolt(v.maradt);idozit(()=>{const h=t-performance.now();if(h<=0)gr.classList.remove('tolt');csik.firstChild.style.transform=`scaleX(${h>0?1-h/(v.tolt*1000):1})`},80)}
@@ -107,6 +112,9 @@ Object.assign(N,megyecsataNezetek({el,rajzol,fejlec,be,rezeg,idozit,veg,ebren}))
 N.minigolf=minigolf({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren,lap});
 N.manocsuzli=manocsuzli({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren,lap});
 N.bujocska=bujocska({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren});
+N.hatproba=hatproba({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren});
+N.aknakereso=aknakereso({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren});
+N.gombfoci=gombfoci({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren});
 let friss=null;const vezerlo=vezeto({el,kuld,rezeg,ebren});// az elsőként belépő telefonján: játékválasztás, indítás, továbblépés
 // --- bekiabáló: csak akkor látszik, amikor épp nem te játszol (várakozol, kiestél, tippelsz)
 let bk=null;

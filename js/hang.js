@@ -87,7 +87,7 @@ export const vanFelvetel=n=>!!ac&&beszed.has(n);
 const narrUtolso=new Map(),narrVolt=new Map();
 export function narrValaszt(csoport,alap){const l=(NARRACIO[csoport]||[]).map((szoveg,i)=>({kulcs:`n-${csoport}-${i+1}`,szoveg}));if(alap)l.push({kulcs:alap});let van=l.filter(x=>beszed.has(x.kulcs));if(!van.length)return null;
   // a Szókeresőben egy mondat addig nem jön újra, amíg a helyzet mindegyik mondata el nem hangzott
-  if(/^(sz|mc|bj|sor|leghoki|verseny)-/.test(csoport)){let v=narrVolt.get(csoport);v||narrVolt.set(csoport,v=new Set());let uj=van.filter(x=>!v.has(x.kulcs));if(!uj.length){v.clear();uj=van}const x=uj[Math.random()*uj.length|0];v.add(x.kulcs);return{...x,hossz:beszed.get(x.kulcs).b.duration}}
+  if(/^(sz|mc|bj|hp|ak|gf|sor|leghoki|verseny)-/.test(csoport)){let v=narrVolt.get(csoport);v||narrVolt.set(csoport,v=new Set());let uj=van.filter(x=>!v.has(x.kulcs));if(!uj.length){v.clear();uj=van}const x=uj[Math.random()*uj.length|0];v.add(x.kulcs);return{...x,hossz:beszed.get(x.kulcs).b.duration}}
   let i=Math.random()*van.length|0;if(van.length>1&&van[i].kulcs===narrUtolso.get(csoport))i=(i+1)%van.length;narrUtolso.set(csoport,van[i].kulcs);return{...van[i],hossz:beszed.get(van[i].kulcs).b.duration}}
 export const NARR_ELLENORZES=()=>({kesz:narrKesz,keszJson:narrDb,betoltve:NARRACIO_LISTA.filter(x=>beszed.has(x.kulcs)).length});
 export function bemondoAll(){if(mond){const m=mond;mond=null;if(m.forras){m.g?.gain.setTargetAtTime(0,ac.currentTime,.02);for(const s of m.forras)s.stop(ac.currentTime+.1)}else{m.g.gain.setTargetAtTime(0,ac.currentTime,.02);m.s.stop(ac.currentTime+.1)}m.utana(false)}}
@@ -111,7 +111,7 @@ function eredetiNevMondas(xs,hossz=()=>{}){if(!ac||nema)return false;bemondoAll(
     m.forras.at(-1).onended=()=>{vege();g.disconnect()};setTimeout(vege,(t-t0)*1e3+400);hossz(t-t0)})().catch(vege);return true}
 
 // Felvett zene: a menüé és a játékoké. Egyszerre csak a szükséges sáv van a memóriában; ismétléskor és váltáskor 1 mp-es átúszás.
-const SAVOK={verseny:'verseny',leghoki:'verseny',kigyo:'jatek',hogolyo:'jatek',torony:'jatek',kiaz:'csendes',rajz:'csendes',hovar:'csendes',szokereso:'csendes',renszarvas:'jatek',hobuli:'jatek',puki:'jatek',mikulas:'csendes',grincs:'csendes',minigolf:'jatek',manocsuzli:'jatek',bujocska:'jatek'},USZAS=1;
+const SAVOK={verseny:'verseny',leghoki:'verseny',kigyo:'jatek',hogolyo:'jatek',torony:'jatek',kiaz:'csendes',rajz:'csendes',hovar:'csendes',szokereso:'csendes',renszarvas:'jatek',hobuli:'jatek',puki:'jatek',mikulas:'csendes',grincs:'csendes',minigolf:'jatek',manocsuzli:'jatek',bujocska:'jatek',hatproba:'jatek',aknakereso:'jatek',gombfoci:'jatek'},USZAS=1;
 // Egy fajtához több sáv is van. A menüben véletlennel indul, és a sáv végén a következő jön; játékban indításonként másik szól, mint legutóbb.
 // Ha egy sáv fájlja nincs meg, a fajta első sávja szól helyette.
 const VALTOZAT={menu:['menu','menu-2','menu-3','menu-4'],jatek:['jatek','jatek-2'],verseny:['verseny','verseny-2'],csendes:['csendes','csendes-2']},zeneVolt=f=>{try{return localStorage.getItem('zene-'+f)}catch{return null}};

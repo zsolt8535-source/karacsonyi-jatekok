@@ -78,6 +78,8 @@ body.vezsav #bk{bottom:var(--vs,0px);padding-bottom:6px}
 .palyaval button.v{border-color:#ffc83d;background:#ffc83d40}
 .palyaval b{display:block;font-size:18px;font-weight:900}.palyaval small{display:block;font-size:13px;line-height:1.25;opacity:.85}
 .palyaval .modok{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.palyaval .bajn{display:grid;grid-template-columns:1fr 1fr;gap:6px}.palyaval .bajn button{text-align:center;padding:5px}.palyaval .bajn b{font-size:16px}
+.palyaval ol{margin:0;padding-left:26px;font-size:16px;font-weight:700;line-height:1.5}
 .palyaval .pk{display:flex;align-items:center;gap:10px;flex:none}.palyaval .pk img{width:42%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 .fegyver[hidden]{display:none}
 .kormany.egy{grid-template:minmax(96px,.6fr) 1fr/1fr;grid-template-areas:"fd" "sav"}

@@ -3,6 +3,8 @@ import {telefonHalo} from './halo.js';
 import torony from './jatekok/torony-telefon.js';import hovar from './jatekok/hovar-telefon.js';import leghoki from './jatekok/leghoki-telefon.js';import renszarvas from './jatekok/renszarvas-telefon.js';import hobuli from './jatekok/hobuli-telefon.js';import mikulas from './jatekok/mikulas-telefon.js';import grincs from './jatekok/grincs-telefon.js';import {szokeresoNezetek} from './jatekok/szokereso-telefon.js';
 import {minigolf} from './jatekok/minigolf-telefon.js';
 import {manocsuzli} from './jatekok/manocsuzli-telefon.js';
+import bujocska from './jatekok/bujocska-telefon.js';
+import {megyecsataNezetek} from './jatekok/megyecsata-telefon.js';
 import {rajzNezetek} from './jatekok/rajz-telefon.js';import hogolyo from './jatekok/hogolyo-telefon.js';import {Kormany,Irany} from './huzokar.js';import vezeto from './vezeto.js';
 const lap=document.getElementById('lap'),vonal=document.getElementById('vonal');
 const el=(t,o={},...gy)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(o))k in e&&k!=='style'?e[k]=v:e.setAttribute(k,v);e.append(...gy.filter(x=>x!=null&&x!==false));return e};
@@ -51,21 +53,23 @@ let golyoIg=0;// a következő hógolyóig a gomb halvány, közben újrarajzol�
 const varGomb=g=>{const b=el('button',{className:'v-'+g.a,textContent:g.f,...(g.l&&{ariaLabel:g.l})}),halvany=b.halvany=()=>{const m=Math.max(g.a==='golyo'?golyoIg:0,g.m?bolondIg:0)-Date.now();if(m<=0)return;b.classList.add('var');b.style.setProperty('--m',m+'ms');setTimeout(()=>b.classList.remove('var'),m)};let t;b.onpointerdown=()=>{clearTimeout(t);b.classList.add('nyom')};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{t=setTimeout(()=>b.classList.remove('nyom'),130)};b.onclick=()=>{if(b.classList.contains('var'))return;rezeg(15);be(g.a);if(g.a==='golyo'){golyoIg=Date.now()+1550;halvany()}if(g.m){bolondIg=Date.now()+g.m;for(const x of b.parentNode.children)x.halvany?.()}};if(g.a==='golyo'||g.m)halvany();return b};
 const N={
   var:v=>rajzol([fejlec(),el('h1',{textContent:v.cim}),v.szoveg&&el('p',{textContent:v.szoveg}),v.gombok&&el('div',{className:'gomb2'+(v.gombok.length>4?' hat':'')},...v.gombok.map(varGomb)),v.valtoztat&&el('div',{className:'also'},el('button',{textContent:'Másik név vagy figura',onclick(){kiv={nev:null,faj:null,mas:false,iras:'',kesz:false};kuld({t:'valt'})}}),el('button',{textContent:'Kilépek',onclick(){kuld({t:'lep'})}}))]),
-  // autó: gáz nincs, magától megy. A Hógolyó gombon kívül az egész képernyő kormány: ahol az ujj leér, onnan számít a húzás.
+  // autó: gáz nincs, magától megy. A három gombon kívül az egész képernyő kormány: ahol az ujj leér, onnan számít a húzás.
   // Közben a másik ujj bárhová koppintva is dob, így egyik kéznek sem kell odanéznie.
-  kormany(v){const gy=[0,1,2].map(()=>el('i')),cim=el('b'),golyo=el('div',{className:'golyo'},el('span',{},...gy),cim),nyil=d=>{const e=el('div');e.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;return e},b=nyil('M17 3v18L4 12z'),j=nyil('M7 3v18l13-9z'),gomb=el('i'),sav=el('div',{className:'sav'},b,j,gomb,el('p',{textContent:'Húzd jobbra-balra!'}));
+  kormany(v){const fegyver=(a,ikon,nev)=>{const jel=el('span'),g=el('div',{className:'fegyver f-'+a},el('em',{textContent:ikon}),el('b',{textContent:nev}),jel);
+      g.onpointerdown=e=>{e.preventDefault();e.stopPropagation();ebren();rezeg(20);g.classList.add('le');setTimeout(()=>g.classList.remove('le'),140);be(a)};
+      return{g,db:n=>{g.classList.toggle('van',n>0);jel.textContent=n>0?'●'.repeat(n):'szedj ajándékot'}}};
+    const nitro=fegyver('n','🔥','Nitró'),bomba=fegyver('b','💣','Bomba'),golyo=fegyver('d','❄️','Hógolyó'),nyil=d=>{const e=el('div');e.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${d}"/></svg>`;return e},b=nyil('M17 3v18L4 12z'),j=nyil('M7 3v18l13-9z'),gomb=el('i'),sav=el('div',{className:'sav'},b,j,gomb,el('p',{textContent:'Húzd jobbra-balra!'}));
     const k=new Kormany();let u=null,utobbi=0;const kld=()=>kormanyoz('k',{st:utobbi,g:1},16);// g: a frissítés előtti tévé-oldalnak kell
     const mutat=()=>{const st=+k.ertek(performance.now()).toFixed(2);b.classList.toggle('v',st<-.08);j.classList.toggle('v',st>.08);sav.classList.toggle('v',k.lent);gomb.style.transform=`translateX(${st*Math.min(110,sav.clientWidth*.3)}px)`;if(st!==utobbi){utobbi=st;kld()}};
-    const dob=()=>{rezeg(20);golyo.classList.add('le');setTimeout(()=>golyo.classList.remove('le'),140);be('d')},el_=()=>{u=null;k.fel();mutat()};
-    rajzol([fejlec(),el('div',{className:'kormany'},golyo,sav)],true);
-    golyo.onpointerdown=e=>{e.preventDefault();e.stopPropagation();ebren();dob()};
+    const dob=()=>{rezeg(20);be('d')},el_=()=>{u=null;k.fel();mutat()};
+    rajzol([fejlec(),el('div',{className:'kormany'},nitro.g,bomba.g,golyo.g,sav)],true);
     lap.onpointerdown=e=>{e.preventDefault();ebren();if(u!==null){if(e.pointerId!==u)dob();return}u=e.pointerId;try{lap.setPointerCapture(u)}catch{}const r=sav.getBoundingClientRect();k.le(e.clientX,r.left,r.right,performance.now());mutat()};
     lap.onpointermove=e=>{if(e.pointerId===u){k.mozd(e.clientX);mutat()}};lap.onpointerup=lap.onpointercancel=e=>{if(e.pointerId===u)el_()};
-    const db=n=>{gy.forEach((x,i)=>x.classList.toggle('v',i<n));golyo.classList.toggle('van',n>0);cim.textContent=n?'DOBJ!':'Szedj ajándékot!'};db(v.golyo||0);
+    nitro.db(v.nitro||0);bomba.db(v.bomba||0);golyo.db(v.golyo||0);nitro.g.hidden=bomba.g.hidden=v.nitro==null;golyo.g.parentNode.classList.toggle('egy',v.nitro==null);
     // elveszett ujj ellen 0,7 mp-enként megismétli az állást
     idozit(()=>{if(utobbi)kld()},700);idozit(()=>{if(k.var())mutat()},40);
     const ki=()=>{if(u!==null)el_()};addEventListener('blur',ki);document.addEventListener('visibilitychange',ki);veg(()=>{removeEventListener('blur',ki);document.removeEventListener('visibilitychange',ki);lap.onpointerdown=lap.onpointermove=lap.onpointerup=lap.onpointercancel=null});
-    return x=>{if('golyo'in x)db(x.golyo)}},
+    return x=>{if('golyo'in x)golyo.db(x.golyo);if('bomba'in x)bomba.db(x.bomba);if('nitro'in x)nitro.db(x.nitro)}},
   // kígyó: bárhová téve az ujjat, onnan számít, merre húzod; elengedve megy tovább egyenesen
   bot(v){const i=el('i'),kor=el('div',{className:'kor'},i),b=el('div',{className:'bot'},kor,el('p',{textContent:'Tedd le bárhová az ujjad, és húzd arra, amerre menni akarsz a tévén!'})),szam=el('b'),mi=el('span',{textContent:v.cel||''}),e2=el('div',{className:'salhossz'},szam,mi),k=new Irany();let u=null,ua=null,mt=0;szam.textContent=v.hossz??'';
     const mutat=()=>{const r=b.getBoundingClientRect();kor.style.transform=`translate(${k.x0-r.left-r.width/2}px,${k.y0-r.top-r.height/2}px)`;i.style.transform=`translate(${k.x-k.x0}px,${k.y-k.y0}px)`;const a=k.ertek();if(a!==null&&(ua===null||Math.abs(Math.atan2(Math.sin(a-ua),Math.cos(a-ua)))>.04)){ua=a;kormanyoz('sz',{r:+a.toFixed(2)},16)}};
@@ -74,6 +78,10 @@ const N={
     const ki=()=>{u=null;k.fel();b.classList.remove('v');kor.style.transform=i.style.transform=''};lap.onpointerup=lap.onpointercancel=e=>{if(e.pointerId===u)ki()};addEventListener('blur',ki);veg(()=>{removeEventListener('blur',ki);lap.onpointerdown=lap.onpointermove=lap.onpointerup=lap.onpointercancel=null});
     return x=>{if('hossz'in x)szam.textContent=x.hossz;if(x.ok){mi.textContent=x.ok;szam.dataset.db=x.db??'';e2.classList.add('baj');clearTimeout(mt);mt=setTimeout(()=>{mi.textContent=v.cel||'';delete szam.dataset.db;e2.classList.remove('baj')},2600)}}},
   // választás játékosok (vagy bármi más) közül: tipp, szavazás, célzás, később kvíz
+  palyaval(v){const gomb=(valt,oszt,t,...gy)=>el('button',{className:oszt+(valt?' v':''),onclick(){rezeg(20);ebren();t()}},...gy);
+    rajzol([fejlec(),el('div',{className:'palyaval'},el('h2',{textContent:'Te jössz! Válassz módot és pályát'}),
+      el('div',{className:'modok'},...v.modok.map(m=>gomb(m.id===v.mod,'',()=>be('mod',{v:m.id}),el('b',{textContent:m.cim}),el('small',{textContent:m.mi})))),
+      ...v.palyak.map((p,i)=>gomb(i===v.pi,'pk',()=>be('palya',{v:i}),el('img',{alt:'',draggable:false,src:new URL('../videok/palya-'+p.id+'.jpg',import.meta.url).href}),el('span',{},el('b',{textContent:p.nev}),el('small',{textContent:p.mi})))))])},
   lista(v){let val=v.valasztott??null,t=0;const csik=v.tolt?el('div',{className:'csik'},el('i')):null,gr=el('div',{className:'valasztok'+(v.elemek.length<=6?' keves':v.elemek.length>9?' sok':'')},...v.elemek.map(e=>{const b=el('button',{onclick(){if(v.tolt&&performance.now()<t)return;rezeg(20);if(!v.tolt){val=e.id;[...gr.children].forEach(c=>c.classList.toggle('v',c.dataset.id===e.id))}be(v.a||'v',{v:e.id})}},e.kep&&img(e.kep),el('span',{textContent:e.nev}));b.dataset.id=e.id;b.style.setProperty('--c',e.szin||'#fff');if(e.id===val)b.classList.add('v');return b}));
     const m=el('p',{textContent:v.szoveg||''});rajzol([fejlec(),el('h1',{textContent:v.cim,className:v.cim.length>60?'hosszu':''}),(v.szoveg||v.tolt)&&m,csik,gr]);
     const tolt=(ms,ossz=v.tolt*1000)=>{t=performance.now()+ms;gr.classList.add('tolt');csik.firstChild.dataset.o=ossz};if(v.tolt){if(v.maradt>0)tolt(v.maradt);idozit(()=>{const h=t-performance.now();if(h<=0)gr.classList.remove('tolt');csik.firstChild.style.transform=`scaleX(${h>0?1-h/(v.tolt*1000):1})`},80)}
@@ -95,8 +103,10 @@ N.grincs=grincs({el,fejlec,rajzol,be,rezeg,veg,ebren,img});
 N.mikulas=mikulas({el,fejlec,rajzol,kormanyoz,rezeg,idozit,veg,ebren,lap});
 N.renszarvas=renszarvas({el,fejlec,rajzol,kormanyoz,rezeg,idozit,veg,ebren,lap});
 Object.assign(N,szokeresoNezetek({el,rajzol,fejlec,be,rezeg,idozit,veg,ebren}));
+Object.assign(N,megyecsataNezetek({el,rajzol,fejlec,be,rezeg,idozit,veg,ebren}));
 N.minigolf=minigolf({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren,lap});
 N.manocsuzli=manocsuzli({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren,lap});
+N.bujocska=bujocska({el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren});
 let friss=null;const vezerlo=vezeto({el,kuld,rezeg,ebren});// az elsőként belépő telefonján: játékválasztás, indítás, továbblépés
 // --- bekiabáló: csak akkor látszik, amikor épp nem te játszol (várakozol, kiestél, tippelsz)
 let bk=null;

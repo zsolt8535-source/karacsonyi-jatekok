@@ -1,9 +1,9 @@
 // „Rajzold le!”: a telefon három saját nézete (szóválasztás, rajzolás, tippelés).
-import {Rajzlap,RACS,SZINEK,SZINNEVEK} from './rajz-lap.js';
+import {Rajzlap,RACS,SZINEK,SZINNEVEK,RADIR} from './rajz-lap.js';
 const css=document.createElement('link');css.rel='stylesheet';css.href='rajz.css';document.head.append(css);
 // A rajzoló telefonja jegyzi az egész rajzot, így egy wifi-kihagyás után a hiányzó részt pótolni tudja.
 let naplo={azon:null,ops:[],kuldve:0},felirt={azon:null,s:''},toll={s:0,v:0};
-const KEP={vissza:'M9 5 3 11l6 6v-4h5a4 4 0 0 1 0 8h-3v3h3a7 7 0 0 0 0-14H9z',torol:'M9 3h6l1 2h5v3H3V5h5zM5 10h14l-1.2 12H6.2z'};
+const KEP={radir:'M15.1 3.6a2 2 0 0 1 2.8 0l3.5 3.5a2 2 0 0 1 0 2.8L12.3 19H21v2H8.5a2 2 0 0 1-1.4-.6l-4.5-4.5a2 2 0 0 1 0-2.8zM9 11.4 4.3 16l3.9 4h2.1l3-3z',vissza:'M9 5 3 11l6 6v-4h5a4 4 0 0 1 0 8h-3v3h3a7 7 0 0 0 0-14H9z',torol:'M9 3h6l1 2h5v3H3V5h5zM5 10h14l-1.2 12H6.2z'};
 
 export function rajzNezetek({el,rajzol,fejlec,be,rezeg,idozit,veg,ebren}){
   // Visszaszámlálás: a tévé időnként pontosít; ha elhallgat (szünet), a telefon órája is megáll.
@@ -14,13 +14,14 @@ export function rajzNezetek({el,rajzol,fejlec,be,rezeg,idozit,veg,ebren}){
       rajzol([fejlec(),el('div',{className:'rt-sor'},el('h1',{textContent:'Te rajzolsz! Válassz egy szót!'}),o.e),el('p',{textContent:'Ne mutasd meg senkinek!'}),el('div',{className:'rt-szavak'},...gombok)]);rezeg([60,60,60]);
       return x=>{if('ido'in x)o.igazit(x.ido)}},
 
-    rajztabla(v){if(naplo.azon!==v.azon||naplo.ops.length<v.ops.length)naplo={azon:v.azon,ops:v.ops.slice(),kuldve:v.ops.length};else naplo.kuldve=v.ops.length;const N=naplo;
+    rajztabla(v){if(naplo.azon!==v.azon||naplo.ops.length<v.ops.length)naplo={azon:v.azon,ops:v.ops.slice(),kuldve:v.ops.length};else naplo.kuldve=v.ops.length;if(!v.ops.length&&toll.s===RADIR)toll.s=0;const N=naplo;
       const o=ora(v.maradt),c=el('canvas'),keret=el('div',{className:'rt-keret'},c),hany=el('span',{className:'rt-hany'}),szamol=n=>hany.textContent=n?`${n} kitalálta`:'';szamol(v.db);
       const szinek=SZINEK.map((s,i)=>{const b=el('button',{className:'rt-szin',ariaLabel:SZINNEVEK[i],onclick(){toll.s=i;jelol()}});b.style.setProperty('--c',s);return b});
       const vast=['Vékony','Vastag'].map((f,i)=>el('button',{className:'rt-vast',onclick(){toll.v=i;jelol()}},el('i'),f));
       const ikon=(k,f,fn)=>{const b=el('button',{onclick:fn});b.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${KEP[k]}"/></svg>`;b.append(f);return b};
-      const jelol=()=>{szinek.forEach((b,i)=>b.classList.toggle('v',i===toll.s));vast.forEach((b,i)=>b.classList.toggle('v',i===toll.v));vast.forEach(b=>b.style.setProperty('--c',SZINEK[toll.s]))};jelol();
-      rajzol([el('div',{className:'rt-fej'},el('div',{},el('small',{textContent:'Rajzold le! Betűt ne írj!'}),el('b',{className:'rt-mit',textContent:v.szo})),el('div',{className:'rt-jobb'},o.e,hany)),keret,el('div',{className:'rt-szinek'},...szinek),el('div',{className:'rt-eszkoz'},...vast,ikon('vissza','Vissza',()=>muv('v')),ikon('torol','Törlés',()=>muv('t')))],true);
+      const radir=ikon('radir','Radír',()=>{toll.s=toll.s===RADIR?0:RADIR;jelol()});
+      const jelol=()=>{radir.classList.toggle('v',toll.s===RADIR);szinek.forEach((b,i)=>b.classList.toggle('v',i===toll.s));vast.forEach((b,i)=>b.classList.toggle('v',i===toll.v));vast.forEach(b=>b.style.setProperty('--c',SZINEK[toll.s]||'#8a8a8a'))};jelol();
+      rajzol([el('div',{className:'rt-fej'},el('div',{},el('small',{textContent:'Rajzold le! Betűt ne írj!'}),el('b',{className:'rt-mit',textContent:v.szo})),el('div',{className:'rt-jobb'},o.e,hany)),keret,el('div',{className:'rt-szinek'},...szinek),el('div',{className:'rt-eszkoz'},...vast,radir,ikon('vissza','Visszavon',()=>muv('v')),ikon('torol','Új lap',()=>muv('t')))],true);
       const lap=new Rajzlap(c),igazit=()=>{const r=keret.getBoundingClientRect(),m=Math.floor(Math.min(r.width,r.height));if(m>0&&c.style.width!==m+'px')c.style.width=c.style.height=m+'px';lap.meret()};igazit();addEventListener('resize',igazit);veg(()=>removeEventListener('resize',igazit));
       for(const x of N.ops)lap.op(x);if(lap.nyitott){N.ops.push(['f']);lap.op(['f'])}
       // Küldés: legfeljebb 12 ezredmásodpercenként egy kis csomag (a kiszolgáló a 4000 betűnél hosszabbat eldobja).

@@ -1,0 +1,54 @@
+/* Megyecsata – tévé */
+.mc{position:absolute;inset:0;background:radial-gradient(circle at 38% 45%,#24407f,#0d1b45 75%);pointer-events:auto}
+.mc-fej{position:absolute;left:calc(2*var(--u));top:calc(1.2*var(--u));display:flex;flex-direction:column}
+.mc-fej b{font-size:calc(2.6*var(--u));font-weight:900;line-height:1.1}.mc-fej span{font-size:calc(1.35*var(--u));color:var(--arany)}
+.mc-terkep{position:absolute;left:calc(1.5*var(--u));top:calc(7*var(--u));width:calc(71*var(--u));height:auto;overflow:visible;filter:drop-shadow(0 .8em 1em #0008)}
+.mc-terkep path{fill:#5a6ca6;stroke:#fff8ea;stroke-width:2.2;stroke-linejoin:round;transition:fill .6s}
+.mc-terkep path.valaszt{animation:mc-villog 1s ease-in-out infinite;stroke:#fff;stroke-width:4}
+.mc-terkep path.harc{animation:mc-villog .45s ease-in-out infinite;stroke:#ffc83d;stroke-width:6}
+.mc-terkep path.uj{stroke:#ffc83d;stroke-width:6}
+@keyframes mc-villog{50%{filter:brightness(1.55)}}
+.mc-terkep text{fill:#fff;font:900 17px 'Avenir Next','Segoe UI',sans-serif;text-anchor:middle;paint-order:stroke;stroke:#0d1b45;stroke-width:4;stroke-linejoin:round;pointer-events:none}
+.mc-terkep text.bp{font-size:24px;fill:#ffc83d}
+.mc-csapatok{position:absolute;right:calc(1.5*var(--u));top:calc(2*var(--u));width:calc(24*var(--u));display:grid;gap:calc(.7*var(--u))}
+.mc-csapat{background:#0d1b45cc;border-radius:calc(1.1*var(--u));padding:calc(.6*var(--u)) calc(.9*var(--u));border-left:calc(.8*var(--u)) solid var(--c);transition:transform .25s}
+.mc-csapat.v{transform:scale(1.04);box-shadow:0 0 0 calc(.25*var(--u)) var(--c)}
+.mc-nev{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(1.55*var(--u));font-weight:900}.mc-nev b{font-size:calc(2.6*var(--u));color:var(--c)}
+.mc-csapat small{font-size:calc(.95*var(--u));opacity:.75}
+.mc-tagok{display:grid;grid-template-columns:1fr 1fr;gap:calc(.2*var(--u)) calc(.5*var(--u));margin-top:calc(.25*var(--u))}
+.mc-tagok span{display:flex;align-items:center;gap:calc(.35*var(--u));font-size:calc(1.05*var(--u));min-width:0;border-radius:9em;padding:calc(.1*var(--u))}
+.mc-tagok i{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-tagok span>:first-child{width:calc(1.9*var(--u));height:calc(1.9*var(--u));flex:none;font-size:calc(1.2*var(--u))}
+.mc-tagok span.ki{opacity:.4}.mc-tagok span.kesz i::after{content:" ✓";color:var(--arany)}.mc-tagok span.kesz{background:#ffffff24}.mc-tagok span.most{background:var(--c);color:#0d1b45}
+.mc-sav{position:absolute;left:calc(1.5*var(--u));width:calc(71*var(--u));bottom:calc(1.2*var(--u));display:flex;justify-content:center;align-items:center;gap:calc(.6*var(--u));font-size:calc(2*var(--u));font-weight:900}
+.mc-sav span{background:var(--c,#1a2550);color:#fff;padding:.3em 1em;border-radius:9em;text-shadow:0 .06em .15em #0009;box-shadow:0 .3em .8em #0007}
+.mc-lap{position:absolute;left:calc(5*var(--u));width:calc(64*var(--u));top:calc(9*var(--u));background:var(--krem);color:var(--tinta);border-radius:calc(1.6*var(--u));padding:calc(1.6*var(--u)) calc(2.2*var(--u));box-shadow:0 1em 3em #000b;text-align:center}
+.mc-lap h2{font-size:calc(2.9*var(--u));font-weight:900;line-height:1.15;text-wrap:balance;margin:calc(.5*var(--u)) 0 calc(1.4*var(--u))}.mc-lap h2.hosszu{font-size:calc(2.4*var(--u))}
+.mc-fel{font-size:calc(1.35*var(--u));font-weight:800;color:#c01530}
+.mc-lap.bev p{font-size:calc(1.55*var(--u));font-weight:700;text-align:left;margin:calc(.8*var(--u)) 0}
+.mc-gombsor{display:flex;justify-content:center;margin-top:calc(1.2*var(--u))}.mc-gombsor button{background:var(--piros);color:#fff;font-size:calc(1.8*var(--u));font-weight:900;padding:.5em 1.6em;pointer-events:auto}
+.mc-valaszok{display:grid;grid-template-columns:1fr 1fr;gap:calc(1*var(--u))}
+.mc-v{position:relative;display:flex;align-items:center;gap:calc(.9*var(--u));min-height:calc(7*var(--u));padding:calc(.6*var(--u)) calc(1*var(--u));border-radius:calc(1.1*var(--u));background:#e9e0cd;font-size:calc(2*var(--u));font-weight:800;text-align:left;transition:opacity .3s,background .3s}
+.mc-v b{flex:none;display:grid;place-items:center;width:calc(3*var(--u));height:calc(3*var(--u));border-radius:50%;background:var(--tinta);color:#fff}
+.mc-v span{flex:1}.mc-v.jo{background:#34b36a;color:#fff}.mc-v.nem{opacity:.5}
+.mc-v em{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:calc(.2*var(--u));max-width:46%}.mc-v em>*{width:calc(2.3*var(--u));height:calc(2.3*var(--u));font-size:calc(1.4*var(--u))}
+.mc-ora{height:calc(1*var(--u));margin-top:calc(1.4*var(--u));border-radius:9em;background:#1a25501f;overflow:hidden}.mc-ora i{display:block;height:100%;background:var(--piros);transform-origin:left;transition:transform .2s linear}
+.mc-eredmeny{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(1*var(--u));margin-top:calc(1.3*var(--u))}.mc-eredmeny span{background:var(--c);color:#fff;border-radius:9em;padding:.25em 1em;font-size:calc(1.6*var(--u));font-weight:900;text-shadow:0 .06em .15em #0008}
+.mc-egyseg{font-size:calc(2*var(--u));font-weight:800}.mc-egyseg.jo{font-size:calc(3*var(--u));color:#1d8a4b}
+.mc-tippek{display:grid;grid-template-columns:1fr 1fr;gap:calc(1.2*var(--u));margin-top:calc(1.2*var(--u))}.mc-tippek>div{display:flex;flex-direction:column;gap:calc(.2*var(--u));border-radius:calc(1*var(--u));border:calc(.35*var(--u)) solid var(--c);padding:calc(.8*var(--u));font-size:calc(1.5*var(--u));opacity:.6}
+.mc-tippek>div.nyer{opacity:1;box-shadow:0 0 1.5em var(--c)}.mc-tippek b{font-weight:900}
+
+/* Megyecsata – telefon */
+.mct-csapat{align-self:center;background:var(--c);color:#fff;border-radius:99px;padding:4px 14px;font-weight:900;font-size:15px;text-shadow:0 1px 2px #0008;flex:none}
+.mct-ora{height:8px;flex:none;border-radius:99px;background:#ffffff26;overflow:hidden}.mct-ora i{display:block;height:100%;background:var(--arany);transform-origin:left;transition:transform .1s linear}
+.mct-k{text-align:center;text-wrap:balance;flex:none}
+.mct-valaszok{display:grid;gap:9px;flex:none}
+.mct-v{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;background:var(--krem);color:var(--tinta);font-size:18px;font-weight:800;text-align:left}
+.mct-v b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tinta);color:#fff}
+.mct-v.v{background:var(--arany)}.mct-v:disabled:not(.v){opacity:.45}
+.mct-jel{text-align:center;flex:none}
+.mct-urlap{display:flex;gap:8px;flex:none}.mct-urlap input{flex:1;min-width:0;font-size:24px;text-align:center}.mct-urlap button{flex:none;padding:0 18px;background:var(--arany);color:var(--tinta);font-weight:900}
+.mct-terkep{width:100%;height:auto;flex:none}
+.mct-terkep path{fill:#5a6ca6;stroke:#fff8ea;stroke-width:3;opacity:.45}.mct-terkep path.lehet{opacity:1;fill:#fff1c4;cursor:pointer}.mct-terkep path.v{fill:var(--arany);stroke:#fff;stroke-width:8}
+.mc-telefon-fo,.mct-terkep+button.fo{flex:none;min-height:52px}
+.mct-lista{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:none}.mct-lista button{min-height:44px;background:#ffffff22;font-size:14px;font-weight:800;padding:4px 6px}.mct-lista button.v{background:var(--arany);color:var(--tinta)}

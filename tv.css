@@ -113,6 +113,19 @@ body:has(#sik) #vaszon{visibility:hidden}
 /* Ki az a családban: a kérdés fent van, ezért a felirat lent, a szavazósáv fölött jelenik meg */
 body:has(#jatekui .kerdes) #bemondo:not(.nev){top:auto;bottom:calc(6.4*var(--u))}
 
+/* autóverseny: mód- és pályaválasztó, fölötte látszik a mozgó előnézet */
+.futamok.palyas{top:auto;bottom:calc(6.2*var(--u));transform:translateX(-50%);width:calc(86*var(--u));padding:calc(.8*var(--u)) calc(1.4*var(--u))}
+.futamok.palyas h2{display:none}
+.futamok.palyas .arcok{margin:calc(.4*var(--u)) 0}
+.futamok.palyas .arc{width:calc(4*var(--u));font-size:calc(.9*var(--u))}
+.futamok.palyas button{pointer-events:auto;background:#1a255014;border:calc(.4*var(--u)) solid transparent;padding:calc(.5*var(--u))}
+.futamok.palyas button.v{border-color:#d8344a;background:#ffe39a}
+.futamok.palyas b{display:block;font-size:calc(1.6*var(--u));font-weight:900}.futamok.palyas small{display:block;font-size:calc(1.05*var(--u));opacity:.8}
+.modsor,.pksor,.mehetsor{display:flex;justify-content:center;gap:calc(1*var(--u));margin-top:calc(.6*var(--u))}
+.modsor button{flex:1}.pksor button{flex:1}.pksor img{display:block;width:100%;height:calc(10*var(--u));object-fit:cover;border-radius:calc(.8*var(--u))}
+.mehetsor{align-items:center}.mehetsor p{flex:1;margin:0!important;font-size:calc(1.2*var(--u))!important}
+.futamok.palyas button.mehet{background:#2fae5b;color:#fff;font-size:calc(2.2*var(--u));font-weight:900;padding:calc(.6*var(--u)) calc(2.6*var(--u))}
+
 /* súgó (nyilvános változat) */
 #kezdo #b-sugo-nyit{bottom:calc(10.4*var(--u));background:var(--krem);color:var(--tinta);font-size:max(14px,calc(1.45*var(--u)));font-weight:900;padding:.55em 1.2em;border-radius:9em;box-shadow:none}
 body.jatekban #b-sugo{display:none}

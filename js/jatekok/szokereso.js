@@ -15,6 +15,8 @@ export default{azon:'szokereso',nev:'Karácsonyi Szókereső',leiras:'Kilenc mé
     let volt=[];try{volt=JSON.parse(localStorage.getItem(KULCS))||[]}catch{}
     // A felvett bemondás szól; ha nincs meg, a gép saját hangja (szov nélkül csend)
     const beszel=(n,szov)=>szov?api.mondd(szov,n):api.felvetel(n,{fontos:true});
+    // bemondás: épp szól-e valami; vagy egy névre szóló, vagy általános mondat
+    const szol=()=>!!(api.H.beszel()||api.H.nevSzol()),veletlen=l=>l[Math.random()*l.length|0];
     const jat=k=>L?L.jatszik(k):jatekosok.some(j=>j.k===k),neve=k=>kik.get(k)?.nev||'',PX=Math.min(300,innerWidth*.137);
     const lapka=(b,x,y,m)=>{const e=el('div',{className:'sk-lapka',stilus:`left:${x*m}em;top:${y*m}em;width:${m}em`},suti(b,PX));return e};
 
@@ -32,10 +34,16 @@ export default{azon:'szokereso',nev:'Karácsonyi Szókereső',leiras:'Kilenc mé
     // --- menet
     function kezd(){if(f!=='cel'||jatekosok.length<2)return;f='indul';api.ismertetoVege();for(const j of jatekosok)hanyszor.set(j.nev,(hanyszor.get(j.nev)||0)+1);L=new Szokereso(jatekosok.map(j=>j.k));ujFordulo()}
     async function ujFordulo(){keszek.clear();let l=KILENCESEK.filter(b=>!volt.includes(b));if(l.length<FORDULOK){volt=volt.slice(-FORDULOK);l=KILENCESEK.filter(b=>!volt.includes(b))}const egesz=l[Math.random()*l.length|0];volt.push(egesz);try{localStorage.setItem(KULCS,JSON.stringify(volt))}catch{}
-      L.ujFordulo(egesz,api.keveres);f='szamol';t=ido;mp=-1;i=-1;fejlec();orat();mutat(fordulo,ora,racsE);kirak(true);api.mindenNezet();api.H.zeneAll?.();api.narr(L.f===1?'sz-rajt':L.f<FORDULOK?'sz-fordulo':'sz-utolso',{alap:L.f===1?'elso-fordulo':L.f<FORDULOK?'kovetkezo-fordulo':'utolso-fordulo',fontos:true,felirat:false});for(const b of new Set(L.betuk))suti(b,PX);
-      if(!await api.varj(api.H.beszel()?3100:2000,ell))return;await api.szamol(ell);if(!elo)return;kirak(false);f='megy';t=ido;igaz=2;orat();api.mindenNezet();api.H.zene('csengo')}
-    function lejart(){f='lejart';t=2.4;orat();for(const k of L.j.keys())api.uzen(api.jatekos(k),{ido:0});api.H.zeneAll?.();api.H.hang('rajt');api.narr('sz-lejart',{alap:'lejart',felirat:false});api.bemond('Lejárt az idő!',2200)}
-    function szavazas(){L.szavazasra();f='szavaz';al='eleje';t=L.sor.length?3.8:2.3;i=-1;fejlec();mutat(fordulo,szav);const n=L.sor.length;szav.replaceChildren(el('h2',{textContent:n?'Jön a szavazás!':'Most nem született szó.'}),el('p',{textContent:n?`${n} szó vár döntésre. Szavazz a telefonodon!`:'Majd a következő fordulóban!'}));if(n)api.narr('sz-szavaz',{alap:'jon-a-szavazas',fontos:true,felirat:false});api.H.zene('csendes');api.mindenNezet()}
+      L.ujFordulo(egesz,api.keveres);f='szamol';t=ido;mp=-1;i=-1;fejlec();orat();mutat(fordulo,ora,racsE);kirak(true);api.mindenNezet();api.H.zeneAll?.();if(!(L.f>1&&Math.random()<.5&&api.nevesNarr(neve(veletlen([...L.j.keys()])),'sz-nev-rajt',{fontos:true})))api.narr(L.f===1?'sz-rajt':L.f<FORDULOK?'sz-fordulo':'sz-utolso',{alap:L.f===1?'elso-fordulo':L.f<FORDULOK?'kovetkezo-fordulo':'utolso-fordulo',fontos:true,felirat:false});for(const b of new Set(L.betuk))suti(b,PX);
+      for(let q=0;q<20||q<70&&szol();q++)if(!await api.varj(100,ell))return;await api.szamol(ell);if(!elo)return;kirak(false);f='megy';t=ido;igaz=2;orat();api.mindenNezet();api.H.zene('csengo')}
+    // játék közbeni beszólások: akinek még nincs szava, azt biztatja; félidőben valakit megszólít; tíz másodpercnél sürget
+    function kozben(a,b){const at=x=>a>x&&b<=x,l=[...L.j.keys()].filter(api.jatekos),ures=l.filter(k=>!L.j.get(k).szavak.length);if(!l.length)return;
+      if(at(ido*.72)&&ures.length)api.nevesNarr(neve(veletlen(ures)),'sz-nev-ures');
+      else if(at(ido*.45)){if(!(Math.random()<.75&&api.nevesNarr(neve(veletlen(ures.length?ures:l)),ures.length?'sz-nev-ures':'sz-nev-kozben')))api.narr('sz-felido',{felirat:false})}
+      else if([.86,.62,.33,.2].some(q=>at(ido*q))){if(!(Math.random()<.4&&api.nevesNarr(neve(veletlen(l)),'sz-nev-kozben')))api.narr('sz-kozben',{felirat:false})}
+      else if(at(10))api.narr('sz-tiz',{alap:'tiz-mp',fontos:true,felirat:false})}
+    function lejart(){f='lejart';t=2.4;orat();for(const k of L.j.keys())api.uzen(api.jatekos(k),{ido:0});api.H.zeneAll?.();api.H.hang('rajt');api.narr('sz-lejart',{alap:'lejart',fontos:true,felirat:false});api.bemond('Lejárt az idő!',2200)}
+    function szavazas(){L.szavazasra();f='szavaz';al='eleje';t=L.sor.length?3.8:2.3;i=-1;fejlec();mutat(fordulo,szav);const n=L.sor.length;szav.replaceChildren(el('h2',{textContent:n?'Jön a szavazás!':'Most nem született szó.'}),el('p',{textContent:n?`${n} szó vár döntésre. Szavazz a telefonodon!`:'Majd a következő fordulóban!'}));api.narr(n?'sz-szavaz':'sz-senki',{alap:n?'jon-a-szavazas':undefined,fontos:true,felirat:false});api.H.zene('csendes');api.mindenNezet()}
     let sav,allas,pecset;
     function kovSzo(){if(++i>=L.sor.length)return forduloVege();const s=L.sor[i],n=s.szo.length,r=racs([n]),M=Math.min(12.4,55/r.w);al='kerdes';szavazok=api.bent().filter(j=>!s.kik.has(j.k));t=szavazok.length?SZAVAZIDO:1.3;
       const sor=el('div',{className:'sk-szo',stilus:`width:${r.w*M}em;height:${M}em`},...[...s.szo].map((b,q)=>lapka(b,r.l[q].x,0,M)));sav=el('i');allas=el('span');pecset=el('div',{className:'sk-pecset',hidden:true});
@@ -43,14 +51,19 @@ export default{azon:'szokereso',nev:'Karácsonyi Szókereső',leiras:'Kilenc mé
     const allasIr=()=>{const s=L.sor[i],n=szavazok.filter(j=>j.el&&api.jatekos(j.k));allas.textContent=szavazok.length?`${n.filter(j=>s.szavazat.has(j.k)).length} / ${n.length} szavazott`:'Mindenki beírta'};
     const megvan=()=>{if(f!=='szavaz'||al!=='kerdes'||!szavazok.length)return;allasIr();const n=szavazok.filter(j=>j.el&&api.jatekos(j.k)),s=L.sor[i];if(n.every(j=>s.szavazat.has(j.k)))t=Math.min(t,n.length?.12:1)};
     function dontes(){const o=L.dont(i),p=o.szo.length;al='dontve';t=o.jo?1.35:2.4;const sz=o.igen+o.nem;pecset.className='sk-pecset '+(o.jo?'jo':'nem');pecset.replaceChildren(el('b',{textContent:o.jo?'Elfogadva!':'Elutasítva'}),el('small',{textContent:`${o.jo?'+'+p:0} pont`+(sz?` · ${o.igen} igen, ${o.nem} nem`:'')}));pecset.hidden=false;sav.style.transform='scaleX(0)';
-      if(o.jo){api.H.hang('ajandek');api.narr('sz-jo',{alap:'elfogadva',fontos:true,felirat:false})}else{api.narr('sz-nem',{alap:'elutasitva',fontos:true,felirat:false});tolatHang();for(const k of o.kik){P.tolat(k,L.pont(k));lebeg(k,'−'+p)}}
+      const egy=o.kik.size===1?neve([...o.kik][0]):'',nevvel=egy&&Math.random()<.55&&api.nevesNarr(egy,o.jo?'sz-nev-jo':'sz-nev-nem',{fontos:true});
+      if(!nevvel)api.narr(o.jo?'sz-jo':'sz-nem',{alap:o.jo?'elfogadva':'elutasitva',fontos:true,felirat:false});
+      if(o.jo)api.H.hang('ajandek');else{tolatHang();for(const k of o.kik){P.tolat(k,L.pont(k));lebeg(k,'−'+p)}}
       for(const j of api.bent())api.uzen(j,{jo:o.jo,igen:o.igen,nem:o.nem,enyem:o.kik.has(j.k),pontom:jat(j.k)?L.pont(j.k):null})}
     async function tolatHang(){for(let n=0;n<3;n++){if(!elo)return;api.H.hang('csipp');if(!await api.varj(380,ell))return}}
     const sorok=l=>l.map(s=>el('div',{className:'sk-all',stilus:`--sz:${kik.get(s.k).szin}`},el('span',{textContent:s.hely+'.'}),api.arc(kik.get(s.k)),el('span',{textContent:neve(s.k)}),el('small',{textContent:`ebben a fordulóban: ${s.kor[L.f-1]} pont`}),el('b',{textContent:s.pont+' pont'})));
-    function forduloVege(){if(L.f>=FORDULOK)return vege();f='kozte';t=0;keszek.clear();mutat(lapok);lapok.className='sk-lap';api.narr('sz-kozte',{varva:true,felirat:false});kozteLap();api.H.hang('kor');api.mindenNezet()}
+    function forduloVege(){if(L.f>=FORDULOK)return vege();f='kozte';t=0;keszek.clear();mutat(lapok);lapok.className='sk-lap';kozteBeszol();kozteLap();api.H.hang('kor');api.mindenNezet()}
+    async function kozteBeszol(){const fo=L.f;for(let q=0;q<80&&szol();q++)if(!await api.varj(100,ell))return;if(f!=='kozte'||L.f!==fo)return;
+      const er=L.eredmeny(),elol=er[0],hatul=er.at(-1),ki=Math.random()<.5?[elol,'sz-nev-vezet']:[hatul,'sz-nev-hatul'];
+      if(!(elol.pont>hatul.pont&&Math.random()<.7&&api.nevesNarr(neve(ki[0].k),ki[1],{fontos:true})))api.narr('sz-kozte',{fontos:true,felirat:false})}
     const kozteLap=()=>lapok.replaceChildren(el('h2',{className:'sk-szunet',textContent:'Szünet'}),el('p',{textContent:`Így állunk ${nevelo(L.f)} ${L.f}. forduló után`}),el('div',{className:'sk-allas'},...sorok(L.eredmeny())),el('div',{className:'sk-gombok'},el('button',{className:'fo',textContent:L.f+1===FORDULOK?'Jöhet az utolsó forduló!':'Jöhet a következő forduló!',onclick:tovabb})),el('small',{textContent:'Addig vár, amíg meg nem nyomjátok ezt a gombot, vagy mindenki a telefonján a „Kész vagyok!” gombot.'}));
     function vege(){f='vege';mutat();const er=L.eredmeny(),gy=er.filter(s=>s.hely===1&&s.pont>0);P.unnep=new Set(gy.map(s=>s.k));for(let n=0;n<4;n++)P.konfetti(-21+n*14,34);api.H.zeneAll?.();api.H.hang('cel');api.H.hang('taps');
-      const n=nevsor(gy.map(s=>neve(s.k)));if(gy.length===1)api.nevhang('nyer',n)||api.vegszo('gyozelem','gyoztes');else if(gy.length)api.nevcsapat('altalanos',gy.map(s=>neve(s.k)))||api.vegszo('holtverseny','dontetlen');else api.vegszo('sz-vege','vege');api.eredmeny({cim:gy.length?(gy.length>1?`Holtverseny: ${n}!`:`${n} nyerte a Szókeresőt!`):'Vége a játéknak!',sorok:er.map(s=>({nev:neve(s.k),j:kik.get(s.k),faj:kik.get(s.k).faj,szin:kik.get(s.k).szin,hely:s.hely,ertek:s.kor.map((x,q)=>`${q+1}. forduló: ${x}`).join('  ·  '),pont:s.pont||1})),megj:'A közös ponttáblára a helyezésért 10, 7, 5 és 3 pont kerül.',gombok:[{f:'Új játék',t:()=>api.ujra()},{f:'Menü',t:()=>api.menu()}]});
+      const n=nevsor(gy.map(s=>neve(s.k)));if(gy.length===1)(Math.random()<.5&&api.nevesNarr(n,'sz-nev-gyoz',{fontos:true,gyoz:true}))||api.nevhang('nyer',n)||api.vegszo('gyozelem','gyoztes');else if(gy.length)api.nevcsapat('altalanos',gy.map(s=>neve(s.k)))||api.vegszo('holtverseny','dontetlen');else api.vegszo('sz-vege','vege');api.eredmeny({cim:gy.length?(gy.length>1?`Holtverseny: ${n}!`:`${n} nyerte a Szókeresőt!`):'Vége a játéknak!',sorok:er.map(s=>({nev:neve(s.k),j:kik.get(s.k),faj:kik.get(s.k).faj,szin:kik.get(s.k).szin,hely:s.hely,ertek:s.kor.map((x,q)=>`${q+1}. forduló: ${x}`).join('  ·  '),pont:s.pont||1})),megj:'A közös ponttáblára a helyezésért 10, 7, 5 és 3 pont kerül.',gombok:[{f:'Új játék',t:()=>api.ujra()},{f:'Menü',t:()=>api.menu()}]});
       document.querySelectorAll('#eredmeny .sor b').forEach((e,q)=>e.textContent=er[q].pont+' pont');for(const s of er){const j=api.jatekos(s.k);if(j&&s.pont)api.pontot(j,PONT[s.hely-1])}setTimeout(()=>elo&&f==='vege'&&api.H.zene('kivanunk'),2600);api.mindenNezet()}
     function tovabb(){if(f==='cel')kezd();else if(f==='kozte'){f='indul';ujFordulo()}}
     // +1 és −1 az autó fölött
@@ -71,13 +84,13 @@ export default{azon:'szokereso',nev:'Karácsonyi Szókereső',leiras:'Kilenc mé
     return{sc:P.sc,cam:P.cam,nezet,tovabb,get fazis(){return f==='megy'||f==='szavaz'?'megy':f},get allapot(){return f},get resz(){return al},get logika(){return L},get maradt(){return t},set maradt(x){t=x},get jatekosok(){return jatekosok.map(j=>j.k)},palya:P,
       frissit(dt){P.frissit(dt);kik.forEach((j,k)=>{const h=P.fej(k,V);if(h)api.cimke(k,j.nev,j.szin,h,P.cam,{nagy:true,ki:!(api.jatekos(k)?.el),plusz:L?String(L.pont(k)):'',j})});
         if(f==='cel'){if(keszek.size&&t>0&&(t-=dt)<=0)kezd()}
-        else if(f==='megy'){t-=dt;orat();if((igaz-=dt)<0){igaz=2;for(const k of L.j.keys())api.uzen(api.jatekos(k),{ido:Math.max(0,t*1000)})}if(t<=0)lejart()}
-        else if(f==='lejart'){if((t-=dt)<=0)szavazas()}
-        else if(f==='szavaz'){t-=dt;if(al==='kerdes')sav.style.transform=`scaleX(${szavazok.length?Math.max(0,t/SZAVAZIDO).toFixed(3):0})`;if(t<=0){if(al==='kerdes')dontes();else kovSzo()}}},
+        else if(f==='megy'){const elotte=t;t-=dt;orat();kozben(elotte,t);if((igaz-=dt)<0){igaz=2;for(const k of L.j.keys())api.uzen(api.jatekos(k),{ido:Math.max(0,t*1000)})}if(t<=0)lejart()}
+        else if(f==='lejart'){if((t-=dt)<=0&&(t<-3||!szol()))szavazas()}
+        else if(f==='szavaz'){t-=dt;if(al==='kerdes')sav.style.transform=`scaleX(${szavazok.length?Math.max(0,t/SZAVAZIDO).toFixed(3):0})`;if(t<=0){if(al==='kerdes')dontes();else if(t<-3||!szol())kovSzo()}}},
       uz(j,d){
         if(d.a==='kesz'){if((f==='cel'||f==='kozte')&&jat(j.k)&&!keszek.has(j.k))keszGomb(j);return}
         if(d.a==='szo'){if(!L?.jatszik(j.k)||d.z!==az+L.f)return;let m=kapott.get(j.k);if(!m||m.z!==d.z)kapott.set(j.k,m={z:d.z,l:new Map()});const n=+d.n||0;let er=m.l.get(n);
-          if(!er){if(f==='megy'||f==='lejart'&&t>2.4-TURELEM){const volt=L.pont(j.k);er=L.bekuld(j.k,d.s);m.l.set(n,er);if(er==='uj'){hossz();P.halad(j.k,L.pont(j.k));lebeg(j.k,'+'+(L.pont(j.k)-volt));api.H.hang('eves');if(String(d.s).length>=6)api.narr('sz-hosszu',{felirat:false,esely:.6})}}else er='keso'}api.uzen(j,{n,er,pontom:L.pont(j.k)});return}
+          if(!er){if(f==='megy'||f==='lejart'&&t>2.4-TURELEM){const volt=L.pont(j.k);er=L.bekuld(j.k,d.s);m.l.set(n,er);if(er==='uj'){hossz();P.halad(j.k,L.pont(j.k));lebeg(j.k,'+'+(L.pont(j.k)-volt));api.H.hang('eves');if(String(d.s).length>=6&&!szol()&&Math.random()<.7&&!(Math.random()<.6&&api.nevesNarr(j.nev,'sz-nev-hosszu')))api.narr('sz-hosszu',{felirat:false})}}else er='keso'}api.uzen(j,{n,er,pontom:L.pont(j.k)});return}
         if(d.a==='szav'&&f==='szavaz'&&al==='kerdes'&&d.z===az+L.f+'-'+i&&L.szavaz(i,j.k,d.v===1)){if(!szavazok.includes(j))szavazok.push(j);megvan()}},
       csatlakozott(j){const n=j.nev.toLocaleLowerCase('hu');if(f==='cel'){if(jatekosok.length<JATEKOS){jatekosok.push(j);autokBe();api.mindenNezet()}celLap();return}
         const r=elment.get(n);if(r&&L?.atvesz(r,j.k)){elment.delete(n);kik=new Map([...kik].map(([k,x])=>k===r?[j.k,j]:[k,x]));if(kapott.has(r)){kapott.set(j.k,kapott.get(r));kapott.delete(r)}const a=P.atnevez(r,j.k);P.autoBe(j.k,j.faj,j.szin,a.i,L.pont(j.k));if(f==='kozte')kozteLap()}},

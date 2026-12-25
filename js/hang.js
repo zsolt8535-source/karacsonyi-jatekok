@@ -84,8 +84,10 @@ let mond=null;
 export const beszel=()=>!!mond;
 export const vanFelvetel=n=>!!ac&&beszed.has(n);
 // A helyzet mondatai közül egy, ami fel van véve (az „alap” a régi, egyetlen felvétel); ugyanaz nem jön kétszer egymás után
-const narrUtolso=new Map();
-export function narrValaszt(csoport,alap){const l=(NARRACIO[csoport]||[]).map((szoveg,i)=>({kulcs:`n-${csoport}-${i+1}`,szoveg}));if(alap)l.push({kulcs:alap});const van=l.filter(x=>beszed.has(x.kulcs));if(!van.length)return null;
+const narrUtolso=new Map(),narrVolt=new Map();
+export function narrValaszt(csoport,alap){const l=(NARRACIO[csoport]||[]).map((szoveg,i)=>({kulcs:`n-${csoport}-${i+1}`,szoveg}));if(alap)l.push({kulcs:alap});let van=l.filter(x=>beszed.has(x.kulcs));if(!van.length)return null;
+  // a Szókeresőben egy mondat addig nem jön újra, amíg a helyzet mindegyik mondata el nem hangzott
+  if(/^(sz|mc|bj|sor|leghoki|verseny)-/.test(csoport)){let v=narrVolt.get(csoport);v||narrVolt.set(csoport,v=new Set());let uj=van.filter(x=>!v.has(x.kulcs));if(!uj.length){v.clear();uj=van}const x=uj[Math.random()*uj.length|0];v.add(x.kulcs);return{...x,hossz:beszed.get(x.kulcs).b.duration}}
   let i=Math.random()*van.length|0;if(van.length>1&&van[i].kulcs===narrUtolso.get(csoport))i=(i+1)%van.length;narrUtolso.set(csoport,van[i].kulcs);return{...van[i],hossz:beszed.get(van[i].kulcs).b.duration}}
 export const NARR_ELLENORZES=()=>({kesz:narrKesz,keszJson:narrDb,betoltve:NARRACIO_LISTA.filter(x=>beszed.has(x.kulcs)).length});
 export function bemondoAll(){if(mond){const m=mond;mond=null;if(m.forras){m.g?.gain.setTargetAtTime(0,ac.currentTime,.02);for(const s of m.forras)s.stop(ac.currentTime+.1)}else{m.g.gain.setTargetAtTime(0,ac.currentTime,.02);m.s.stop(ac.currentTime+.1)}m.utana(false)}}
@@ -99,15 +101,17 @@ async function eredetiNevLista(){try{const r=await fetch('/api/nevhangok');if(!r
 export const nevSzol=()=>mond?.fajta||null;
 // Véletlen felvétel a névhez, ugyanaz nem jön kétszer egymás után
 function eredetiNevValaszt(nev,fajta,szuro){const k=nevKulcs(nev,fajta),l=(nevek.get(k)||[]).filter(x=>!szuro||szuro(x));if(!l.length)return null;let i=Math.random()*l.length|0;if(l.length>1&&l[i].fajl===nevUtolso.get(k))i=(i+1)%l.length;nevUtolso.set(k,l[i].fajl);return l[i]}
-async function nevTolt(x){let f=nevPuffer.get(x.fajl);if(!f){const r=await fetch(new URL('nevlista/'+x.fajl,HANGOK));if(!r.ok)throw 0;const b=await ac.decodeAudioData(await r.arrayBuffer());nevPuffer.set(x.fajl,f={b,g:kiegyenlit(b)})}return f}
+async function nevTolt(x){if(x.kesz)return x.kesz;let f=nevPuffer.get(x.fajl);if(!f){const r=await fetch(new URL('nevlista/'+x.fajl,HANGOK));if(!r.ok)throw 0;const b=await ac.decodeAudioData(await r.arrayBuffer());nevPuffer.set(x.fajl,f={b,g:kiegyenlit(b)})}return f}
+// A már betöltött narrációs mondat úgy, hogy egy névfelvétel után fűzhető legyen
+export const narrElem=kulcs=>({fajl:kulcs,nev:'',fajta:'szolit',kesz:beszed.get(kulcs)});
 // Egy vagy több felvétel egymás után (csapatnál: mondat, aztán a nevek). Amíg szól, ez az egy bemondás megy.
-function eredetiNevMondas(xs,hossz=()=>{}){if(!ac||nema)return false;bemondoAll();const m=mond={fajta:xs[0].fajta==='kiesik'?'kiesik':['arok','golyo','elen','golos'].includes(xs[0].fajta)?'poen':'nyer',utana:()=>{},forras:[]},vege=()=>{if(mond===m)mond=null};
+function eredetiNevMondas(xs,hossz=()=>{}){if(!ac||nema)return false;bemondoAll();const m=mond={fajta:xs[0].fajta==='kiesik'?'kiesik':['arok','golyo','elen','golos','szolit'].includes(xs[0].fajta)?'poen':'nyer',utana:()=>{},forras:[]},vege=()=>{if(mond===m)mond=null};
   (async()=>{const fk=await Promise.all(xs.map(x=>nevTolt(x).catch(()=>null)));if(mond!==m)return;const g=m.g=ac.createGain(),elso=fk.find(Boolean);if(!elso)throw 0;g.connect(beszedBusz);for(const h of hosszuk)h.g.gain.setTargetAtTime(h.e*.4,ac.currentTime,.05);
     const t0=ac.currentTime+.03;let t=t0;fk.forEach((f,i)=>{if(!f)return;const s=ac.createBufferSource(),e=ac.createGain();s.buffer=f.b;e.gain.value=f.g;s.connect(e).connect(g);s.start(t);m.forras.push(s);NEV_NAPLO.push({nev:xs[i].nev,fajta:xs[i].fajta,fajl:xs[i].fajl,mp:f.b.duration});t+=f.b.duration+(i?.08:.15)});
     m.forras.at(-1).onended=()=>{vege();g.disconnect()};setTimeout(vege,(t-t0)*1e3+400);hossz(t-t0)})().catch(vege);return true}
 
 // Felvett zene: a menüé és a játékoké. Egyszerre csak a szükséges sáv van a memóriában; ismétléskor és váltáskor 1 mp-es átúszás.
-const SAVOK={verseny:'verseny',leghoki:'verseny',kigyo:'jatek',hogolyo:'jatek',torony:'jatek',kiaz:'csendes',rajz:'csendes',hovar:'csendes',szokereso:'csendes',renszarvas:'jatek',hobuli:'jatek',puki:'jatek',mikulas:'csendes',grincs:'csendes',minigolf:'jatek',manocsuzli:'jatek'},USZAS=1;
+const SAVOK={verseny:'verseny',leghoki:'verseny',kigyo:'jatek',hogolyo:'jatek',torony:'jatek',kiaz:'csendes',rajz:'csendes',hovar:'csendes',szokereso:'csendes',renszarvas:'jatek',hobuli:'jatek',puki:'jatek',mikulas:'csendes',grincs:'csendes',minigolf:'jatek',manocsuzli:'jatek',bujocska:'jatek'},USZAS=1;
 // Egy fajtához több sáv is van. A menüben véletlennel indul, és a sáv végén a következő jön; játékban indításonként másik szól, mint legutóbb.
 // Ha egy sáv fájlja nincs meg, a fajta első sávja szól helyette.
 const VALTOZAT={menu:['menu','menu-2','menu-3','menu-4'],jatek:['jatek','jatek-2'],verseny:['verseny','verseny-2'],csendes:['csendes','csendes-2']},zeneVolt=f=>{try{return localStorage.getItem('zene-'+f)}catch{return null}};

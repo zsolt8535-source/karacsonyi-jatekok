@@ -141,6 +141,10 @@ function beszolas(csoport,{alap,nev,fajta,esely=1,koz=6000}={}){const t=performa
   if(t-utSzol<koz||Math.random()>esely||!hangos||!kesz||H.nemaE()||H.beszel()||H.nevSzol())return false;
   if(nev&&fajta&&t-utNevSzol>15000&&Math.random()<.5){const x=H.nevValaszt(nev,fajta,y=>!(t-mondott.get(y.fajl)<12e4));if(x&&nevSor([x],x.szoveg)){mondott.set(x.fajl,t);utSzol=utNevSzol=t;return true}}
   if(!narr(csoport,{alap}))return false;utSzol=t;return true}
+// Névre szóló beszólás: a játékos nevének felvétele, utána a helyzet egyik mondata. false: nincs névfelvétel vagy mondat.
+// fontos: a futó bemondást félbeszakíthatja; gyoz: a győztesnek szól, más nem szakítja meg.
+function nevesNarr(nev,csoport,{fontos=false,gyoz=false}={}){if(!hangos||!kesz||H.nemaE()||H.nevSzol()==='nyer'||!fontos&&(H.beszel()||H.nevSzol()))return false;
+  const n=H.nevValaszt(nev,'nevszo'),x=n&&H.narrValaszt(csoport);if(!x)return false;const xs=[{...n,fajta:gyoz?'nyer':'szolit'},H.narrElem(x.kulcs)];return gyoz?nevSor(xs,`${nev}! ${x.szoveg}`):H.nevMondas(xs)}
 // Csak a nevek, sorban (díjkiosztó). Akihez nincs felvétel (vendég), az kimarad; false: egy név sem szólalt meg.
 function nevek(l){if(!hangos||!kesz||H.nemaE())return false;const x=l.map(n=>H.nevValaszt(n,'nevszo')).filter(Boolean);return x.length>0&&H.nevMondas(x)}
 // Gólszerző neve a gólmondat után, minden második-harmadik gólnál. Otthon egy felvétel; ahol ilyen nincs (nyilvános névlista), „Ez az!” és utána a név.
@@ -173,7 +177,7 @@ let panelek=[],panelIdo=0;const panelLista=()=>{if(performance.now()-panelIdo>30
 function cimkeRendez(dt){const u1=Math.min(innerWidth/100,innerHeight*.017778),szel=jatek?.6*u1:22.6*u1;const l=[...cimkek.values()].filter(c=>c.lat).sort((a,b)=>a.z-b.z),kesz2=[];for(const c of l){if(!c.w){c.w=c.offsetWidth;c.h=Math.max(c.offsetHeight,c.im?.offsetHeight||0)}{const b=szel+c.w/2+(c.im?u1*.7:0),j2=innerWidth-szel-c.w/2;c.x=Math.max(b,Math.min(j2,c.x))}let y=c.y;for(let i=0;i<9;i++){const p=panelLista().find(r=>c.x+c.w/2+4>r.left&&c.x-c.w/2-4<r.right&&y+2>r.top&&y-c.h-2<r.bottom);if(p){const kep=c.im?u1*.7:0;c.x=(p.left+p.right)/2<innerWidth/2?p.right+c.w/2+kep+6:p.left-c.w/2-6}const u=kesz2.find(o=>Math.abs(o.x-c.x)<(o.w+c.w)/2+2&&Math.abs(o.cy-y)<(o.h+c.h)/2+2);if(!u)break;y=u.cy-(u.h+c.h)/2-3}c.cy=y;kesz2.push(c);const e=y-c.y;c.e=c.e===undefined?e:c.e+(e-c.e)*Math.min(1,dt*12);c.style.transform=`translate(-50%,-100%) translate(${c.x.toFixed(1)}px,${(c.y+c.e).toFixed(1)}px)`}}
 const keveres=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}return b};
 
-export const api={T,R,visszajatszas,HELY,H,lista,bent,el,bemond,mondd,felvetel,felvezet,ismerteto,ismertetoVege,narr,vegszo,beszolas,nevek,golnev,nevhang,nevcsapat,cimke,keveres,kepKulcs,get csalad(){return csalad},get konnyu(){return konnyu},fotoURL:j=>(j&&foto(j.nev)?.tv)||null,get szin(){return szin},ui:$('jatekui'),
+export const api={T,R,visszajatszas,HELY,H,lista,bent,el,bemond,mondd,felvetel,felvezet,ismerteto,ismertetoVege,narr,vegszo,beszolas,nevek,golnev,nevesNarr,nevhang,nevcsapat,cimke,keveres,kepKulcs,get csalad(){return csalad},get konnyu(){return konnyu},fotoURL:j=>(j&&foto(j.nev)?.tv)||null,get szin(){return szin},ui:$('jatekui'),
   arc,elem:j=>({id:j.k,nev:j.nev,szin:j.szin,kep:jKulcs(j)}),jatekos:k=>J.get(k),
   nezet:j=>j&&nezetKuld(j),mindenNezet(){bent().forEach(nezetKuld)},uzen:(j,d)=>{if(j?.el)kuld(j.id,{t:'x',...d})},
   pontot(j,n){if(j&&n){j.pont+=n;const a=jatek?.g?.azon;if(a)(j.jp??={})[a]=(j.jp[a]||0)+n;/* játékonként is, a díjkiosztóhoz */ment();if(j.el)kuld(j.id,{t:'x',pont:j.pont,plusz:n})}},

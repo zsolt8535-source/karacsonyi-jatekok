@@ -9,7 +9,7 @@ export default{azon:'leghoki',nev:'Léghoki',leiras:'Két csapat, két kapu. Hú
   elokeszit:()=>szin??=new Szin(),
   indit(api,opc={}){szin??=new Szin();const{sc,cam}=szin,el=api.el,J=k=>api.jatekos(k),csap=olvas('leghokicsapat',{}),seg=olvas('leghokisegit',{}),adat=new Map(),huz=new Map(),ut=[];
     const szol=n=>api.H.hang(n),mond=(...l)=>l.some(n=>api.felvetel(n,{fontos:true}));// a tartalék hangokat a hang.js adja
-    let fazis='tipp',elo=true,v=null,arany=0,utIdo=performance.now(),hudT=0,szolt=false,siet=false,tizes=false;document.body.classList.add('leghoki');
+    let fazis='tipp',elo=true,v=null,arany=0,utIdo=performance.now(),hudT=0,szolt=false,siet=false,tizes=false,golT=0,dumaT=10,fol=false;document.body.classList.add('leghoki');
     // --- kijelzés
     const p0=el('b'),p1=el('b'),ora=el('div',{className:'o'}),bal=el('div',{},CSNEV[0],p0),jobb=el('div',{},p1,CSNEV[1]),var_=[el('div',{className:'lvar b'}),el('div',{className:'lvar j'})],golB=el('b',{textContent:'GÓL!'}),golS=el('span'),golE=el('div',{className:'lgol'},golB,golS),hud=el('div',{className:'lhud',hidden:true},el('div',{className:'ltabla'},bal,ora,jobb),...var_,golE);bal.style.background='#d8263f';jobb.style.background='#1c74e0';var_.forEach((e,c)=>e.style.setProperty('--sz',SZIN[c]));
     const ki=(e,s)=>{if(e.textContent!==s)e.textContent=s};
@@ -20,7 +20,7 @@ export default{azon:'leghoki',nev:'Léghoki',leiras:'Két csapat, két kapu. Hú
     const ures=()=>{adat.clear();ut.length=0;huz.clear()};
     function epit(){ures();const js=api.keveres(api.bent()).slice(0,api.HELY),l=js.map(j=>({id:j.k,cs:csapata(j),segit:segit(j)}));js.forEach((j,i)=>felvesz(j.k,j,l[i].cs));
       const fogl=new Set(api.lista().map(j=>j.faj)),fajok=GEPFAJ.filter(f=>!fogl.has(f));let i=0;potlas([0,1].map(c=>l.filter(x=>x.cs===c).length)).forEach((n,cs)=>{while(n--){const id='#'+i;l.push({id,cs,robot:true});felvesz(id,null,cs,{nev:GEPNEV[i%8],faj:fajok[i%fajok.length]||'jegesmedve'});i++}});
-      v=new Meccs(l,opc.szabaly);for(const p of v.k)if(!p.robot&&!J(p.id)?.el)v.gepre(p,true);v.esem.length=0;kepek();szolt=siet=tizes=false}
+      v=new Meccs(l,opc.szabaly);for(const p of v.k)if(!p.robot&&!J(p.id)?.el)v.gepre(p,true);v.esem.length=0;kepek();szolt=siet=tizes=fol=false;golT=0;dumaT=10}
     const kepek=()=>{for(const u of v.u)u.kep=adat.get(u.p?.id)?.kep};
     // --- a tévé kezdőlapja: cél, szabály, csapatok; gombnyomásig marad
     function lap(){if(fazis!=='tipp')return;const js=api.bent(),n=[0,1].map(c=>js.filter(j=>csapata(j)===c)),mind=js.every(segit);for(const j of js)szin.arc(api.arc(j).src,j.nev,csapata(j));
@@ -40,10 +40,21 @@ export default{azon:'leghoki',nev:'Léghoki',leiras:'Két csapat, két kapu. Hú
       if(varok)[0,1].forEach(c=>{const kv=new Set(v.kovetkezok(c));var_[c].replaceChildren(...v.varok(c).map(p=>el('div',{className:kv.has(p)?'jon':''},adat.get(p.id).arc,el('span',{textContent:nev(p.id)}))))})}
     function golKi(e){const a=e.id&&adat.get(e.id);golE.style.setProperty('--sz',SZIN[e.cs]);golB.textContent='GÓL!';golS.textContent=a&&!e.on?a.nev:CSNEV[e.cs];golE.getAnimations().forEach(x=>x.cancel());const t=s=>`translate(-50%,-50%) scale(${s})`;golE.animate([{transform:t(.3),opacity:0},{transform:t(1.1),opacity:1,offset:.14},{transform:t(1),opacity:1,offset:.78},{transform:t(1.05),opacity:0}],{duration:1700});
       const x=(e.cs?-1:1)*WL;for(const z of [-3,0,3])szin.r.szor(V.set(x,1,z),34,{szin:[SZIN[e.cs],'#ffffff','#ffc83d'],lap:1,fel:11,ero:9,elet:1.8,m:.42})}
+    // a gól utáni mondat; true: név nélküli volt, jöhet utána a gólszerző neve
+    function golMondat(e,j,g){const kul=Math.abs(v.all[0]-v.all[1]);
+      if(j&&Math.random()<(e.on?.7:.35)&&api.nevesNarr(j.nev,e.on?'leghoki-nev-ongol':'leghoki-nev-gol',{fontos:true}))return false;
+      const cs=e.on?'leghoki-ongol':!kul?'leghoki-egal':kul>=3&&(!fol||Math.random()<.3)?'leghoki-elhuzas':'leghoki-gol';if(cs==='leghoki-elhuzas')fol=true;
+      if(!api.narr(cs,{alap:cs==='leghoki-gol'?g:undefined,fontos:true}))mond(g,'gol');return true}
+    // két esemény között is szól valami: 9–14 másodpercenként, csak ha épp csend van
+    function duma(){if(v.arany||v.t<dumaT)return;const h=v.ido-v.t;if(h<14||h>26&&h<36)return;dumaT=v.t+9+Math.random()*5;
+      if(v.t-golT>30&&api.narr('leghoki-nincs-gol')){golT=v.t;return}
+      const jegen=v.u.map(u=>u.p).filter(p=>p&&!p.robot);
+      if(jegen.length&&Math.random()<.4&&api.nevesNarr(nev(jegen[Math.random()*jegen.length|0].id),'leghoki-nev-kozben'))return;
+      api.narr('leghoki-kozben')}
     function esemenyek(){let cs=false,al=false;for(const e of v.esem.splice(0)){const p=e.id!=null&&v.j(e.id),j=p&&J(p.id);
       if(e.t==='ut'){const m=performance.now();if(m-utHang>70){utHang=m;szol('hoki-koppan')}if(e.e>.35)szin.r.szor(V.set(e.x*szin.k,.5,-e.y*szin.k),6,{ero:6,fel:3,m:.2,elet:.45});if(j&&!p.gep)api.uzen(j,{rez:18})}
       if(e.t==='fal'){const m=performance.now();if(m-falHang>90){falHang=m;szol('hoki-fal')}}
-      if(e.t==='gol'){al=true;szol('hoki-gol');api.H.hang('taps');const g=e.cs?'kek-gol':'piros-gol';api.varj(500,()=>elo).then(o=>{if(o&&!api.narr(e.on?'leghoki-ongol':v&&v.all[0]===v.all[1]?'leghoki-egal':'leghoki-gol',{alap:e.on?undefined:g,fontos:true}))mond(g,'gol');if(o&&j&&!e.on&&!v.vege)api.golnev(j.nev,()=>elo&&!v.vege)});golKi(e);api.visszajatszas?.({varas:450,nagy:true});if(j&&!e.on)api.uzen(j,{rez:[80,50,160]})}
+      if(e.t==='gol'){al=true;szol('hoki-gol');api.H.hang('taps');const g=e.cs?'kek-gol':'piros-gol';golT=v.t;dumaT=v.t+9;api.varj(500,()=>elo).then(o=>{if(!o)return;if(golMondat(e,j,g)&&j&&!e.on&&!v.vege)api.golnev(j.nev,()=>elo&&!v.vege)});golKi(e);api.visszajatszas?.({varas:450,nagy:true});if(j&&!e.on)api.uzen(j,{rez:[80,50,160]})}
       if(e.t==='be'){cs=true;api.uzen(j,{be:true,rez:[60,40,60]})}
       if(e.t==='ki'){cs=true;api.uzen(j,{be:false})}
       if(e.t==='csere'){szolt=false;api.H.hang('be');api.bemond('Csere!',1300);api.narr('leghoki-csere')}
@@ -52,14 +63,14 @@ export default{azon:'leghoki',nev:'Léghoki',leiras:'Két csapat, két kapu. Hú
       if(cs)kepek();if(al)minden({all:v.all});if(cs||al)hudKi(true)}
     function eredmeny(){fazis='osszes';hud.hidden=true;const s=v.k.filter(p=>p.bent||p.be||p.gol||!p.robot).sort((a,b)=>(b.cs===v.nyertes)-(a.cs===v.nyertes)||b.gol-a.gol),cim=`A ${CSNEV[v.nyertes].toLowerCase()} nyertek!`,leg=[...s].sort((a,b)=>b.gol-a.gol)[0];
       const sorok=s.map(p=>{const j=J(p.id),a=adat.get(p.id),pont=(p.cs===v.nyertes?7:2)+Math.min(5,p.gol);if(j&&!p.robot)api.pontot(j,pont);return{nev:a.nev,j:j||undefined,faj:a.faj,szin:a.szin,hely:p.cs===v.nyertes?1:2,pont:j&&!p.robot?pont:0,ertek:`${p.gol} gól`}});
-      api.H.zeneAll();api.H.hang('taps');api.nevcsapat(v.nyertes?'kek':'piros',v.k.filter(p=>p.cs===v.nyertes&&!p.robot&&!p.kilepett).map(p=>adat.get(p.id)?.nev).filter(Boolean))||api.mondd(cim,v.nyertes?'kek-nyert':'piros-nyert');api.H.zene('diszitsd');api.eredmeny({cim:`${cim} ${Math.max(...v.all)} : ${Math.min(...v.all)}`,sorok,megj:leg?.gol>1?`Gólkirály: ${nev(leg.id)}, ${leg.gol} gól`:'',gombok:[{f:'Visszavágó',t:()=>api.ujra({azonnal:true})},{f:'Csapatok',t:()=>api.ujra({})},{f:'Vissza a menübe',t:api.menu}]});api.mindenNezet()}
+      api.H.zeneAll();api.H.hang('taps');api.nevcsapat(v.nyertes?'kek':'piros',v.k.filter(p=>p.cs===v.nyertes&&!p.robot&&!p.kilepett).map(p=>adat.get(p.id)?.nev).filter(Boolean))||api.mondd(cim,v.nyertes?'kek-nyert':'piros-nyert');api.narr('leghoki-vege',{varva:true});api.H.zene('diszitsd');api.eredmeny({cim:`${cim} ${Math.max(...v.all)} : ${Math.min(...v.all)}`,sorok,megj:leg?.gol>1?`Gólkirály: ${nev(leg.id)}, ${leg.gol} gól`:'',gombok:[{f:'Visszavágó',t:()=>api.ujra({azonnal:true})},{f:'Csapatok',t:()=>api.ujra({})},{f:'Vissza a menübe',t:api.menu}]});api.mindenNezet()}
     function vegeLett(){fazis='kifut';api.bemond(`A ${CSNEV[v.nyertes].toLowerCase()} nyertek!`,2600);for(let i=-2;i<3;i++)szin.r.szor(V.set(i*7,2,0),50,{szin:KONF,lap:1,fel:12,ero:8,elet:2.8,m:.42});api.varj(2800,()=>elo).then(o=>o&&eredmeny())}
     const jat={sc,cam,get v(){return v},get fazis(){return fazis},arcok:()=>szin.arcok,nezet,
       frissit(dt){const m=performance.now(),ido=(m-utIdo)/1000;utIdo=m;const val=ido>.4?Math.min(dt,.1):ido;if(cam.aspect!==arany){szin.kamera();arany=cam.aspect}
         if(v){if(fazis==='megy'){v.frissit(val);const h=v.ido-v.t;if(!v.arany&&!siet&&h<30&&h>0){siet=true;api.bemond('Még 30 másodperc!',2000);api.narr('leghoki-harminc');api.H.zene('csengo',1.2)}
             if(!v.arany&&!tizes&&h<=10&&h>0){tizes=true;api.narr('tiz',{alap:'tiz-mp',fontos:true})}
             if(!szolt&&v.ct>CSERE-3){szolt=true;for(const c of [0,1])for(const p of v.kovetkezok(c))api.uzen(J(p.id),{hamar:1,rez:[40,60,40]})}
-            esemenyek();if(v.vege)vegeLett()}
+            esemenyek();duma();if(v.vege)vegeLett()}
           else if(fazis==='rajt'){const n=Math.max(1,Math.ceil(val*240));for(let i=0;i<n;i++)v.utok(val/n)}
           hudT-=val;if(hudT<=0){hudT=.2;if(!hud.hidden)hudKi(false)}
           szin.mozog(v,val,ut,fazis!=='osszes')}

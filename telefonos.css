@@ -45,6 +45,8 @@
 .egyedul #vonal[hidden]{display:none}
 #lapozo input{min-height:52px;font-size:19px}
 #lapozo>.hiba[hidden]{display:none}
+.palyaracs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}#lapozo .palyaracs button{min-height:48px;padding:0;font-size:18px}
+#lapozo .palyaracs button.v{background:var(--arany);color:var(--tinta)}
 .sor3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#lapozo .sor3 button{min-height:44px;font-size:15px}
 #lapozo .sor3 button.v{background:var(--arany);color:var(--tinta)}
 #lapozo button.fo.masik{background:#1f9d5c}

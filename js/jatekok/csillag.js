@@ -76,7 +76,7 @@ export default{azon:'csillag',nev:'Csillagos este',leiras:'Milyen volt az ég az
         const nap=s=>Date.UTC(s.sz.datum.e,s.sz.datum.h-1,s.sz.datum.n),kul=Math.round(Math.abs(nap(x)-nap(y))/864e5),egy=x.sz.csillag.i===y.sz.csillag.i;
         return[el('div',{className:'cse-paros'},el('b',{textContent:j(x)}),el('span',{textContent:'♥'}),el('b',{textContent:j(y)})),el('h4',{textContent:pp.cim}),p(pp.szoveg,'cse-nagy'),
           racs([['Ennyi nap van köztetek',ezres(kul)],['Kínai jegyek',`${kinaiJegy(x.sz.datum)} és ${kinaiJegy(y.sz.datum)}`],[nevvel(x.r)+' csillaga',x.sz.csillag.nev],[nevvel(y.r)+' csillaga',y.sz.csillag.nev]]),
-          ...(egy?[p(`★ Ugyanaz a születésnapi csillagotok: ${x.sz.csillag.nev}!`,'cse-csillag')]:[]),p('A horoszkóp ősi játék. Ami igazán számít, azt ti tudjátok.','cse-apro')]}
+          ...(egy?[p(`★ Ugyanaz a születésnapi csillagotok: ${x.sz.csillag.nev}!`,'cse-csillag')]:[]),p('A csillagok, a bolygók és a Hold helye valódi csillagászati számítás. A horoszkóp ősi hagyomány, nem tudomány: olvassátok mosolyogva.','cse-apro')]}
       const{s,t}=kie(a);
       if(t==='cs'){const c=csillagAdat(s.sz.csillag,s.sz.kor),m=ma(s.sz.csillag.i);
         return[el('div',{className:'cse-nev'},el('b',{textContent:'★ '+s.sz.csillag.nev}),el('span',{textContent:`A ma látott fénye ${evben(c.indult)} indult útnak.`})),...sajat(s),

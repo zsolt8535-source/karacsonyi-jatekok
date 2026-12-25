@@ -126,7 +126,9 @@ body:has(#jatekui .kerdes) #bemondo:not(.nev){top:auto;bottom:calc(6.4*var(--u))
 .futamok.palyas button.v{border-color:#d8344a;background:#ffe39a}
 .futamok.palyas b{display:block;font-size:calc(1.6*var(--u));font-weight:900}.futamok.palyas small{display:block;font-size:calc(1.05*var(--u));opacity:.8}
 .modsor,.pksor,.mehetsor{display:flex;justify-content:center;gap:calc(1*var(--u));margin-top:calc(.6*var(--u))}
-.modsor button{flex:1}.pksor button{flex:1}.pksor img{display:block;width:100%;height:calc(10*var(--u));object-fit:cover;border-radius:calc(.8*var(--u))}
+.modsor button{flex:1}
+.pksor{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(.6*var(--u))}.futamok.palyas .pksor button{display:flex;align-items:center;gap:calc(.8*var(--u));text-align:left;padding:calc(.2*var(--u))}
+.pksor img{display:block;flex:none;width:calc(9.6*var(--u));height:calc(6*var(--u));object-fit:cover;border-radius:calc(.6*var(--u))}
 .mehetsor{align-items:center}.mehetsor p{flex:1;margin:0!important;font-size:calc(1.2*var(--u))!important}
 .futamok.palyas button.mehet{background:#2fae5b;color:#fff;font-size:calc(2.2*var(--u));font-weight:900;padding:calc(.6*var(--u)) calc(2.6*var(--u))}
 

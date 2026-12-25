@@ -80,10 +80,10 @@ export function pdfLapok(este,emberek){
   if(van.length===2){const p={...par(e[0].sz.nap[0],e[1].sz.nap[0])};if(e[0].sz.csillag.i===e[1].sz.csillag.i)p.szoveg+=` És ugyanaz a születésnapi csillagotok: ${e[0].sz.csillag.nev}!`;const m=vaszon(w,h).getContext('2d'),al=bekezdes(m,p.szoveg,0,0,1040,{m:30});
     doboz(d,40,t,1160,al+130,'#ffe9a8');szoveg(d,`Ti ketten: ${p.cim}`,w/2,t+62,{m:42,sz:'#7a4d00',v:900});bekezdes(d,p.szoveg,w/2,t+112,1040,{m:30,k:'center'});t+=al+164}
   const alja=h-120;
-  if(t<alja-120){szoveg(d,'Aznap este az égen',60,t+44,{m:38,sz:'#17245e',v:900,k:'left'});t+=96;
+  if(t<alja-140){szoveg(d,'Aznap este az égen',60,t+44,{m:38,sz:'#17245e',v:900,k:'left'});t+=96;
     for(const s of [...esteMondatok(g,magas),...(van.length?[]:TUDTAD)]){const m=vaszon(w,h).getContext('2d'),al=bekezdes(m,s,0,0,1070,{m:27});if(t+al>alja)break;d.fillStyle='#ffb300';d.beginPath();d.arc(72,t-9,7,0,7);d.fill();t=bekezdes(d,s,100,t,1070,{m:27})+8}}
   if(t<alja-90){const s=TUDTAD[(este.n+este.h)%TUDTAD.length];if(van.length){doboz(d,40,t+4,1160,Math.min(alja-t-6,110),'#e6f6ee',20);bekezdes(d,'Tudtad? '+s,70,t+50,1100,{m:26,v:700,szin:'#14633f'})}}
-  bekezdes(d,'A horoszkóp ősi játék. A csillagok, a bolygók és a Hold helyét valódi csillagászati számítás adja.',w/2,h-78,1100,{m:22,szin:'#56608c',k:'center'});
+  bekezdes(d,'A csillagok, a bolygók és a Hold helye valódi csillagászati számítás. A horoszkóp ősi hagyomány, nem tudomány: olvassátok mosolyogva.',w/2,h-92,1100,{m:22,szin:'#56608c',k:'center'});
   szoveg(d,'Karácsonyi Családi Kupa · Csillagos este',w/2,h-28,{m:22,sz:'#8a6a1c',v:800});
   return[a,b2]}
 

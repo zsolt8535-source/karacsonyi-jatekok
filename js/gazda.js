@@ -258,6 +258,6 @@ halo=await gazdaHalo(kez);$('indul').disabled=false;$('indul').textContent='Kezd
 // Fejlesztői ablak a próbákhoz, csak ezen a gépen
 window.__kupa={dij:dijIndul,get kartyak(){return kartyak},get szin(){return szin},get ebren(){return !!zar&&!zar.released},get nyito(){return nyito},minoseg:MIN,ora:ORA,konnyuBe,api,J,fotok,get jatek(){return jatek},indit:(a,o)=>indit(JATEKOK.find(g=>g.azon===a),o),vissza,get fps(){const a=[...fps].sort((x,y)=>x-y);return{median:1/a[a.length>>1],p95:1/a[Math.floor(a.length*.95)]}}};
 
-import {meresMegnyitas,meresJatek,meresEredmeny,MERUNK} from './meres.js';meresMegnyitas('/');if(MERUNK)document.querySelector('#kezdo p')?.append(' Névtelen látogatásszámlálás, süti nélkül.');
+import {meresMegnyitas,meresJatek,meresEredmeny,MERUNK} from './meres.js';if(!window.__mert)meresMegnyitas('/');if(MERUNK)document.querySelector('#kezdo p')?.append(' Névtelen látogatásszámlálás, süti nélkül.');
 
 import './sugo.js';

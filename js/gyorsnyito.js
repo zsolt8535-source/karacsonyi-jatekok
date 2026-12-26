@@ -7,7 +7,7 @@ if(!telefon)tolt();
 else{
   const gomb=document.getElementById('indul'),szoveg=document.querySelector('#kezdo p'),sor=document.getElementById('eszkoz'),eredeti=szoveg.textContent;
   meresMegnyitas('/');window.__mert=true;import('./sugo.js');sor.style.display='none';
-  szoveg.textContent='Csak akkor kell, ha ez a készülék mutatja a képet a tévén.'+(MERUNK?' Névtelen látogatásszámlálás, süti nélkül.':'');
-  gomb.textContent='📺 Tévés játékok';gomb.disabled=false;
+  szoveg.textContent='Azon a készüléken nyisd meg, amelyik a képet adja a tévének.'+(MERUNK?' Névtelen látogatásszámlálás, süti nélkül.':'');
+  gomb.textContent='Tévés játékok';gomb.disabled=false;
   gomb.onclick=()=>{gomb.disabled=true;gomb.textContent='Egy pillanat…';szoveg.textContent=eredeti;sor.style.display='';tolt()};
 }

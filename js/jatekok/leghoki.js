@@ -7,14 +7,14 @@ const olvas=(k,a)=>{try{return JSON.parse(localStorage.getItem(k))??a}catch{retu
 let szin,utHang=0,falHang=0;
 export default{azon:'leghoki',nev:'Léghoki',leiras:'Két csapat, két kapu. Húzd az ujjad a telefonon, és lődd be a korongot!',min:1,letszam:n=>n<2?'A gép ellen':n>8?'Két csapat, gyors cserékkel':'Két csapat, mindenki egyszerre',
   elokeszit:()=>szin??=new Szin(),
-  indit(api,opc={}){szin??=new Szin();const{sc,cam}=szin,el=api.el,J=k=>api.jatekos(k),csap=olvas('leghokicsapat',{}),seg=olvas('leghokisegit',{}),adat=new Map(),huz=new Map(),ut=[];
+  indit(api,opc={}){szin??=new Szin();const{sc,cam}=szin,el=api.el,J=k=>api.jatekos(k),csap=olvas('leghokicsapat',{}),adat=new Map(),huz=new Map(),ut=[];
     const szol=n=>api.H.hang(n),mond=(...l)=>l.some(n=>api.felvetel(n,{fontos:true}));// a tartalék hangokat a hang.js adja
     let fazis='tipp',elo=true,v=null,arany=0,utIdo=performance.now(),hudT=0,szolt=false,siet=false,tizes=false,golT=0,dumaT=10,fol=false;document.body.classList.add('leghoki');
     // --- kijelzés
     const p0=el('b'),p1=el('b'),ora=el('div',{className:'o'}),bal=el('div',{},CSNEV[0],p0),jobb=el('div',{},p1,CSNEV[1]),var_=[el('div',{className:'lvar b'}),el('div',{className:'lvar j'})],golB=el('b',{textContent:'GÓL!'}),golS=el('span'),golE=el('div',{className:'lgol'},golB,golS),hud=el('div',{className:'lhud',hidden:true},el('div',{className:'ltabla'},bal,ora,jobb),...var_,golE);bal.style.background='#d8263f';jobb.style.background='#1c74e0';var_.forEach((e,c)=>e.style.setProperty('--sz',SZIN[c]));
     const ki=(e,s)=>{if(e.textContent!==s)e.textContent=s};
     // --- csapatok: névhez kötve megjegyezzük, így a következő meccsen is ugyanazok
-    const csapata=j=>{if(csap[j.nev]===0||csap[j.nev]===1)return csap[j.nev];const n=[0,0];for(const x of api.bent())if(x!==j&&(csap[x.nev]===0||csap[x.nev]===1))n[csap[x.nev]]++;return csap[j.nev]=n[0]<=n[1]?0:1},atrak=j=>{csap[j.nev]=1-csapata(j);ir('leghokicsapat',csap)},segit=j=>seg[j.nev]!==false;
+    const csapata=j=>{if(csap[j.nev]===0||csap[j.nev]===1)return csap[j.nev];const n=[0,0];for(const x of api.bent())if(x!==j&&(csap[x.nev]===0||csap[x.nev]===1))n[csap[x.nev]]++;return csap[j.nev]=n[0]<=n[1]?0:1},atrak=j=>{csap[j.nev]=1-csapata(j);ir('leghokicsapat',csap)},segit=()=>true;/* a segítség mindig be van kapcsolva */
     const nev=id=>adat.get(id)?.nev||'Valaki';
     const felvesz=(id,j,cs,g)=>{const a={id,cs,nev:j?.nev||g.nev,faj:j?.faj||g.faj,szin:SZIN[cs]};a.arc=api.arc(j||null,a.faj,j?.szin||'#d8344a');a.kep=szin.arc(a.arc.src,a.nev,cs);adat.set(id,a);return a};
     const ures=()=>{adat.clear();ut.length=0;huz.clear()};
@@ -23,17 +23,16 @@ export default{azon:'leghoki',nev:'Léghoki',leiras:'Két csapat, két kapu. Hú
       v=new Meccs(l,opc.szabaly);for(const p of v.k)if(!p.robot&&!J(p.id)?.el)v.gepre(p,true);v.esem.length=0;kepek();szolt=siet=tizes=fol=false;golT=0;dumaT=10}
     const kepek=()=>{for(const u of v.u)u.kep=adat.get(u.p?.id)?.kep};
     // --- a tévé kezdőlapja: cél, szabály, csapatok; gombnyomásig marad
-    function lap(){if(fazis!=='tipp')return;const js=api.bent(),n=[0,1].map(c=>js.filter(j=>csapata(j)===c)),mind=js.every(segit);for(const j of js)szin.arc(api.arc(j).src,j.nev,csapata(j));
+    function lap(){if(fazis!=='tipp')return;const js=api.bent(),n=[0,1].map(c=>js.filter(j=>csapata(j)===c));for(const j of js)szin.arc(api.arc(j).src,j.nev,csapata(j));
       const osz=c=>{const g=Math.max(0,Math.min(4,Math.max(1,n[1-c].length))-n[c].length),o=el('div',{className:'loszlop'},el('h3',{textContent:CSNEV[c]}),...n[c].map(j=>el('button',{title:'Átteszem a másik csapatba',onclick(){atrak(j);lap();api.mindenNezet()}},api.arc(j),el('span',{textContent:j.nev}))),g?el('p',{textContent:`+ ${g} gépi játékos`}):null);o.style.setProperty('--sz',SZIN[c]);return o};
       const sok=Math.max(n[0].length,n[1].length)>4;
       api.ui.replaceChildren(el('div',{className:'llap'},el('h2',{textContent:'Léghoki'}),el('p',{className:'cel',textContent:CEL.join(' ')}),el('div',{className:'lcsapatok'},osz(0),osz(1)),
         el('p',{textContent:`Telefonon húzd az ujjad bárhol: az ütőd ugyanúgy mozog.${sok?` Egyszerre négyen játszanak csapatonként, ${CSERE} másodpercenként cseréltek.`:' Kattints egy névre, ha átraknád a másik csapatba.'}`}),
-        el('p',{textContent:'Segítség: a játék kicsit a kapu felé tereli az ütésed, és ha nem nyúlsz hozzá, az ütőd magától véd. Kikapcsolva nehezebb.'}),
-        el('div',{className:'gombok'},el('button',{className:'fo',textContent:'Indulhat!',onclick:()=>kezd()}),el('button',{textContent:'Csapatok keverése',onclick(){api.keveres(js).forEach((j,i)=>csap[j.nev]=i%2);ir('leghokicsapat',csap);lap();api.mindenNezet()}}),el('button',{textContent:'Segítség az ütésnél: '+(mind?'be':'ki'),onclick(){for(const j of js)seg[j.nev]=!mind;ir('leghokisegit',seg);lap();api.mindenNezet()}}))))}
+        el('div',{className:'gombok'},el('button',{className:'fo',textContent:'Indulhat!',onclick:()=>kezd()}),el('button',{textContent:'Csapatok keverése',onclick(){api.keveres(js).forEach((j,i)=>csap[j.nev]=i%2);ir('leghokicsapat',csap);lap();api.mindenNezet()}}))))}
     async function kezd(){if(fazis!=='tipp')return;if(!api.bent().length){api.bemond('Előbb lépjen be valaki a telefonjával!');return}fazis='rajt';api.ismertetoVege();epit();api.ui.replaceChildren(hud);hud.hidden=false;hudKi(true);api.mindenNezet();api.H.zeneAll();if(!(await api.varj(600,()=>elo)))return;await api.szamol(()=>elo);if(!elo)return;fazis='megy';api.H.zene('csengo');api.narr('leghoki-rajt',{varva:true})}
     // --- telefonok
     const nezet=j=>{const p=v?.j(j.k);if(['rajt','megy','kifut'].includes(fazis)&&p)return{v:'leghoki',azon:'l',csapat:CSNEV[p.cs],csszin:SZIN[p.cs],all:v.all,be:p.be};
-      if(fazis==='tipp')return{v:'var',cim:`Te a ${CSVEL[csapata(j)]} vagy!`,szoveg:'Húzd az ujjad, és lődd a korongot a másik kapuba! Segítség: a játék kicsit a kapu felé tereli az ütésed, és ha nem nyúlsz hozzá, az ütőd magától véd. Kikapcsolva nehezebb.',gombok:[{a:'csapat',f:'Átállok a másikba'},{a:'segit',f:'Segítség az ütésnél: '+(segit(j)?'be':'ki')}]};
+      if(fazis==='tipp')return{v:'var',cim:`Te a ${CSVEL[csapata(j)]} vagy!`,szoveg:'Húzd az ujjad, és lődd a korongot a másik kapuba! Ha nem nyúlsz hozzá, az ütőd magától véd.',gombok:[{a:'csapat',f:'Átállok a másikba'}]};
       return{v:'var',cim:'Vége a meccsnek!',szoveg:'Nézd az eredményt a tévén!'}};
     const minden=d=>{for(const p of v.k)if(!p.robot)api.uzen(J(p.id),d)};
     function hudKi(varok){ki(p0,''+v.all[0]);ki(p1,''+v.all[1]);const h=Math.max(0,Math.ceil(v.ido-v.t));ki(ora,v.arany?'Aranygól':`${h/60|0}:${String(h%60).padStart(2,'0')}`);ora.classList.toggle('arany',v.arany);
@@ -75,7 +74,7 @@ export default{azon:'leghoki',nev:'Léghoki',leiras:'Két csapat, két kapu. Hú
           hudT-=val;if(hudT<=0){hudT=.2;if(!hud.hidden)hudKi(false)}
           szin.mozog(v,val,ut,fazis!=='osszes')}
         szin.frissit(Math.min(.05,val))},
-      uz(j,d){if(fazis==='tipp'){if(d.a==='csapat'){atrak(j);lap();api.mindenNezet()}if(d.a==='segit'){seg[j.nev]=!segit(j);ir('leghokisegit',seg);lap();api.nezet(j)}return}
+      uz(j,d){if(fazis==='tipp'){if(d.a==='csapat'){atrak(j);lap();api.mindenNezet()}return}
         const p=v?.j(j.k);if(!p)return;
         if(d.a==='szurkol'&&!p.be&&fazis==='megy'){const m=performance.now();if(m-(j.szt||0)<600)return;j.szt=m;szin.r.szor(V.set((p.cs?1:-1)*(WL+1.5),1.5,-9),12,{szin:[SZIN[p.cs],'#ffc83d'],lap:1,fel:9,ero:5,elet:1.3,m:.4});return}
         if(d.a!=='h')return;const x=+d.x,y=+d.y;if(!Number.isFinite(x)||!Number.isFinite(y))return;const e=huz.get(j.k),u=e&&e.s===d.s?e:{x:0,y:0};huz.set(j.k,{s:d.s,x,y});p.lent=!!d.l;

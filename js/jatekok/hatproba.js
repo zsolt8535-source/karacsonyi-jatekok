@@ -4,6 +4,8 @@ import {Proba,IDO,SZINEK} from './hatproba-logika.js';import {ujSorozat,hosszGom
 const stilus=document.createElement('link');stilus.rel='stylesheet';stilus.href=new URL('../../hatproba.css',import.meta.url);document.head.append(stilus);
 const V=new T.Vector3(),GEPNEV=['Döme','Manci','Bubu'],GEPFAJ=['jegesmedve','egér','koala','tigris','nyuszi','medve','bagoly','pingvin'],GEPSZIN=['#8fe3ff','#ff9ed8','#c98a4b'];
 const KORPERC=4.7;let szin;
+// ha magától indul: négy embertől annyi pálya, hogy mindenkire sor kerüljön (egyszerre hárman játszanak)
+const magatol=n=>n<=3||n===6?2:n<=12?4:6;
 // fél óra alatt se ismételje magát a mesélő: egy helyzetről ritkán szól, és a megjegyzések között is szünet van (körről körre megmarad)
 const szoltMar=new Map();let utoljara=0;
 // a pályák sorrendje; 2 körös sorozatban az első kettő, 4 körösben az első négy jön
@@ -30,11 +32,13 @@ export default{azon:'hatproba',nev:'Sarki hatpróba',leiras:'Hat ügyességi pá
     const figurak=()=>{S.jatekosok(b.k.map(p=>{const a=adat.get(p.id);return{id:p.id,faj:a.faj,szin:a.szin,kulcs:a.faj+a.szin}}))};
     // legfeljebb hárman vannak a pályán: több játékosnál pályánként cserélnek, aki kevesebbet játszott, az jön. Lecsatlakozott figurát gép nem vesz át.
     const lista=gep=>{const volt=sor?(sor.jatszott??=new Map()):new Map(),js=api.bent().slice(0,api.HELY).filter(j=>j.el).sort((a,b)=>(volt.get(a.k)||0)-(volt.get(b.k)||0)).slice(0,3);if(gep)for(const j of js)volt.set(j.k,(volt.get(j.k)||0)+1);const l=js.map(j=>{felvesz(j.k,j);return{id:j.k,gep:false}});if(gep){const fogl=new Set(api.lista().map(j=>j.faj)),faj=GEPFAJ.filter(f=>!fogl.has(f));for(let i=0;l.length<3;i++){const id='#'+i;felvesz(id,{nev:GEPNEV[i],faj:faj[i]||GEPFAJ[i],szin:GEPSZIN[i]});l.push({id,gep:true})}}return l};
+    // háromnál több embernél nem mindenki játszik az utolsó pályán, ezért ott nincs dupla pont
+    const dupla=()=>Math.max(api.bent().length,sor?.jatszott?.size||0)<=3;
     const uj=(gyak,palya)=>{b=new Proba(lista(!gyak),{gyak,palya});figurak();utAll.clear();vezetett=null};
     const mp=el('b',{textContent:hatra}),gyak=el('div',{className:'hpgyak'},el('strong',{textContent:'GYAKORLÁS'}),el('span',{},'Az igazi játék ',mp,' másodperc múlva magától indul'));
     function lap(){document.body.classList.add('hptipp');api.ui.replaceChildren(el('div',{className:'hplap'},el('h2',{textContent:'Sarki hatpróba'}),el('div',{className:'hpkartyak'},...RAJZ.map(([r,s])=>{const d=el('div');d.innerHTML=`<svg viewBox="0 0 160 92" aria-hidden="true">${r}</svg>`;d.append(el('span',{textContent:s}));return d})),el('div',{className:'hosszgombok'},...hosszGombok(KORPERC,kezd).map((g,i)=>el('button',{className:i?'':'fo',textContent:g.f,onclick:g.t})))),gyak,lebego);api.ismerteto('hatproba',undefined,{lapon:true})}
     async function kezd(n=2){if(fazis!=='tipp')return;if(!api.bent().length){api.bemond('Előbb lépjen be valaki a telefonjával!');return}fazis='rajt';api.ismertetoVege();document.body.classList.remove('hptipp');S.oldalt=false;S.kamera();sor??=ujSorozat(n);const kor=KOROK[sor.i];S.palya(kor.kod);uj(false,kor.kod);fazis='rajt';api.mindenNezet();korsz.textContent=`${sor.i+1}/${sor.n}`;cimk.textContent=kor.hud;api.ui.replaceChildren(lebego,hud,szinsav,tabla,nagy,kartya);H.zeneAll();
-      kartya.replaceChildren(el('small',{textContent:`${sor.i+1}. pálya a ${sor.n}-ből`}),el('strong',{textContent:kor.nev}),el('span',{textContent:kor.leiras}),...(sor.i===sor.n-1?[el('em',{textContent:'Döntő: dupla pont!'})]:[]));
+      kartya.replaceChildren(el('small',{textContent:`${sor.i+1}. pálya a ${sor.n}-${sor.n===6?'ból':'ből'}`}),el('strong',{textContent:kor.nev}),el('span',{textContent:kor.leiras}),...(sor.i===sor.n-1?[el('em',{textContent:dupla()?'Döntő: dupla pont!':'Ez az utolsó pálya!'})]:[]));
       if(!(await api.varj(500,()=>elo)))return;kartya.classList.add('v');H.hang('szan');api.narr('hp-kor-'+kor.kod,{fontos:true});if(!(await api.varj(6000,()=>elo)))return;kartya.classList.remove('v');await api.szamol(()=>elo);if(!elo)return;for(const p of b.k)S.puff(p.x,p.y,10);H.hang('rajt');fazis='megy';hud.hidden=false;tabla.hidden=false;kozT=20;H.zene('csengo')}
     const allapot=p=>fazis==='tipp'?'gyak':fazis==='rajt'?'rajt':p.all==='esik'?'esik':b.kor?.ki===p?'korona':p.visz?'visz':'jatek';
     const cel=p=>fazis==='megy'&&b.palya==='padlo'&&b.padlo.fz==='mutat'?SZINEK[b.padlo.szin].kulcs:'';
@@ -63,17 +67,17 @@ export default{azon:'hatproba',nev:'Sarki hatpróba',leiras:'Hat ügyességi pá
     async function vege(){fazis='kifut';mod='orom';szinsav.classList.remove('v');hud.hidden=true;tabla.hidden=true;S.konfetti();H.zeneAll();H.hang('cel');H.hang('taps');kiir('Vége a pályának!',2500);for(const p of b.k)api.uzen(J(p.id),{rez:200,all:'vege'});if(!(await api.varj(2700,()=>elo)))return;
       fazis='osszes';nagy.classList.remove('v');const s=b.sorrend(),leg=[...s].sort((x,y)=>y.eses-x.eses)[0];
       const megj=leg.eses>3?`Legtöbbet ${nev(leg.id)} pottyant le: ${leg.eses} alkalommal.`:'';
-      const r=korVege(api,sor,{korok:KOROK,megj,elo:()=>elo,lista:s.map(p=>{const j=J(p.id),a=adat.get(p.id);return{id:p.id,j:j||undefined,nev:a.nev,faj:a.faj,szin:a.szin,hely:p.hely,semmi:!p.pont,ertek:`⭐ ${Math.round(p.pont)}`}})});
+      const r=korVege(api,sor,{korok:KOROK,megj,dupla:dupla(),elo:()=>elo,lista:s.map(p=>{const j=J(p.id),a=adat.get(p.id);return{id:p.id,j:j||undefined,nev:a.nev,faj:a.faj,szin:a.szin,hely:p.hely,semmi:!p.pont,ertek:`⭐ ${Math.round(p.pont)}`}})});
       api.mindenNezet();H.zene('diszitsd');
       if(!r.vegso)api.narr('sor-koz',{fontos:true,felirat:false});
       else{S.konfetti();const gyz=r.l[0];if(r.elsok.length>1)api.vegszo('holtverseny');else if(!gyz.j)api.vegszo('gep','gep-nyert');else api.nevhang('nyer',gyz.nev)||api.narr('sor-bajnok',{fontos:true,felirat:false})}}
     // bal felső sarokban az élbolly; új vezetőnél szól a mesélő
     function allas(dt){if((cserT-=dt)>0)return;cserT=.4;const s=b.sorrend().slice(0,4);tabla.replaceChildren(...s.map(p=>{const a=adat.get(p.id),d=el('div',{},el('small',{textContent:p.hely+'.'}),el('span',{textContent:a.nev}),el('b',{textContent:Math.round(p.pont)}));d.style.setProperty('--c',a.szin);return d}));
       const v=s[0];if(v&&v.pont>5&&(!s[1]||v.pont>s[1].pont+2)&&vezetett!==v.id){if(vezetett!=null&&!H.beszel())szol('hp-vezet',{varva:true,esely:.5},120);vezetett=v.id}}
-    const nezet=j=>{const p=b?.j(j.k);if(fazis==='osszes'||!p)return{v:'var',cim:fazis==='osszes'?'Vége a pályának!':'Mindjárt te jössz!',szoveg:fazis==='osszes'?'Nézd az eredményt a tévén!':'A következő pályán te is játszol.'};return{v:'hatproba',azon:'hp',figura:arckep(j.faj,j.szin),szin:j.szin,all:allapot(p),c:cel(p),n:Math.round(p.pont),palya:fazis==='tipp'?'':b.palya}};
+    const nezet=j=>{const p=b?.j(j.k);if(fazis==='osszes'||!p)return{v:'var',cim:fazis==='osszes'?'Vége a pályának!':'Most pihensz, szurkolj!',szoveg:fazis==='osszes'?'Nézd az eredményt a tévén!':'Egyszerre hárman játszanak, pályánként cseréltek.'};return{v:'hatproba',azon:'hp',figura:arckep(j.faj,j.szin),szin:j.szin,all:allapot(p),c:cel(p),n:Math.round(p.pont),palya:fazis==='tipp'?'':b.palya}};
     if(ujSzin){S.minta(true);S.r.szor(V.set(0,-9,0),1);const m=new T.WebGLRenderTarget(64,36);api.R.compile(S.sc,S.cam);api.R.setRenderTarget(m);api.R.render(S.sc,S.cam);api.R.setRenderTarget(null);m.dispose();S.urit()}
     const jat={sc:S.sc,cam:S.cam,get v(){return b},get fazis(){return fazis},get S(){return S},nezet,adat,
-      frissit(dt){if(S.cam.aspect!==arany){S.kamera();arany=S.cam.aspect}const most=performance.now();if(fazis==='tipp'&&api.bent().length){hatra-=dt;mp.textContent=Math.max(1,Math.ceil(hatra));if(hatra<=0)kezd(2)}
+      frissit(dt){if(S.cam.aspect!==arany){S.kamera();arany=S.cam.aspect}const most=performance.now();if(fazis==='tipp'&&api.bent().length){hatra-=dt;mp.textContent=Math.max(1,Math.ceil(hatra));if(hatra<=0)kezd(magatol(api.bent().length))}
         for(const p of b.k)if(!p.gep&&(p.mx||p.my)&&most-(jelT.get(p.id)||0)>1700)p.mx=p.my=0;pontT-=dt;
         if(fazis==='tipp'||fazis==='megy'){for(let d=Math.min(dt,.25);d>1e-4&&!b.vege;d-=1/60)b.lep(Math.min(d,1/60));esemenyek();if(fazis==='tipp'||fazis==='megy')telefonok(dt)}else if(fazis==='rajt')telefonok(dt);
         if(nagyT>0&&(nagyT-=dt)<=0)nagy.classList.remove('v');
@@ -83,6 +87,6 @@ export default{azon:'hatproba',nev:'Sarki hatpróba',leiras:'Hat ügyességi pá
       uz(j,d){const p=b?.j(j.k);if(!p)return;if(d.a==='h'){const x=+d.x,y=+d.y;if(!Number.isFinite(x)||!Number.isFinite(y))return;jelT.set(j.k,performance.now());b.irany(j.k,x,y)}if(d.a==='u'&&(fazis==='tipp'||fazis==='megy'))b.ugras(j.k)},
       csatlakozott(j){if(fazis==='osszes'||fazis==='kifut')return;let p=b.j(j.k);felvesz(j.k,j);if(p)p.gep=false;else{if(b.k.length>=3){const g=b.k.find(q=>q.gep);if(!g){api.nezet(j);return}b.elmegy(g.id);adat.delete(g.id)}p=b.jon(j.k)}figurak();utAll.delete(j.k);api.nezet(j)},
       visszatert(j){jat.csatlakozott(j)},megszakadt(j){const p=b.j(j.k);if(p)p.mx=p.my=0},
-      kilepett(j){b.elmegy(j.k);if(fazis!=='osszes')adat.delete(j.k);figurak()},tovabb(){if(fazis==='tipp')kezd(2)},vezeto:()=>fazis==='tipp'?hosszGombok(KORPERC,kezd):null,
+      kilepett(j){b.elmegy(j.k);if(fazis!=='osszes')adat.delete(j.k);figurak()},tovabb(){if(fazis==='tipp')kezd(magatol(api.bent().length))},vezeto:()=>fazis==='tipp'?hosszGombok(KORPERC,kezd):null,
       vege(){elo=false;S.urit();document.body.classList.remove('hatp','hptipp')}};
     uj(true,'jeg');if(opc.azonnal){S.urit();figurak();Promise.resolve().then(()=>elo&&kezd(sor?.n))}else{lap();H.zene('kivanunk')}return jat}};

@@ -3,7 +3,7 @@
 // Játék közben ez a sáv nem létezik. Ami félbehagyna egy játékot, arra külön rákérdez, és az „Igen” máshol van, mint az előző gomb.
 export default ({el,kuld,rezeg,ebren})=>{
   const sav=el('div',{id:'vezsav',hidden:true}),val=el('section',{id:'jatekval',hidden:true}),gy=document.documentElement;document.body.append(sav,val);
-  let m={f:''},lat=false,nyitva='',kerdez=null,nyit=0,ora=0,vara=0,vs=-1;
+  let m={f:''},lat=false,nyitva='',kerdez=null,nyit=0,ora=0,vara=0,vs=-1,gorg=0;
   const kep=g=>!g.kep?el('div',{className:'jkupa',textContent:'🏆'}):el('img',{alt:'',draggable:false,src:new URL('../videok/'+g.kep+'.jpg',import.meta.url).href});
   // A gombok csak egy kis idő múlva élnek: aki a játék végén még nyomkod, ne léptesse tovább a többieket
   const elo=()=>performance.now()>=nyit,var_=ms=>{nyit=performance.now()+ms;sav.classList.add('var');clearTimeout(vara);vara=setTimeout(()=>sav.classList.remove('var'),ms)};
@@ -22,8 +22,9 @@ export default ({el,kuld,rezeg,ebren})=>{
   function meret(){const h=sav.hidden?0:sav.offsetHeight;if(h===vs)return;vs=h;gy.style.setProperty('--vs',h+'px');dispatchEvent(new Event('resize'))}
   addEventListener('resize',meret);
   function valaszto(){const n=m.db||0,g=m.l?.find(g=>g.azon===nyitva);val.hidden=!lat||m.f!=='menu'||!nyitva;if(val.hidden){nyitva='';val.replaceChildren();return}
-    if(!g){val.className='';val.replaceChildren(el('header',{},el('h2',{textContent:'Mit játsszunk?'}),el('button',{textContent:'Bezárás',onclick(){nyitva='';valaszto()}})),
-      el('div',{className:'jracs'},...m.l.map(g=>el('button',{className:(g.kicsi?'kicsi':'')+(n<g.min||g.nincs?' keves':''),onclick(){ebren();rezeg(15);nyitva=g.azon;kuld({t:'vez',jatek:g.azon});valaszto()}},kep(g),el('b',{textContent:g.nev})))));return}
+    if(!g){const jel=m.l.map(g=>g.azon).join();if(val.dataset.lista===jel&&val.querySelector('.jracs')){[...val.querySelectorAll('.jracs button')].forEach(b=>{const g=m.l.find(g=>g.azon===b.dataset.azon);b.classList.toggle('keves',n<g.min||!!g.nincs)});return}
+      val.dataset.lista=jel;val.className='';val.replaceChildren(el('header',{},el('h2',{textContent:'Mit játsszunk?'}),el('button',{textContent:'Bezárás',onclick(){nyitva='';valaszto()}})),
+      el('div',{className:'jracs'},...['Ügyességi','Nevetős, fejtörős','Hosszú kalandok'].flatMap((nev,cs)=>{const l=m.l.filter(g=>(g.cs??0)===cs);return l.length?[el('h3',{textContent:nev}),...l.map(g=>{const b=el('button',{className:(g.kicsi?'kicsi':'')+(n<g.min||g.nincs?' keves':''),onclick(){ebren();rezeg(15);gorg=val.querySelector('.jracs').scrollTop;nyitva=g.azon;kuld({t:'vez',jatek:g.azon});valaszto()}},kep(g),el('b',{textContent:g.nev}));b.dataset.azon=g.azon;return b})]:[]})));val.querySelector('.jracs').scrollTop=gorg;return}
     const keves=n<g.min||!!g.nincs;val.className='egy';val.replaceChildren(kep(g),el('div',{},el('h1',{textContent:g.nev}),el('p',{textContent:g.leiras}),g.kicsi?el('small',{textContent:'Kicsiknek is'}):null),
       el('button',{className:'fo',disabled:keves,textContent:g.nincs?g.nincs:keves?`Min. ${g.min} játékos`:g.kep?'Ezt játsszuk!':'Kezdődjön!',onclick(){ebren();rezeg(25);kuld({t:'vez',jatek:g.azon,indit:1})}}),el('button',{textContent:'Másikat választok',onclick(){nyitva='lista';valaszto()}}))}
   return{uz(d){const uj=d.n!==m.n||d.f!==m.f;m=d;if(uj){kerdez=null;clearTimeout(ora)}kirak();valaszto();if(uj&&!sav.hidden)var_(d.f==='menu'?400:1100)},

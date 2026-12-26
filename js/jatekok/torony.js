@@ -27,9 +27,10 @@ export default{azon:'torony',nev:'Toronyépítő',leiras:'Ejtsd a hintázó ajá
       if(fazis==='tipp')return{v:'lista',a:'tipp',azon:'t'+ki,cim:'Kié lesz a legmagasabb torony?',szoveg:'Ha eltalálod, 3 pontot kapsz.',elemek:v.k.filter(p=>!p.robot&&J(p.id)).map(p=>api.elem(J(p.id))),valasztott:tippek.get(j.k)};
       if(['rajt','megy'].includes(fazis))return{v:'torony',azon:'t',kiut:1,sor:tippek.has(j.k)?`Neki drukkolsz: ${nev(tippek.get(j.k))}`:'Most a többiek építenek',szoveg:'Nyomd, és konfettit szórsz a tévén!'};
       const h=korok.findIndex(f=>f.includes(j));return{v:'var',cim:fazis==='osszes'?'Vége!':h>ki?'Hamarosan te jössz!':'Szép volt!',szoveg:'Nézd az eredményt a tévén!'}};
-    let magas=false,egy=false;
+    let magas=false,egy=false,lap=null;
+    const arcok=()=>v.k.map(k=>{const a=adat.get(k.id);return el('div',{className:'arc',stilus:`--sz:${a.szin}`},api.arc(J(k.id)||null,a.faj,a.szin),el('div',{textContent:a.nev}),k.robot?el('small',{textContent:'gép'}):null)});
     async function indul(){fazis='tipp';tippek=new Map();kik=new Set();epit();const nz=()=>api.bent().filter(j=>!jatszik(j)),jk=()=>api.bent().filter(jatszik),p=el('p',{className:'tcel',textContent:'Ejtsd az ajándékot, amikor pont a tornyod fölött van! A legmagasabb torony nyer.'}),all=el('p');hud.hidden=true;
-      api.ui.replaceChildren(hud,el('div',{className:'futamok'+(v.k.length>5?' sok':'')},el('h2',{textContent:opc.dontosok?'Döntő!':korok.length>1?`${ki+1}. kör, összesen ${korok.length}`:'Toronyépítő'}),el('div',{className:'arcok'},...v.k.map(k=>{const a=adat.get(k.id);return el('div',{className:'arc',stilus:`--sz:${a.szin}`},api.arc(J(k.id)||null,a.faj,a.szin),el('div',{textContent:a.nev}),k.robot?el('small',{textContent:'gép'}):null)})),p,all,el('div',{className:'gombok'},el('button',{className:'fo',textContent:'Kezdjük!',onclick(){vagya=1}}))));
+      api.ui.replaceChildren(hud,lap=el('div',{className:'futamok'+(v.k.length>5?' sok':'')},el('h2',{textContent:opc.dontosok?'Döntő!':korok.length>1?`${ki+1}. kör, összesen ${korok.length}`:'Toronyépítő'}),el('div',{className:'arcok'},...arcok()),p,all,el('div',{className:'gombok'},el('button',{className:'fo',textContent:'Kezdjük!',onclick(){vagya=1}}))));
       api.mindenNezet();api.H.zene('kivanunk');magas=egy=false;if(ki)api.narr('kovetkezo-kor',{fontos:true});else opc.dontosok?api.felvezet('donto',nz().length?'tippeljetek':'torony-rajt'):api.ismerteto('torony',nz().length?'tippeljetek':'torony-rajt');
       // A cél addig marad kint, amíg mindenki meg nem nyomta a „Kész vagyok!” gombot (az első után 20 mp-ig várunk a többiekre), vagy a tévén el nem indítják
       varas=0;vagya=0;let elso=0;while(elo&&!vagya){if(!(await api.varj(200,()=>elo)))return;varas+=200;const n=nz(),q=jk(),k=q.filter(j=>kik.has(j.k)).length;if(k&&!elso)elso=varas;ir(all,q.length?`Kész: ${k} / ${q.length}`:'');vagya||=k>0&&(k===q.length||varas-elso>=2e4)&&(!n.length||varas>=14e3||n.every(j=>tippek.has(j.k)))}if(!elo)return;await allitas;v.ido=BE.ido;v.varakozas=BE.varakozas;
@@ -68,7 +69,10 @@ export default{azon:'torony',nev:'Toronyépítő',leiras:'Ejtsd a hintázó ajá
         const p=v?.j(j.k);if(d.a==='taps'&&fazis==='megy'&&!p?.el){const m=performance.now();if(m-(tapsT.get(j.k)||0)<1200)return;tapsT.set(j.k,m);szin.konfetti(p?p.id:tippek.get(j.k)||v.k[(m|0)%v.k.length].id);return}
         // Az ejtés a gombnyomás pillanatára számít: a wifi útját és a tévé képének késését visszaszámoljuk (legfeljebb 0,3 mp-et)
         if(d.a==='ejt'&&fazis==='megy'&&p?.el&&!p.gep){const most=performance.now(),mk=+d.m,kes=Number.isFinite(mk)&&d.m!=null&&Math.abs(most-mk)<2000?Math.max(0,most-mk):30;const jo=v.ejt(p,v.t-Math.max(0,kes+BE.keses-(most-jatIdo))/1e3);if(!jo&&!p.es&&p.log&&v.t>=p.log.kesz-.05)kesz(p)}},
-      csatlakozott(j){const r=v?.k.find(p=>p.kilepett===j.nev);
+      csatlakozott(j){
+        // aki még a rajt előtt lép be, az rögtön kap tornyot, ha van hely
+        if(fazis==='tipp'&&!opc.dontosok&&!jatszik(j)&&most().length<MAX){korok[ki]=[...most(),j];tippek.delete(j.k);epit();lap?.classList.toggle('sok',v.k.length>5);lap?.querySelector('.arcok')?.replaceChildren(...arcok());api.mindenNezet();return}
+        const r=v?.k.find(p=>p.kilepett===j.nev);
         if(r&&fazis!=='osszes'&&fazis!=='eredm'){const o=szin.t_(r.id),a=adat.get(r.id),b=tabl.get(r.id);for(const[q,x]of [[adat,{...a,id:j.k}],[tabl,b]]){q.delete(r.id);q.set(j.k,x)}o.id=j.k;for(const[k,x]of tippek)if(x===r.id)tippek.set(k,j.k);r.id=j.k;r.robot=false;r.kilepett=null;v.atad(r,false);korok[ki]=[...most(),j];return}
         const c=korok.slice(ki+1).filter(f=>f.length<MAX).sort((a,b)=>a.length-b.length)[0];if(c&&!opc.dontosok)c.push(j)},
       visszatert(j){const p=v?.j(j.k);if(p){v.atad(p,false)}},

@@ -1,5 +1,5 @@
 // A tévé nélküli (csak telefonos) oldalak közös eszközei: elemkészítés, képernyőcsere, időzítők, rezgés, ébren tartás.
-export const el=(t,o={},...gy)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(o))k in e&&k!=='style'?e[k]=v:e.setAttribute(k,v);e.append(...gy.filter(x=>x!=null&&x!==false));return e};
+export const el=(t,o={},...gy)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(o))k==='stilus'?e.style.cssText=v:k in e&&k!=='style'?e[k]=v:e.setAttribute(k,v);e.append(...gy.filter(x=>x!=null&&x!==false));return e};
 export const keveres=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}return b};
 export const rezeg=m=>{try{navigator.userActivation?.hasBeenActive!==false&&navigator.vibrate?.(m)}catch{}};
 // ébren tartás: biztonságos oldalon a hivatalos út, a laptopos (http) változatban a néma videó

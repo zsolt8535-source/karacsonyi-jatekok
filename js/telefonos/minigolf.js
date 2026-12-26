@@ -61,7 +61,7 @@ function szolj(mindig){const b=g?.j(enId);if(!b)return;const a=allapot(b);
 
 function fejlec(){$('fej').hidden=false;$('pnev').textContent=`${sorszam+1}/${SORREND.length} · ${P().nev}`;const j=jatekos(enId);$('allas').textContent=`${j?.ossz||0} pont`;$('allas').style.background=j?.szin||'';$('ido').textContent=''}
 const ujGolf=(p,sor,cs)=>new Golf(p,sor.map(a=>({id:a.id,robot:!!a.robot,ugyes:.1})),cs,{ido:75});
-function ujPalya(m){palya=m.palya;sorszam=m.sorszam;db=m.db||SORREND.length;nevsor=m.sorrend;cel=null;mutatott=null;utVar=null;kamKulcs='';lapozo.hidden=true;lap.hidden=false;szin.palya(palya);szin.ures();szin.jatekosok(nevsor);
+function ujPalya(m){vegeVan=false;palya=m.palya;sorszam=m.sorszam;db=m.db||SORREND.length;nevsor=m.sorrend;cel=null;mutatott=null;utVar=null;kamKulcs='';lapozo.hidden=true;lap.hidden=false;szin.palya(palya);szin.ures();szin.jatekosok(nevsor);
   if(!gazdaVagyok)g=ujGolf(palya,nevsor,[])}
 
 function lerakNezet(m){ujPalya(m);fazis='lerak';if(gazdaVagyok)g=G;fejlec();rajzol([]);lap.classList.add('alap');
@@ -86,7 +86,8 @@ function esemenyek(l){let kopp=0;for(const e of l){const b=e.b?g.j(e.b):null,en=
   if(e.t==='lyuk'){HG.effekt(api,'lyuk',0,90);szin.r.szor({x:P().lyuk[0],y:.6,z:P().lyuk[1]},e.hely===1?60:26,{lap:1,ero:5,fel:10,elet:2.4});hir(en?`Bent vagy! ${e.hely}. hely`:`${nev(e.b)} beért: ${e.hely}. hely`,1800);if(en){rezeg([60,40,60,40,200]);H.hang('taps');if(e.utes===1&&gazdaVagyok)HG.mond(api,'egybol',{fontos:true})}}}}
 function hogolyoNezet(m){const c=g?.j(m.c);if(!c||fazis!=='megy')return;H.hang('dobas');szin.hogolyo(c,()=>{H.hang('puff');if(gazdaVagyok&&hf==='megy'&&!c.bent){const s=Math.random()*6.283;G.lok(c,Math.cos(s),Math.sin(s))}hir(m.c===enId?'Hógolyót kaptál!':`${nev(m.c)} hógolyót kapott!`,1500)})}
 
-function eredmenyNezet(m){fazis='eredm';nevsor=m.sorok;frissito=null;const l=m.sorok,en=l.find(a=>a.id===enId),vegso=m.vege;
+let vegeVan=false;// a torna végén a kilépés már nem kérdez
+function eredmenyNezet(m){fazis='eredm';vegeVan=!!m.vege;nevsor=m.sorok;frissito=null;const l=m.sorok,en=l.find(a=>a.id===enId),vegso=m.vege;
   $('allas').textContent=`${en?.ossz||0} pont`;$('ido').textContent='';szin.nyil(enId,0,0,0);$('enjel').hidden=true;$('hir').hidden=true;H.zeneAll();
   if(vegso){H.hang('cel');H.hang('taps')}if(gazdaVagyok){if(vegso)HG.mond(api,l.find(a=>a.hely===1&&!a.robot)?'gyoztes':'gepnyert',{fontos:true});else HG.mond(api,'allas',{fontos:true,felirat:false});H.zene('diszitsd')}
   const elso=l.filter(a=>a.hely===1),cim=!en?(vegso?'Vége a tornának!':'A következő pályán te is játszol!'):vegso?(en.hely===1?(elso.length>1?'Döntetlen az élen!':'Te vagy a téli minigolf bajnoka!'):tobben?`${elso[0].nev} nyert!`:`Vége! ${en.hely}. lettél.`):en.bent?`${en.bent}. helyen értél be`:'Most nem értél célba';
@@ -105,7 +106,7 @@ function eredmenyNezet(m){fazis='eredm';nevsor=m.sorok;frissito=null;const l=m.s
 const kezdSzoveg=()=>`${kezdoPalya+1}. ${PALYAK[SORREND[kezdoPalya]].nev} – innen ${SORREND.length-kezdoPalya} pálya jön`;
 const kezdovalaszto=()=>{const s=el('p',{className:'kicsiszoveg',textContent:kezdSzoveg()});
   return el('div',{className:'kezdo'},el('div',{className:'palyaracs'},...SORREND.map((_,n)=>el('button',{className:n===kezdoPalya?'v':'',textContent:n+1,ariaLabel:`${n+1}. pálya: ${PALYAK[SORREND[n]].nev}`,onclick(e){kezdoPalya=n;tar.be('golfkezd',n);for(const x of e.currentTarget.parentNode.children)x.classList.toggle('v',x===e.currentTarget);s.textContent=kezdSzoveg()}}))),s)};
-function kilepes(){if(!tobben)return menu();if(!confirm(gazdaVagyok?'Ha kilépsz, mindenkinek vége a játéknak. Kilépsz?':'Biztosan kilépsz a játékból?'))return;if(!gazdaVagyok)kuld({a:'kilep'});setTimeout(ujra,200)}
+function kilepes(){if(!tobben){if(['lerak','rajt','megy','eredm'].includes(fazis)&&sorszam>kezdoPalya&&!vegeVan&&!confirm('Kilépsz? Az eddigi pályák eredménye elvész.'))return;return menu()}if(!confirm(gazdaVagyok?'Ha kilépsz, mindenkinek vége a játéknak. Kilépsz?':'Biztosan kilépsz a játékból?'))return;if(!gazdaVagyok)kuld({a:'kilep'});setTimeout(ujra,200)}
 function varoNezet(m){const volt=fazis==='varo';fazis='varo';nevsor=m.sorok;inditoNev=m.indito;g=null;frissito=null;szin.ures();lap.hidden=true;$('fej').hidden=true;$('hir').hidden=true;$('enjel').hidden=true;
   const db=m.sorok.length,lista=el('ol',{},...m.sorok.map(a=>el('li',{className:a.id===enId?'en-sor':'',stilus:`--sz:${a.szin}`},arc(a),el('b',{textContent:a.nev}),a.el===false&&el('small',{textContent:'nincs vonalban'})))),
     ki=el('button',{textContent:'← Kilépek',onclick:kilepes});

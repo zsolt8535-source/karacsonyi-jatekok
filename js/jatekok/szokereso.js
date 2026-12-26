@@ -69,6 +69,8 @@ export default{azon:'szokereso',nev:'Karácsonyi Szókereső',leiras:'Kilenc mé
     // +1 és −1 az autó fölött
     function lebeg(k,s){if(!P.fej(k,V))return;V.project(P.cam);const e=el('div',{className:'sk-lebeg'+(s[0]==='+'?'':' nem'),textContent:s,stilus:`left:${(V.x+1)*50}%;top:${(1-V.y)*50}%`});api.ui.append(e);setTimeout(()=>e.remove(),1300)}
     function hossz(){P.pal=palyaHossz(Math.max(0,...[...L.j.keys()].map(k=>L.pont(k))),P.pal)}
+    // a szünetben ne várjunk arra, akinek közben elaludt vagy kilépett a telefonja
+    const kozteMehet=()=>{if(f!=='kozte'||!keszek.size)return;const n=[...L.j.keys()].map(api.jatekos).filter(x=>x?.el);if(n.length&&n.every(x=>keszek.has(x.k)))tovabb()};
     const keszGomb=j=>{keszek.add(j.k);api.H.hang('gomb');if(f==='cel')celLap();const n=(f==='cel'?jatekosok:[...L.j.keys()].map(api.jatekos)).filter(x=>x?.el&&api.jatekos(x.k));if(n.every(x=>keszek.has(x.k)))tovabb();else{if(f==='cel'&&keszek.size===1)t=VARUNK;api.nezet(j)}};
     const kapott=new Map();// k → a már feldolgozott beküldések (sorszám → válasz): az újraküldött szó nem számít kétszer
 
@@ -95,7 +97,7 @@ export default{azon:'szokereso',nev:'Karácsonyi Szókereső',leiras:'Kilenc mé
       csatlakozott(j){const n=j.nev.toLocaleLowerCase('hu');if(f==='cel'){if(jatekosok.length<JATEKOS){jatekosok.push(j);autokBe();api.mindenNezet()}celLap();return}
         const r=elment.get(n);if(r&&L?.atvesz(r,j.k)){elment.delete(n);kik=new Map([...kik].map(([k,x])=>k===r?[j.k,j]:[k,x]));if(kapott.has(r)){kapott.set(j.k,kapott.get(r));kapott.delete(r)}const a=P.atnevez(r,j.k);P.autoBe(j.k,j.faj,j.szin,a.i,L.pont(j.k));if(f==='kozte')kozteLap()}},
       visszatert(j){if(f==='cel'){if(jatekosok.length<JATEKOS&&!jat(j.k)){jatekosok.push(j);autokBe();api.mindenNezet()}celLap()}},
-      megszakadt(j){megvan()},
-      kilepett(j){if(f==='cel'){jatekosok=jatekosok.filter(x=>x!==j);const jon=api.keveres(api.bent()).find(x=>!jat(x.k));if(jon)jatekosok.push(jon);if(api.bent().length<2){api.menu();api.bemond('Min. 2 játékos.');return}autokBe();celLap();api.mindenNezet();return}if(jat(j.k))elment.set(j.nev.toLocaleLowerCase('hu'),j.k);megvan()},
+      megszakadt(j){megvan();kozteMehet()},
+      kilepett(j){if(f==='cel'){jatekosok=jatekosok.filter(x=>x!==j);const jon=api.keveres(api.bent()).find(x=>!jat(x.k));if(jon&&jatekosok.length<JATEKOS)jatekosok.push(jon);if(api.bent().length<2){api.menu();api.bemond('Min. 2 játékos.');return}autokBe();celLap();api.mindenNezet();return}if(jat(j.k))elment.set(j.nev.toLocaleLowerCase('hu'),j.k);megvan();kozteMehet()},
       vege(){elo=false;document.body.classList.remove('szokereso')}}}
 };

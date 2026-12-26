@@ -43,9 +43,10 @@ export async function telefonHalo(kez,{peer=false}={}){
     ws.onmessage=e=>jott(JSON.parse(e.data));ws.onclose=()=>{if(el===en)megszakadt()}};
   else{await betolt('vendor/peerjs.min.js');const kod=(location.hash.slice(1)||'').toUpperCase();
     if(!kod){kez.hiba('Ehhez a tévén látható QR-kódot kell beolvasni.');return{kuld(){}}}
-    nyit=()=>{const p=new Peer(),en={zar:()=>p.destroy()};el=en;utolso=Date.now()+6000;
-      p.on('open',()=>{const c=p.connect(ELOTAG+kod,{reliable:true,serialization:'json'});c.on('open',()=>{if(el!==en)return;utolso=Date.now();kuldo=d=>c.open&&c.send(d);teli=()=>c.dataChannel?.bufferedAmount>0;sorsz=0;kez.allapot(true)});c.on('data',jott);c.on('close',()=>{if(el===en)megszakadt()})});
-      p.on('error',()=>{if(el===en)megszakadt()})}}
+    nyit=()=>{const p=new Peer(),en={zar:()=>p.destroy()};let cs=null;el=en;utolso=Date.now()+6000;
+      p.on('open',()=>{const c=cs=p.connect(ELOTAG+kod,{reliable:true,serialization:'json'});c.on('open',()=>{if(el!==en)return;utolso=Date.now();kuldo=d=>c.open&&c.send(d);teli=()=>c.dataChannel?.bufferedAmount>0;sorsz=0;kez.allapot(true)});c.on('data',jott);c.on('close',()=>{if(el===en)megszakadt()})});
+      // a közvetítő szerver kiesése nem baj, amíg a tévével közvetlenül él a kapcsolat; a valódi szakadást a ping veszi észre
+      p.on('error',()=>{if(el===en&&!cs?.open)megszakadt()})}}
   nyit();
   setInterval(()=>{if(!el)return;kuldo({t:'ping'});if(Date.now()-utolso>5500)megszakadt()},1500);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)return;kuldo({t:'ping'});const m=Date.now();setTimeout(()=>{if(el&&utolso<m)megszakadt()},1200)});

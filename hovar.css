@@ -33,3 +33,4 @@
 .hroviden>div{min-height:84px}.hroviden .hrajz{width:64px}.hroviden b{font-size:18px}.hroviden span{font-size:14px;line-height:1.15;display:block}main .hfo,main .hkesz{min-height:52px;font-size:21px}
 .hfej h1{font-size:19px}.hfej small{font-size:14px}.htest{grid-template-columns:repeat(6,1fr);gap:6px}.htest>*{grid-column:1/-1}.htest>.hparancs{grid-column:span 2;min-height:88px;padding:4px 8px;gap:8px}.hparancs .hrajz{width:62px}.hparancs b{font-size:19px}.hparancs small{font-size:14px;line-height:1.15;display:block}.htest>.hallas,.htest>.hvisszajel{grid-column:span 3;font-size:15px}.htest .also{margin:0}
 .htest h2{margin:0;text-align:center}.htest .hapro{font-size:13px;line-height:1.15;text-align:center}.hcelok{grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}.hcelpont{min-height:92px;padding:4px;font-size:15px}.hcelpont img{width:40px;height:40px}}
+.hszabaly .halado{margin-top:calc(.6*var(--u))}

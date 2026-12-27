@@ -86,7 +86,7 @@ body.vezsav #bk{bottom:var(--vs,0px);padding-bottom:6px}
 .kormany.egy{grid-template:minmax(96px,.6fr) 1fr/1fr;grid-template-areas:"fd" "sav"}
 @media(orientation:landscape){.kormany.egy{grid-template:1fr/1fr 1.9fr;grid-template-areas:"fd sav"}}
 /* fektetett telefon: a váróteremben a „Másik név” és a „Kilépek” felül, a név mellett van, így nem kell görgetni */
-@media(orientation:landscape) and (max-height:430px){main:has(.gomb2.hat){display:grid;grid-template-columns:1fr auto;align-content:start;gap:6px 10px}main:has(.gomb2.hat)>*{grid-column:1/-1}main:has(.gomb2.hat)>.en{grid-column:1;grid-row:1}main:has(.gomb2.hat)>.also{grid-column:2;grid-row:1;margin:0;align-self:center}main:has(.gomb2.hat)>.also button{min-height:40px;padding:4px 12px;font-size:14px}body.vezsav .gomb2:not(.hat){min-height:60px}}
+@media(orientation:landscape) and (max-height:430px){main:has(.gomb2.hat){display:grid;grid-template-columns:1fr auto;align-content:start;gap:6px 10px}main:has(.gomb2.hat)>*{grid-column:1/-1}main:has(.gomb2.hat)>.en{grid-column:1;grid-row:1}main:has(.gomb2.hat)>.also{grid-column:2;grid-row:1;margin:0;align-self:center}main:has(.gomb2.hat)>.also button{min-height:44px;padding:4px 12px;font-size:14px}body.vezsav .gomb2:not(.hat){min-height:60px}}
 @media(max-width:340px),(orientation:landscape) and (max-width:600px){.jracs b{font-size:12px;height:3.4em;overflow-wrap:anywhere}}
 @media(orientation:portrait){#bk button{min-height:44px}}
 @media(orientation:landscape) and (max-height:345px){body.vezsav .gomb2:not(.hat){min-height:48px}}
@@ -94,6 +94,9 @@ body.vezsav #bk{bottom:var(--vs,0px);padding-bottom:6px}
 .palyaval .ptobb{display:flex;flex-direction:column;gap:8px}.palyaval .provid{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.palyaval .provid img{width:min(100%,260px);aspect-ratio:16/9;object-fit:cover;border-radius:14px}.palyaval .tobbgomb{text-align:center;font-size:18px;font-weight:800;min-height:48px}
 .masfig{flex:none;min-height:48px;font-size:17px;font-weight:800;background:#ffffff1f;color:#fff}
 #szunlap{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#0d1b45f2;color:#fff}#szunlap h1{font-size:44px}#szunlap p{font-size:20px}#szunlap .fo{width:min(100%,340px);min-height:76px;font-size:26px}
+/* kis telefonon is legalább 44 képpontos gombok, és a rövid választólista görgetés nélkül kifér */
+@media(orientation:portrait) and (max-height:600px){.gomb2.hat{gap:6px}main:has(.valasztok){gap:7px}main:has(.valasztok) h1{font-size:20px;line-height:1.15}main:has(.valasztok) h1+p{font-size:15px;line-height:1.2}.valasztok.keves img{width:42%}}
+@media(orientation:landscape) and (max-height:345px){.valasztok.keves img{width:42%}}
 
 /* névkereső: beírás közben nagy, ujjal könnyen eltalálható találatok a mező alatt */
 .beiras{display:grid;gap:6px;padding:8px 10px;border-radius:16px;background:var(--krem);color:var(--tinta);flex-shrink:0}.beiras h2{font-size:23px;line-height:1.1;margin:0}.beiras input{height:46px;box-shadow:0 0 0 2px var(--tinta);font-size:20px}

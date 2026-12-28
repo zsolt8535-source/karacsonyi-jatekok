@@ -24,3 +24,9 @@
 .zn-jo{color:#7ff0ae}
 .zn-mind{margin:0;padding:6px 10px;border-radius:12px;background:var(--arany);color:var(--tinta);font-size:16px;font-weight:900;text-align:center;line-height:1.25;white-space:pre-line}
 .zn-hany{margin:0;font-weight:800}
+/* felső sor játék közben: kilépés balra, hányadik kérdés jobbra */
+.zn-felso{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.zn-felso .zn-sorszam{margin:0}
+#lap .zn-felso .mcs-kilep{width:auto;min-height:44px;margin:0;padding:0 16px;font-size:16px}
+/* kis telefonon a hosszú címek az előadóval együtt is kiférnek */
+@media(max-height:620px){.zn-szol{height:26px}#lap .zn-v{min-height:50px;padding:4px 12px;font-size:16px}.zn-v span small{font-size:13px}#lap .mct-valaszok{gap:6px}#lap .zn-mind{font-size:15px;padding:4px 8px}}

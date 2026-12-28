@@ -46,7 +46,7 @@ function idosav(maradt,ossz){const i=el('i'),e=el('div',{className:'mct-ora'},i)
   const kiir=()=>{i.style.transform=`scaleX(${Math.max(0,Math.min(1,(t-Math.min(1500,performance.now()-m))/ossz))})`};queueMicrotask(()=>idozit(kiir,100));kiir();return{e,igazit:x=>{t=x;m=performance.now()}}}
 const kilepo=(gazdaE,solo)=>el('button',{className:'alacsony mcs-kilep',textContent:'← Kilépek',onclick(){if(!confirm(gazdaE&&!solo?'Ha kilépsz, mindenkinek vége a játéknak. Kilépsz?':'Biztosan kilépsz a játékból?'))return;kuld({t:'i',a:'kilep'});if(!gazdaE){ules.ki('zene-bent');ujra()}}});
 const allasLista=(sorok,enK)=>el('ol',{className:'mcs-allas'},...sorok.map((s,i)=>el('li',{className:s.k===enK?'v':'',style:`--c:${s.szin}`},el('i',{textContent:`${s.hely??i+1}.`}),el('b',{textContent:s.nev}),s.plusz!==undefined&&el('small',{textContent:s.plusz?`+${s.plusz}`:'–'}),el('span',{textContent:`${s.pont} pont`}))));
-const dalnev=v=>[el('b',{textContent:v.d})];
+const dalnev=v=>[el('b',{textContent:v.d}),v.e&&el('small',{textContent:v.e})].filter(Boolean);// a cím alatt az előadó is ott van; „Ki énekli?” kérdésnél csak az előadó
 const mindenki=()=>el('p',{className:'zn-mind',textContent:'👆 Mindenki tippel a saját telefonján!'});
 
 function mutat(m){
@@ -61,9 +61,10 @@ function mutat(m){
   if(m.v==='felfed')szakasz=null;// a megoldásnál már elhangozhat a cím is
   if(m.v==='varo')return varoLap(m);
   const sav=m.ido&&idosav(m.maradt,m.ido);if(sav)frissito=x=>{if('mc'in x)sav.igazit(x.mc);if('db'in x)tippeltek?.(x.db)};let tippeltek=null;
-  const sorszam=el('p',{className:'zn-sorszam',textContent:`${m.sor}. dal a ${m.ossz}-ből`});
+  // játék közben a kilépés minden képernyőn ugyanott van: bal felül
+  const sorszam=el('div',{className:'zn-felso'},kilepo(m.host,m.solo),el('p',{className:'zn-sorszam',textContent:`${m.sor}. dal a ${m.ossz}-ből`}));
   if(m.v==='tolt')lapos(sorszam,oszlopok(true),el('h1',{textContent:m.koppints?'Koppints, és szól a zene!':'Figyelj, jön a zene!'}),!m.solo&&!m.koppints&&mindenki(),
-    m.koppints&&m.host?el('button',{className:'fo zn-koppints',textContent:'▶ Szóljon a zene',onclick(){ebren();rezeg(20);kuld({t:'i',a:'ujra'})}}):el('p',{className:'mct-jel',textContent:m.koppints?'Az indító telefonján meg kell koppintani a képernyőt.':'Hangosítsd fel a telefont!'}),kilepo(m.host,m.solo));
+    m.koppints&&m.host?el('button',{className:'fo zn-koppints',textContent:'▶ Szóljon a zene',onclick(){ebren();rezeg(20);kuld({t:'i',a:'ujra'})}}):el('p',{className:'mct-jel',textContent:m.koppints?'Az indító telefonján meg kell koppintani a képernyőt.':'Hangosítsd fel a telefont!'}));
   else if(m.v==='zene'){
     const gombok=m.valaszok.map((v,i)=>el('button',{type:'button',className:'mct-v zn-v'+(m.en===i?' v':''),disabled:m.en!==null,onclick(){if(nez!==m||m.en!==null)return;m.en=i;rezeg(20);ebren();gombok.forEach((g,x)=>{g.disabled=true;g.classList.toggle('v',x===i)});kiir();kuld({t:'i',a:'v',v:i,z:m.azon})}},el('b',{textContent:'ABCD'[i]}),el('span',{},...dalnev(v)))),
       allapot=el('p',{className:'mct-jel',role:'status'});let db=m.db;
@@ -71,7 +72,7 @@ function mutat(m){
     const szamlalo=!m.solo&&el('p',{className:'mct-jel zn-hany'});tippeltek=x=>{db=x;kiir()};kiir();
     lapos(sorszam,oszlopok(),el('h2',{className:'mct-k',textContent:m.ki?'Ki énekli?':'Melyik dal szól?'}),!m.solo&&mindenki(),sav.e,el('div',{className:'mct-valaszok'},...gombok),allapot,szamlalo)}
   else if(m.v==='felfed'){lapos(sorszam,el('h2',{className:'mct-k '+(m.jo?'zn-jo':''),textContent:m.valasz===null?'Most nem válaszoltál.':m.jo?`Eltaláltad! +${m.plusz} pont`:'Ez most nem jött be.'}),
-      el('div',{className:'zn-dal'},el('span',{textContent:'Ez szólt:'}),el('b',{textContent:m.dal.d}),el('span',{textContent:m.dal.e})),!m.solo&&allasLista(m.allas,m.enK),sav.e,m.host&&el('button',{className:'fo',textContent:m.sor===m.ossz?'Lássuk az eredményt!':'Következő dal',onclick(){ebren();rezeg(20);kuld({t:'i',a:'tovabb',z:m.azon})}}),kilepo(m.host,m.solo));
+      el('div',{className:'zn-dal'},el('span',{textContent:'Ez szólt:'}),el('b',{textContent:m.dal.d}),el('span',{textContent:m.dal.e})),!m.solo&&allasLista(m.allas,m.enK),sav.e,m.host&&el('button',{className:'fo',textContent:m.sor===m.ossz?'Lássuk az eredményt!':'Következő dal',onclick(){ebren();rezeg(20);kuld({t:'i',a:'tovabb',z:m.azon})}}));
     if(uj){rezeg(m.jo?30:[80,50,80]);if(szolhat&&m.host)hang(m.jo?'jo':'rossz')}}
   else if(m.v==='vege'){vegeLap(m);if(uj){rezeg([60,60,60,60,120]);if(szolhat)hang('gyoz')}}
   else if(m.v==='nincs')rajzol(hibaLap('Nem érem el a zenéket','Van internet ezen a telefonon? Kapcsold be, és próbáld újra.'))}
@@ -118,7 +119,7 @@ async function gazda(nev,{solo=false,mentes=null}={}){
     if(S.f==='varo')return{v:'varo',...a,fajta:S.fajta,sorok:K().map(x=>({k:x.k,nev:x.nev,faj:x.faj,szin:x.szin,el:x.el})),...(host&&!solo?{kod:halo.kod,cim:halo.cim}:{})};
     if(S.f==='tolt')return{v:'tolt',...a,koppints:!!S.koppints};
     if(S.f==='nincs')return{v:'nincs',...a};
-    if(S.f==='zene'){const d=dal(S.sor[S.i]);return{v:'zene',...a,p:S.cim,sz:szak(d),ki:!!d.ki,valaszok:S.valaszok.map(id=>({d:d.ki?dal(id).e:dal(id).d})),en:S.valasz[j.k]?.v??null,...hanyan()}}
+    if(S.f==='zene'){const d=dal(S.sor[S.i]);return{v:'zene',...a,p:S.cim,sz:szak(d),ki:!!d.ki,valaszok:S.valaszok.map(id=>(d.ki?{d:dal(id).e}:{d:dal(id).d,e:dal(id).e})),en:S.valasz[j.k]?.v??null,...hanyan()}}
     const d=dal(S.sor[S.i]);
     if(S.f==='felfed'){const v=S.valasz[j.k];return{v:'felfed',...a,p:S.cim,dal:{d:d.d,e:d.e},valasz:v?.v??null,jo:!!v&&S.valaszok[v.v]===d.id,plusz:j.plusz,allas:allas()}}
     const l=allas().map(({plusz,...x})=>x),elsok=l.filter(x=>x.hely===1);
@@ -219,6 +220,6 @@ addEventListener('hashchange',()=>location.reload());
   if(m&&(!hash||hash===m.kod)&&m.S.f!=='vege'&&!(m.solo&&m.S.f==='varo')){history.replaceState(null,'',location.pathname+location.search);if(ules.ad('zene-host'))gazda(null,{mentes:m});else folytatas(m)}
   else if(hash&&nevem&&ules.ad('zene-bent')===hash)csatlakozo(nevem);
   else kezdo()}
-window.__megy=true;
+window.__megy=true;window.__mutat=mutat;
 
 import {meresMegnyitas} from '../meres.js';meresMegnyitas('/telefonos-zene');

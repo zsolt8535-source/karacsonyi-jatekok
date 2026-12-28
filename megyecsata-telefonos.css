@@ -2,7 +2,7 @@
 #lap{gap:8px}
 #lap>*{flex-shrink:0}
 #lap>h1{text-align:center}
-.mcs-fej{display:flex;align-items:center;gap:8px;min-height:40px}
+.mcs-fej{display:flex;align-items:center;gap:7px;min-height:40px}
 .mcs-fej img,.mcs-potty{width:40px;height:40px;border-radius:50%;flex:none}
 .mcs-fej>b{flex:1;min-width:0;display:grid;line-height:1.1;font-size:18px;font-weight:900}
 .mcs-fej>b *{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

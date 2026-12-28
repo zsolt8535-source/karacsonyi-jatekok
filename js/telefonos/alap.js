@@ -45,3 +45,16 @@ export function kepernyo(lap){
   // Irányítás közben a telefon ne görgessen és ne nagyítson
   for(const e of ['touchstart','touchmove','touchend'])lap.addEventListener(e,x=>{if(lap.classList.contains('fix')&&x.cancelable&&!x.target.closest?.('button,input,form'))x.preventDefault()},{passive:false});
   return{rajzol,veg,idozit,lap}}
+
+// Szünet a telefonos játékokban: bárki megállíthatja, és bárki folytathatja. Addig áll az óra, és a kérdés sem látszik, hogy közben ne lehessen rajta gondolkodni.
+const szunJel=()=>el('i',{className:'szunjel','aria-hidden':'true'});
+export const szunetGomb=f=>el('button',{type:'button',className:'alacsony szunetg',onclick(){rezeg(20);f()}},szunJel(),'Szünet');
+// keskeny fejlécbe: két kis gomb, jel és alatta egy szó
+export const kisGombok=(kilep,szunet)=>[el('button',{type:'button',className:'jgomb jkilep',onclick:kilep},el('b',{textContent:'←','aria-hidden':'true'}),el('small',{textContent:'Kilépek'})),
+  el('button',{type:'button',className:'jgomb jszunet',onclick(){rezeg(20);szunet()}},szunJel(),el('small',{textContent:'Szünet'}))];
+let szunE=null;
+// o: null = vége a szünetnek; {ki, en, egyedul, folytat, kilepo}
+export function szunetLap(o){if(!szunE){if(!o)return;szunE=el('section',{id:'szunlap',hidden:true});document.body.append(szunE)}
+  szunE.hidden=!o;if(!o){szunE.replaceChildren();return}
+  szunE.replaceChildren(el('h1',{textContent:'Szünet'}),el('p',{textContent:o.egyedul?'Áll a játék, onnan folytatod, ahol abbahagytad.':`${o.ki===o.en?'Megállítottad':o.ki+' megállította'} a játékot.`}),
+    el('button',{type:'button',className:'fo',textContent:o.egyedul?'Folytatom':'Folytatjuk',onclick(){ebren();rezeg(20);o.folytat()}}),...(o.egyedul?[]:[el('p',{className:'kicsiszoveg',textContent:'Bárki elindíthatja újra.'})]),o.kilepo)}

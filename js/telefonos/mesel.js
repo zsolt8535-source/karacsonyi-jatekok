@@ -10,9 +10,11 @@ const tar=new Map();
 const hoz=cim=>{if(!tar.has(cim)){tar.set(cim,fetch(cim).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(()=>{tar.delete(cim);return null}));
   if(tar.size>4){const[r,u]=tar.entries().next().value;tar.delete(r);u.then(x=>x&&x!==sz.src&&URL.revokeObjectURL(x))}}return tar.get(cim)};
 let kesz=false;// a mostani mondat már a lejátszóban van
-const indul=()=>{const n=sorszam;return sz.play().then(()=>{feloldva=true},e=>{if(e.name==='NotAllowedError')feloldva=false;else if(n===sorszam)mostani=null})};
+let all=false;// szünetben a mesélő is vár, és onnan folytatja, ahol abbahagyta
+export const megallit=()=>{all=true;if(kesz)sz.pause()},folytat=()=>{if(!all)return;all=false;if(kesz&&mostani)indul()};
+const indul=()=>{if(all)return;const n=sorszam;return sz.play().then(()=>{feloldva=true},e=>{if(e.name==='NotAllowedError')feloldva=false;else if(n===sorszam)mostani=null})};
 // koppintásra feloldja a hangot; ami addig nem szólalhatott meg, az most elindul
-const felold=()=>{if(feloldva)return;feloldva=true;if(!kesz){sz.src=CSEND;sz.title=''}indul()};
+const felold=()=>{if(feloldva||all)return;feloldva=true;if(!kesz){sz.src=CSEND;sz.title=''}indul()};
 for(const e of ['touchend','click','keydown'])addEventListener(e,felold,true);
 for(const e of ['ended','error'])sz.addEventListener(e,()=>{if(kesz){mostani=null;kesz=false}});
 export const beszel=()=>mostani!==null;

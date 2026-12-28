@@ -54,6 +54,15 @@
 #lapozo button.fo:disabled{opacity:.6}
 .egyedul #lapozo .figurak button{font-size:0;padding:2px;min-height:0}
 /* újratöltés utáni értesítés a gazda telefonon */
-.folytatas{position:fixed;z-index:10;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));max-width:440px;margin:0 auto;display:grid;gap:8px;padding:10px;border-radius:14px;background:#fff8ea;color:var(--tinta);text-align:center;box-shadow:0 4px 14px #0008}
-.folytatas button{min-height:48px;border-radius:12px;background:var(--piros);color:#fff;font-size:17px;font-weight:900}
+.folytatas{position:fixed;z-index:10;left:8px;right:8px;top:calc(64px + env(safe-area-inset-top));max-width:440px;margin:0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#fff8ea;color:var(--tinta);text-align:center;box-shadow:0 4px 14px #0008}
+.folytatas button{min-height:48px;padding:0 12px;border-radius:12px;background:var(--piros);color:#fff;font-size:17px;font-weight:900}
 .fomenu{display:flex;align-items:center;justify-content:center;flex:none;min-height:52px;border:2px solid #ffffff66;border-radius:16px;color:#fff;font-size:18px;font-weight:900;text-decoration:none}
+/* kilépés és szünet játék közben */
+#fej button{width:44px;height:40px;border-radius:14px}#fej{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}
+.szunjel{display:inline-block;width:13px;height:15px;border:solid currentColor;border-width:0 5px;vertical-align:-2px}
+#fej .szunjel{min-width:0;box-sizing:border-box}
+.jgomb{flex:none;width:52px;height:46px;padding:0;border-radius:14px;background:#ffffff26;display:grid;place-content:center;justify-items:center;gap:3px;line-height:1}
+.jgomb b{all:unset;font-size:18px;height:15px;line-height:13px;font-weight:900}.jgomb small{all:unset;font-size:11.5px;font-weight:900}
+#lap .szunetg{width:auto;min-height:44px;padding:0 12px;font-size:16px;display:flex;align-items:center;gap:8px}
+#szunlap{background:#0d1b45}#szunlap[hidden]{display:none}#szunlap .alacsony{width:min(100%,340px);margin:0}
+#vonal{z-index:60}

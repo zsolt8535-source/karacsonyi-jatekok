@@ -8,6 +8,7 @@ const egy=async(f,c=ac)=>{const r=await fetch(new URL(f+'.mp3',MAPPA));if(!r.ok)
 export const elotolt=()=>{const c=new OfflineAudioContext(1,1,44100);return Promise.all(LISTA.filter(x=>/^(kezdes|szabaly)-/.test(x.fajl)).map(x=>egy(x.fajl,c).catch(()=>{})))};
 export const betolt=()=>tolt||=(async()=>{if(!keszAc())return;const l=LISTA.map(x=>x.fajl).filter(f=>!puffer.has(f));if(!puffer.has(LISTA[0].fajl)&&!await egy(l.shift()).catch(()=>false)){tolt=null;return}await Promise.all([0,1,2].map(async()=>{while(l.length)await egy(l.shift()).catch(()=>{})}))})();
 export const hallgass=()=>{if(!most)return;const m=most;most=null;try{m.g.gain.setTargetAtTime(0,ac.currentTime,.03);m.s.stop(ac.currentTime+.15)}catch{}};
+export const altat=b=>{if(ac)b?ac.suspend():ac.resume()};
 export const beszel=()=>!!most||performance.now()<utolso;
 export const DB=()=>puffer.size;
 // Egy mondat a csoportból, ismétlés nélkül keverve. Ha már szól valami, csak a fontos szakítja félbe. A mondat hosszát adja vissza (mp), vagy 0-t.

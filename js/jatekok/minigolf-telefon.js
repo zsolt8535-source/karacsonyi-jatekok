@@ -11,7 +11,7 @@ function rak(v){const{el,fejlec,rajzol,be,rezeg,idozit,ebren}=E,p=PALYAK[v.palya
   k.onpointerdown=e=>{e.preventDefault();ebren();if(kesz)return;const r=k.getBoundingClientRect();const a=(e.clientX-r.left)/r.width-.5,b=(e.clientY-r.top)/r.height-.5;hely={x:+((fel?-b:a)*TW).toFixed(2),z:+((fel?a:b)*TH).toFixed(2)};rezeg(18);be('rak',{tip,x:hely.x,y:hely.z});all()};
   rajzol([fejlec(),el('div',{className:'mgcim'},el('h1',{textContent:'Rejtsd el a csapdádat!'}),ido),el('div',{className:'mgtipek'},...tk),so,k,gomb],true);terkep(c,p,fel);all();
   idozit(()=>{const m=Math.max(0,Math.ceil((hat-performance.now())/1000));ido.textContent=m;ido.classList.toggle('baj',m<=8)},200);
-  return x=>{if(x.hely){hely=x.hely;if(x.arrebb)so.textContent='Ott nem fért el, egy kicsit arrébb tettem.';const s=so.textContent;all();if(x.arrebb)so.textContent=s}if(x.szoveg)so.textContent=x.szoveg}}
+  return x=>{if('maradt'in x)hat=performance.now()+x.maradt;if(x.hely){hely=x.hely;if(x.arrebb)so.textContent='Ott nem fért el, egy kicsit arrébb tettem.';const s=so.textContent;all();if(x.arrebb)so.textContent=s}if(x.szoveg)so.textContent=x.szoveg}}
 let utottMar=false;// az első ütésig egy ujj mutatja a mozdulatot
 const HATAR=135;// ennyi képpontos húzás a teljes erő
 function ut(v){const{el,fejlec,rajzol,be,kormanyoz,rezeg,idozit,veg,ebren,lap}=E;let mod=v.all||'var',u=null,x0=0,y0=0,p=0,dx=0,dy=0,tele=false,golyo=0,ragad=0;

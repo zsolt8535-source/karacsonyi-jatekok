@@ -2,7 +2,7 @@
 // A zene az Apple zeneboltjának 30 másodperces hivatalos részlete, a telefon közvetlenül onnan játssza le: hangfájl nincs a játékban.
 import {gazdaHalo,telefonHalo} from '../halo.js';import {arckep,SZINEK,FAJNEVEK} from '../allatok.js';import {qrVaszon} from '../qr.js';
 import {DALOK} from './zene-dalok.js';import {hang} from './megyecsata-hang.js';import {megosztoGomb} from './megosztas.js';
-import {el,keveres,rezeg,ebren,kepernyo,ujra,varakozas,hibaLap,NINCSJATEK,NINCSNET,fomenu} from './alap.js';
+import {el,keveres,rezeg,ebren,kepernyo,ujra,varakozas,hibaLap,NINCSJATEK,NINCSNET,fomenu,szunetLap,szunetGomb} from './alap.js';
 
 const MAX=8,MENTES='zene-mentes',VOLT='zene-volt',FAJTA='zene-fajta',KOR=10,IDO={zene:20000,felfed:7000};
 const FAJTAK=[['m','🇭🇺 Magyar'],['k','🌍 Külföldi'],['c','🎄 Karácsonyi'],['v','🎲 Vegyes']];
@@ -31,7 +31,7 @@ async function megszolal(cim,honnan=0,sz=null){mostani=cim;szakasz=sz;const hol=
 setInterval(()=>{if(szakasz&&mostani&&hangszoro.currentTime>=szakasz[1])hangszoro.currentTime=szakasz[0]},100);
 // ha a zenebolt közben új címre tette a részletet, a dal száma alapján megkérdezzük
 async function ujCim(id){try{const r=await fetch(`https://itunes.apple.com/lookup?id=${id}&country=hu`),j=await r.json();return j.results?.[0]?.previewUrl||null}catch{return null}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hangszoro.pause();else if(mostani)hangszoro.play().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hangszoro.pause();else if(mostani&&!szun)hangszoro.play().catch(()=>{})});
 
 // ═══ ami a képernyőn látszik ═══
 let en=null,nez=null,frissito=null,kuld=()=>{},vegeVolt=false;
@@ -44,6 +44,7 @@ const lapos=(...gy)=>rajzol([fejlec(),...gy]);
 const oszlopok=all=>el('div',{className:'zn-szol'+(all?' all':''),'aria-hidden':'true'},...Array.from({length:9},()=>el('i')));
 function idosav(maradt,ossz){const i=el('i'),e=el('div',{className:'mct-ora'},i);let t=maradt,m=performance.now();
   const kiir=()=>{i.style.transform=`scaleX(${Math.max(0,Math.min(1,(t-Math.min(1500,performance.now()-m))/ossz))})`};queueMicrotask(()=>idozit(kiir,100));kiir();return{e,igazit:x=>{t=x;m=performance.now()}}}
+const szunetKer=v=>kuld({t:'i',a:'szunet',v});let szun=false;
 const kilepo=(gazdaE,solo)=>el('button',{className:'alacsony mcs-kilep',textContent:'← Kilépek',onclick(){if(!confirm(gazdaE&&!solo?'Ha kilépsz, mindenkinek vége a játéknak. Kilépsz?':'Biztosan kilépsz a játékból?'))return;kuld({t:'i',a:'kilep'});if(!gazdaE){ules.ki('zene-bent');ujra()}}});
 const allasLista=(sorok,enK)=>el('ol',{className:'mcs-allas'},...sorok.map((s,i)=>el('li',{className:s.k===enK?'v':'',style:`--c:${s.szin}`},el('i',{textContent:`${s.hely??i+1}.`}),el('b',{textContent:s.nev}),s.plusz!==undefined&&el('small',{textContent:s.plusz?`+${s.plusz}`:'–'}),el('span',{textContent:`${s.pont} pont`}))));
 const dalnev=v=>[el('b',{textContent:v.d}),v.e&&el('small',{textContent:v.e})].filter(Boolean);// a cím alatt az előadó is ott van; „Ki énekli?” kérdésnél csak az előadó
@@ -53,16 +54,18 @@ function mutat(m){
   if(vegeVolt)return;
   if(m.t==='te'){en=m;return}
   if(m.t==='x'){frissito?.(m);return}
+  if(m.t==='szun'){const volt=szun;szun=!!m.ki;if(szun)hangszoro.pause();else if(volt&&mostani)hangszoro.play().catch(()=>{});szunetLap(m.ki&&{ki:m.ki,en:en?.nev,egyedul:nez?.solo,folytat:()=>szunetKer(0),kilepo:kilepo(nez?.host,nez?.solo)});return}
   if(m.t==='tele'){vegeVolt=true;jelez('');rajzol(hibaLap('Már nyolcan játszanak','Ebbe a játékba most nem fér be több ember.'));return}
-  if(m.t==='bezar'){vegeVolt=true;elhallgat();jelez('');ules.ki('zene-bent');rajzol([el('h1',{textContent:'Vége a játéknak'}),el('p',{textContent:'Az indító telefonon befejezték a játékot.'}),el('button',{className:'fo',textContent:'Rendben',onclick:ujra})]);return}
+  if(m.t==='bezar'){vegeVolt=true;szunetLap(null);elhallgat();jelez('');ules.ki('zene-bent');rajzol([el('h1',{textContent:'Vége a játéknak'}),el('p',{textContent:'Az indító telefonon befejezték a játékot.'}),el('button',{className:'fo',textContent:'Rendben',onclick:ujra})]);return}
   if(m.t!=='v')return;const uj=nez?.v+'|'+nez?.azon!==m.v+'|'+m.azon;nez=m;frissito=null;
   // a vendég telefonján csak akkor szól a zene, ha ő bekapcsolta
-  if(!m.host&&uj){if(m.v==='zene'){mostKezd=performance.now()-(m.ido-m.maradt);if(szolhat)megszolal(m.p,(m.ido-m.maradt)/1000,m.sz)}else if(m.v!=='felfed')elhallgat()}
+  if(m.v==='zene')mostKezd=performance.now()-(m.ido-m.maradt);
+  if(!m.host&&uj){if(m.v==='zene'){if(szolhat)megszolal(m.p,(m.ido-m.maradt)/1000,m.sz)}else if(m.v!=='felfed')elhallgat()}
   if(m.v==='felfed')szakasz=null;// a megoldásnál már elhangozhat a cím is
   if(m.v==='varo')return varoLap(m);
   const sav=m.ido&&idosav(m.maradt,m.ido);if(sav)frissito=x=>{if('mc'in x)sav.igazit(x.mc);if('db'in x)tippeltek?.(x.db)};let tippeltek=null;
   // játék közben a kilépés minden képernyőn ugyanott van: bal felül
-  const sorszam=el('div',{className:'zn-felso'},kilepo(m.host,m.solo),el('p',{className:'zn-sorszam',textContent:`${m.sor}. dal a ${m.ossz}-ből`}));
+  const sorszam=el('div',{className:'zn-felso'},kilepo(m.host,m.solo),szunetGomb(()=>szunetKer(1)),el('p',{className:'zn-sorszam',textContent:`${m.sor}. dal a ${m.ossz}-ből`}));
   if(m.v==='tolt')lapos(sorszam,oszlopok(true),el('h1',{textContent:m.koppints?'Koppints, és szól a zene!':'Figyelj, jön a zene!'}),!m.solo&&!m.koppints&&mindenki(),
     m.koppints&&m.host?el('button',{className:'fo zn-koppints',textContent:'▶ Szóljon a zene',onclick(){ebren();rezeg(20);kuld({t:'i',a:'ujra'})}}):el('p',{className:'mct-jel',textContent:m.koppints?'Az indító telefonján meg kell koppintani a képernyőt.':'Hangosítsd fel a telefont!'}));
   else if(m.v==='zene'){
@@ -125,7 +128,8 @@ async function gazda(nev,{solo=false,mentes=null}={}){
     const l=allas().map(({plusz,...x})=>x),elsok=l.filter(x=>x.hely===1);
     return{v:'vege',...a,allas:l,nyertem:elsok.some(x=>x.k===j.k)&&elsok.length===1,gyoztes:elsok.map(x=>x.nev).join(' és '),dalok:S.sor.map(id=>({id,d:dal(id).d,e:dal(id).e})),rekord:S.rekord,legjobb:S.legjobb}}
   const kuldNeki=(j,d)=>{if(j.k===hk)mutat(d);else if(j.conn&&j.el)halo.kuld(j.conn,d)};
-  const szolj=j=>{kuldNeki(j,{t:'te',k:j.k,nev:j.nev,faj:j.faj,szin:j.szin,pont:j.pont});kuldNeki(j,{t:'v',...nezet(j)})};
+  const szunUz=j=>kuldNeki(j,{t:'szun',ki:S.szun||null});
+  const szolj=j=>{kuldNeki(j,{t:'te',k:j.k,nev:j.nev,faj:j.faj,szin:j.szin,pont:j.pont});kuldNeki(j,{t:'v',...nezet(j)});szunUz(j)};
   const mind=()=>K().forEach(szolj);
   function lep(f,ms=0){S.f=f;S.n++;S.teljes=ms;S.hatar=ms?Date.now()+ms:0;idoKuld=Date.now();ment();mind()}
 
@@ -158,8 +162,13 @@ async function gazda(nev,{solo=false,mentes=null}={}){
   const lejart=()=>S.f==='zene'?felfed():S.f==='felfed'&&kovDal();
   function kilep(){elhallgat();for(const id of kapcsolat.keys())halo.kuld(id,{t:'bezar'});tar.ki(MENTES);ules.ki('zene-host');ules.ki('znkod');vegeVolt=true;window.onbeforeunload=null;setTimeout(ujra,solo?0:400)}
 
+  // szünet: áll az óra, addig csak a folytatás és a kilépés számít
+  function szunetel(nev){if(!!nev===!!S.szun||nev&&!['tolt','zene','felfed'].includes(S.f))return;S.szun=nev||null;if(S.f==='tolt'&&nev)probal++;
+    if(nev){ment();K().forEach(szunUz)}else{turelem=Math.max(turelem,Date.now()+8000);ment();mind();if(S.f==='tolt'&&!S.koppints)zenet()}}
+
   function tett(j,d){const gz=j.k===hk;
     if(d.a==='kilep'){if(gz)return kilep();for(const[id,k]of kapcsolat)if(k===j.k)kapcsolat.delete(id);j.el=false;if(S.f==='varo'){jatekosok.delete(j.k);ment();mind()}return}
+    if(d.a==='szunet')return szunetel(d.v?j.nev:null);if(S.szun)return;
     if(gz){if(d.a==='fajta'&&S.f==='varo'&&FAJTAK.some(f=>f[0]===d.v)){S.fajta=d.v;tar.be(FAJTA,d.v);ment();mind();return}
       if(d.a==='indit'&&(S.f==='varo'||S.f==='vege'))return indit();
       if(d.a==='varo'&&S.f==='vege')return lep('varo');
@@ -169,7 +178,8 @@ async function gazda(nev,{solo=false,mentes=null}={}){
     if(d.a==='v'&&S.f==='zene'&&!S.valasz[j.k]&&[0,1,2,3].includes(d.v)){S.valasz[j.k]={v:d.v,ido:Date.now()-S.kezdes};ment();const h=hanyan();for(const x of K())kuldNeki(x,{t:'x',mc:Math.max(0,S.hatar-Date.now()),...h})}}
   function siettet(m){if(S.f!=='zene')return;const kell=K().filter(var_),hianyzik=kell.filter(j=>!S.valasz[j.k]);let ms=null;
     if(!hianyzik.length)ms=400;else if(Object.keys(S.valasz).length&&hianyzik.every(j=>j.idle>=2))ms=5000;if(ms!==null)S.hatar=Math.min(S.hatar,m+ms)}
-  setInterval(()=>{if(!kesz||vegeVolt)return;const m=Date.now();if(m-utolso>3000){if(S.hatar)S.hatar+=m-utolso;if(S.kezdes)S.kezdes+=m-utolso;turelem=Math.max(turelem,m+8000)}utolso=m;
+  setInterval(()=>{if(!kesz||vegeVolt)return;const m=Date.now();if(S.szun){const e=m-utolso;if(S.hatar)S.hatar+=e;if(S.kezdes)S.kezdes+=e;utolso=m;if(m-idoKuld>=1000){idoKuld=m;ment()}return}
+    if(m-utolso>3000){if(S.hatar)S.hatar+=m-utolso;if(S.kezdes)S.kezdes+=m-utolso;turelem=Math.max(turelem,m+8000)}utolso=m;
     if(S.f!=='zene'&&S.f!=='felfed')return;siettet(m);
     if(m>=S.hatar)lejart();else if(m-idoKuld>=1000){idoKuld=m;for(const j of K())kuldNeki(j,{t:'x',mc:S.hatar-m});ment()}},200);
 
@@ -182,7 +192,7 @@ async function gazda(nev,{solo=false,mentes=null}={}){
       const j=jatekosok.get(kapcsolat.get(id));if(j&&d.t==='i')tett(j,d)}};
   if(!mentes)ujJatekos(hk,nev);kuld=d=>d.a==='ujra'||d.a==='indit'?tett(jatekosok.get(hk),d):setTimeout(()=>tett(jatekosok.get(hk),d),0);
   // félbehagyott dalnál a telefon előbb koppintást kér, a dal elölről indul
-  const rajt=()=>{kesz=true;utolso=Date.now();ules.be('zene-host','1');if(mentes){turelem=Date.now()+15000;if(['tolt','zene','nincs'].includes(S.f)){S.valasz={};S.koppints=true;S.teljes=0;S.hatar=0;S.f='tolt'}else if(S.hatar)S.hatar=Date.now()+S.teljes}ment();mind()};
+  const rajt=()=>{kesz=true;utolso=Date.now();ules.be('zene-host','1');if(mentes){turelem=Date.now()+15000;if(['tolt','zene','nincs'].includes(S.f)){S.valasz={};S.koppints=true;S.teljes=0;S.hatar=0;S.f='tolt';S.szun=null}else if(S.hatar)S.hatar=Date.now()+S.teljes}ment();mind()};
   window.onbeforeunload=e=>{if(!solo&&S.f!=='varo'&&S.f!=='vege')e.preventDefault()};
   if(solo){rajt();return}
   rajzol([el('p',{className:'kozep',textContent:mentes?'Visszaállítom a játékot…':'Elindítom a játékot…'})]);jelez('Csatlakozom…');

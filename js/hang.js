@@ -19,6 +19,7 @@ export function indit(){if(ac){ac.resume();return}ac=new AudioContext();ki=ac.cr
   savBusz=ac.createGain();savBusz.gain.value=ZENE_HANGERO;savBusz.connect(m);beszedBusz=ac.createGain();beszedBusz.gain.value=BESZED_HANGERO;beszedBusz.connect(ki);
   // egyszerű visszhang, hogy ne legyen száraz
   const v=ac.createConvolver(),n=ac.sampleRate*1.6,b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}v.buffer=b;const vg=ac.createGain();vg.gain.value=.22;zeneBusz.connect(v);v.connect(vg).connect(ki);felvettTolt()}
+export const altat=b=>{if(ac)b?ac.suspend():ac.resume()};// telefonos szünet: minden hang megáll, és onnan folytatódik
 export const nemaE=()=>nema;
 export function nemit(){nema=!nema;localStorage.setItem('nema',nema?'1':'0');if(ac)ki.fo.gain.setTargetAtTime(nema?0:1,ac.currentTime,.05);return nema}
 function hangjegy(f,t,h,v,tipus,busz=zeneBusz){const g=ac.createGain();g.connect(busz);

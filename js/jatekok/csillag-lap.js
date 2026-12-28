@@ -14,7 +14,7 @@ function bekezdes(c,s,x,y,sz,{m=28,szin='#1a2550',v=500,sor=1.34,k='left'}={}){c
   for(const szo of s.split(' ')){const u=l?l+' '+szo:szo;if(l&&c.measureText(u).width>sz){c.fillText(l,x,y);y+=m*sor;l=szo}else l=u}c.fillText(l,x,y);return y+m*sor}
 const doboz=(c,x,y,w,h,szin,r=28)=>{c.fillStyle=szin;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
 const hely=a=>`${datumSzoveg(a)}${a.o==null?'':' '+idoSzoveg(a)} · ${a.hely}`;
-const nevvel=(s,i)=>s?.nev||(i?'A másik':'Az egyik');
+const nevvel=(s,i,egyedul)=>s?.nev||(egyedul?'A csillagjegyed':i?'A másik':'Az egyik');
 const jelolok=e=>{const l=e.map((s,i)=>s&&({i:s.sz.csillag.i,nev:s.sz.csillag.nev,ki:s.nev,szin:['#ffc83d','#ff8fc7'][i]})).filter(Boolean),egy=l.length===2&&l[0].i===l[1].i;
   return(egy?[{...l[0],ki:l.map(x=>x.ki).filter(Boolean).join(' és ')}]:l).map(x=>({i:x.i,szin:x.szin,felirat:x.ki?`${x.ki} · ${x.nev}`:x.nev}))};
 
@@ -22,7 +22,7 @@ export function emlekkep(cv,este){const g=eg(este),w=cv.width=1080,h=cv.height=1
   szoveg(c,'Csillagos este',w/2,96,{m:72,sz:'#ffc83d',v:900});szoveg(c,hely(g.datum.o==null?{...este,o:21}:{...este,hely:g.varos.nev}),w/2,150,{m:34,sz:'#dbe6ff'});
   egRajz(c,g,{x:w/2,y:690,r:500});
   holdRajz(c,90,1275,42,g.hold.fazis);szoveg(c,`A Hold: ${g.hold.nev}, ${Math.round(g.hold.resz*100)}% világos`,160,1270,{m:30,k:'left'});
-  szoveg(c,'Így nézett ki fölöttünk az ég. Kelet balra, mert felfelé nézünk.',160,1310,{m:23,sz:'#aebde8',k:'left'});return cv}
+  szoveg(c,'Így nézett ki az ég. Kelet balra, mert felfelé nézünk.',160,1310,{m:23,sz:'#aebde8',k:'left'});return cv}
 
 // „Az én csillagom”: álló kép a napba (1080×1920): a születésnapi csillag nagyítva, a csillagképével
 export function sajatCsillagKep(nev,sz){const w=1080,h=1920,cv=vaszon(w,h),c=cv.getContext('2d'),i=sz.csillag.i,m=maEste(i),adat=csillagAdat(sz.csillag,sz.kor);hatter(c,w,h);
@@ -61,15 +61,15 @@ export function pdfLapok(este,emberek){
   holdRajz(c,150,ht+hm/2,cs.length?52:90,g.hold.fazis);
   szoveg(c,`A Hold aznap: ${g.hold.nev}`,250,ht+42,{m:32,sz:'#1a2550',v:900,k:'left'});
   let y=bekezdes(c,`A korongjának ${Math.round(g.hold.resz*100)}%-át világította meg a Nap.`,250,ht+76,900,{m:23});
-  const b=g.bolygok.filter(x=>x.hely[0]>5).map(x=>x.nev);y=bekezdes(c,b.length?`Az égen látható bolygó: ${b.join(', ')}.`:'Ebben az órában nem volt fényes bolygó a látóhatár fölött.',250,y,900,{m:23});
+  const b=g.bolygok.filter(x=>x.hely[0]>5).map(x=>x.nev);y=bekezdes(c,b.length?`Az égen látható bolygó: ${b.join(', ')}.`:'Ebben az órában nem állt magasan fényes bolygó.',250,y,900,{m:23});
   bekezdes(c,'A térkép felfelé nézve mutatja az eget: észak fent, kelet balra.',250,y,900,{m:20,szin:'#56608c'});
 
   const b2=vaszon(w,h),d=b2.getContext('2d');d.fillStyle='#fff8ea';d.fillRect(0,0,w,h);doboz(d,0,0,w,170,'#17245e',0);
-  szoveg(d,van.length?'Akik a csillagok alatt álltak':'Mit láttunk az égen?',w/2,110,{m:56,sz:'#ffc83d',v:900});
+  szoveg(d,van.length===2?'Akik a csillagok alatt álltak':van.length?'Amit a csillagok mesélnek':'Mit láttunk az égen?',w/2,110,{m:56,sz:'#ffc83d',v:900});
   let t=200;
   if(van.length){const sz=van.length===2?552:1120,szinek=['#e8eeff','#ffeaf3'],kar=['#3b57c4','#c9447f'];let max=0;
     e.forEach((s,i)=>{if(!s)return;const x=van.length===2?(i?648:40):60,l=emberSorok(s.sz);
-      const rajzol=(ctx,alap)=>{let y=t+70;szoveg(ctx,JEL[s.sz.nap[0]]+'︎',x+sz/2,y+20,{m:80,sz:kar[i]});y+=82;szoveg(ctx,nevvel(s,i),x+sz/2,y,{m:42,sz:'#1a2550',v:900});y+=40;
+      const rajzol=(ctx,alap)=>{let y=t+70;szoveg(ctx,JEL[s.sz.nap[0]]+'︎',x+sz/2,y+20,{m:80,sz:kar[i]});y+=82;szoveg(ctx,nevvel(s,i,van.length===1),x+sz/2,y,{m:42,sz:'#1a2550',v:900});y+=40;
         szoveg(ctx,hely(s.sz.datum.o==null?{...s.sz.datum,hely:s.sz.hely}:{...s.sz.datum,hely:s.sz.hely}),x+sz/2,y,{m:23,sz:'#56608c'});y+=46;
         const am=amiota(s.sz);for(const[k,v]of [...l.adatok,['Kínai jegy',kinaiJegy(s.sz.datum)],['Amióta megszületett',`${am.napok.toLocaleString('hu-HU')} nap, ${am.holdtolte.toLocaleString('hu-HU')} telihold (${am.napja} született)`]]){szoveg(ctx,k.toLocaleUpperCase('hu'),x+28,y,{m:19,sz:kar[i],v:800,k:'left'});y=bekezdes(ctx,v,x+28,y+32,sz-56,{m:28,v:800})+10}
         y+=8;for(const p of l.leiras)y=bekezdes(ctx,p,x+28,y,sz-56,{m:25})+4;

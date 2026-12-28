@@ -8,7 +8,7 @@
   #kezdo#kezdo>*{position:static;transform:none;flex:none;max-width:100%}
   #kezdo#kezdo h1{font-size:clamp(26px,8.4vw,36px);line-height:1.12;margin-bottom:auto;order:1}
   #kezdo#kezdo #telefonos{display:flex;flex-direction:column;align-self:stretch;gap:8px;order:2;text-align:center;color:#fff;font-weight:900;font-size:16px;text-shadow:0 1px 5px #000}
-  #kezdo#kezdo #telefonos a{position:static;display:block;background:#fff8ea;color:#1a2550;border-radius:14px;padding:10px;font-size:18px;font-weight:900;text-shadow:none;box-shadow:0 3px 10px #0008}
+  #kezdo#kezdo #telefonos a{position:static;display:block;background:#fff8ea;color:#1a2550;border-radius:14px;padding:11px 10px;font-size:18px;font-weight:900;text-shadow:none;box-shadow:0 3px 10px #0008}
   #kezdo#kezdo #teveresz{display:block;order:3;align-self:stretch;margin-top:5px;padding-top:10px;border-top:2px solid #ffffff40;color:#fff;font-weight:900;font-size:16px;text-align:center;text-shadow:0 1px 5px #000}
   #kezdo#kezdo #b-sugo-nyit{order:6;align-self:stretch;white-space:normal;font-size:14px;min-height:42px;padding:8px 14px;border-radius:14px}
   #kezdo#kezdo #indul{order:4;font-size:24px;min-height:52px;padding:8px 40px;border-width:3px}

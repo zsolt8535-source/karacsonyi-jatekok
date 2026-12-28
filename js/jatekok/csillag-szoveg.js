@@ -56,7 +56,7 @@ export const idoSzoveg=({o,p})=>o==null?'':`${o}:${String(p||0).padStart(2,'0')}
 // Mi látszott aznap este: az égen magasan álló, nevezetes csillagképek (kozepek: {név: magasság})
 export const esteMondatok=(g,magasak)=>{const b=g.bolygok.filter(x=>x.hely[0]>5),m=[];
   m.push(HOLD_SZOVEG[g.hold.nev]+(g.hold.hely[0]>0?` Éppen ${EGTAJ(g.hold.hely[1])} állt.`:' Ebben az órában a látóhatár alatt volt.'));
-  m.push(b.length?`Szabad szemmel látható bolygó: ${b.map(x=>`${x.nev} (${EGTAJ(x.hely[1])})`).join(', ')}.`:'Ebben az órában egy fényes bolygó sem volt a látóhatár fölött.');
+  m.push(b.length?`Szabad szemmel látható bolygó: ${b.map(x=>`${x.nev} (${EGTAJ(x.hely[1])})`).join(', ')}.`:'Ebben az órában nem állt magasan fényes bolygó.');
   const mese=magasak.filter(n=>MESE[n]).slice(0,3);for(const n of mese)m.push(`${n}: ${MESE[n]}`);
   if(g.nap[0]>-6)m.push('Ekkor még nem sötétedett be teljesen: a csillagok egy része csak később bukkant elő.');return m};
 

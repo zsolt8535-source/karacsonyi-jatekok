@@ -11,13 +11,15 @@ const stilus=document.createElement('link');stilus.rel='stylesheet';stilus.href=
 const ures=()=>({nev:'',datum:'',ido:'',hely:'Budapest'});
 const adat={este:{datum:'',ido:'21:00',hely:'Budapest'},a:ures(),b:ures()};
 const CIMEK={este:'Az este',a:'Az egyik',b:'A másik'};
+// 'egy': egy ember születésnapja elég (senkitől nem kérünk párt); 'ketto': két ember, és a végén a „Ti ketten” lap is
+let mod='egy';const reszek=()=>mod==='egy'?['a','este']:['este','a','b'],cimke=r=>mod==='egy'?{a:'A születésed',este:'Egy különleges este'}[r]:CIMEK[r];
 
 // Az űrlap szövegmezőiből számításhoz használható adat (vagy null, ha nem jó a dátum)
 function ertelmez(x,este){const d=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x.datum||''),t=/^(\d\d):(\d\d)$/.exec(x.ido||''),r=d&&{e:+d[1],h:+d[2],n:+d[3]};
   if(!r||!datumJo(r))return null;return{...r,o:t?+t[1]:este?21:null,p:t?+t[2]:0,hely:VAROSOK.some(v=>v[0]===x.hely)?x.hely:'Budapest'}}
 const tisztit=(resz,d)=>{const s=(k,n)=>String(d?.[k]??'').slice(0,n);const u={datum:s('datum',10),ido:s('ido',5),hely:s('hely',30)||'Budapest'};if(resz!=='este')u.nev=s('nev',20).trim();return u};
 
-export default{azon:'csillag',nev:'Csillagos este',leiras:'Milyen volt az ég azon az estén? Válasszatok dátumot, és nézzétek meg együtt: csillagok, bolygók, Hold, és ha beírjátok, a két horoszkóp is.',min:0,letszam:()=>'Együtt nézitek, nem verseny',
+export default{azon:'csillag',nev:'Csillagos este',leiras:'Milyen volt az ég, amikor születtél, vagy egy különleges estén? Csillagok, bolygók, Hold és horoszkóp, egyedül vagy kettesben.',min:0,letszam:()=>'Együtt nézitek, nem verseny',
   indit(api){const el=api.el;document.body.classList.add('csillag');api.H.zene('csendes');
     let level=false,elo=true,fazis='urlap',g=null,lapok=[],lap=0,anim=0,piszkos=false,lapjai=null,meret='',uzenet='',ora=0,alap=null,jel=null,maiak=new Map();
     const cv=el('canvas',{className:'cse-eg'}),oldal=el('div',{className:'cse-oldal'}),gyoker=el('div',{className:'cse'},cv,oldal);api.ui.replaceChildren(gyoker);
@@ -26,7 +28,7 @@ export default{azon:'csillag',nev:'Csillagos este',leiras:'Milyen volt az ég az
     const mind=()=>api.bent();
     // e-mailt csak a laptopon futó játékszerver tud küldeni; a nyilvános oldalon és telefonon helyette mentés / megosztás van
     if(!api.egyedul)fetch('/api/helyi',{cache:'no-store'}).then(r=>{level=r.ok}).catch(()=>{});
-    const kitoltve=()=>({este:!!ertelmez(adat.este,true),a:!!ertelmez(adat.a),b:!!ertelmez(adat.b)});
+    const kitoltve=()=>{const k={este:!!ertelmez(adat.este,true),a:!!ertelmez(adat.a),b:mod==='ketto'&&!!ertelmez(adat.b)};return{...k,mod,mehet:k.este||k.a||k.b}};
     const szolj=o=>{for(const j of mind())api.uzen(j,o)};
 
     // --- 1. űrlap
@@ -35,21 +37,25 @@ export default{azon:'csillag',nev:'Csillagos este',leiras:'Milyen volt az ég az
       const be=(k,tulaj)=>{const i=el('input',{...tulaj,value:x[k]});i.oninput=i.onchange=()=>{x[k]=i.value;allapot()};i.dataset.m=resz+'-'+k;return i};
       const hely=el('select',{},...VAROSOK.map(v=>el('option',{textContent:v[0],value:v[0]})));hely.value=x.hely;hely.onchange=()=>x.hely=hely.value;
       jelzok[resz]=el('i');
-      return el('section',{},el('h3',{},CIMEK[resz],jelzok[resz]),...(este?[el('p',{textContent:'Például amikor összejöttek.'})]:[el('label',{},el('span',{textContent:'Neve (nem kötelező)'}),be('nev',{type:'text',maxLength:20,autocomplete:'off'}))]),
-        el('label',{},el('span',{textContent:este?'Melyik nap?':'Mikor született?'}),be('datum',{type:'date',min:'1900-01-01',max:new Date().toLocaleDateString('sv-SE')})),
-        el('label',{},el('span',{textContent:este?'Hány órakor?':'Óra, perc (ha tudjátok)'}),be('ido',{type:'time'})),el('label',{},el('span',{textContent:este?'Hol?':'Hol született?'}),hely))}
-    function allapot(){const k=kitoltve();for(const r in jelzok)jelzok[r].textContent=k[r]?' ✓':'';if(mutatGomb)mutatGomb.disabled=!k.este;szolj({kitoltve:k})}
+      return el('section',{},el('h3',{},cimke(resz),jelzok[resz]),...(este?[el('p',{textContent:mod==='egy'?'Nem kötelező. Például egy szép nyári este.':'Nem kötelező. Például amikor összejöttek.'})]:[el('label',{},el('span',{textContent:mod==='egy'?'Neved (nem kötelező)':'Neve (nem kötelező)'}),be('nev',{type:'text',maxLength:20,autocomplete:'off'}))]),
+        el('label',{},el('span',{textContent:este?'Melyik nap?':mod==='egy'?'Mikor születtél?':'Mikor született?'}),be('datum',{type:'date',min:'1900-01-01',max:new Date().toLocaleDateString('sv-SE')})),
+        el('label',{},el('span',{textContent:este?'Hány órakor?':mod==='egy'?'Óra, perc (ha tudod)':'Óra, perc (ha tudjátok)'}),be('ido',{type:'time'})),el('label',{},el('span',{textContent:este?'Hol?':mod==='egy'?'Hol születtél?':'Hol született?'}),hely))}
+    function allapot(){const k=kitoltve();for(const r in jelzok)jelzok[r].textContent=k[r]?' ✓':'';if(mutatGomb)mutatGomb.disabled=!k.mehet;szolj({kitoltve:k})}
+    function modra(m){if(m===mod||(m!=='egy'&&m!=='ketto')||fazis!=='urlap')return;mod=m;urlap()}
     function urlap(){fazis='urlap';jelzok={};cv.hidden=true;gyoker.classList.add('urlap');
       mutatGomb=el('button',{className:'cse-fo',textContent:'✨ Mutasd az eget',onclick:mutat});
-      oldal.replaceChildren(el('h2',{textContent:'Csillagos este'}),el('p',{className:'cse-al',textContent:api.egyedul?'Válassz egy estét, és nézd meg az akkori eget. A horoszkóphoz két ember adata is beírható, de nem kötelező.':'Írjátok be itt vagy bármelyik telefonon. A horoszkóphoz a két ember adata nem kötelező.'}),
-        el('div',{className:'cse-kartyak'},mezok('este'),mezok('a'),mezok('b')),el('div',{className:'cse-gombok'},mutatGomb,el('button',{textContent:api.egyedul?'← Vissza a főmenübe':'Vissza a menübe',onclick:()=>api.menu()})));
+      oldal.replaceChildren(el('h2',{textContent:'Csillagos este'}),el('p',{className:'cse-al',textContent:(mod==='egy'?'Elég egy születésnap, a többi nem kötelező.':'Elég egy dátum, a többi nem kötelező.')+(api.egyedul?'':' Itt vagy bármelyik telefonon beírhatjátok.')}),
+        el('div',{className:'cse-mod'},...[['egy','Egyedül'],['ketto','Ketten']].map(([m,n])=>el('button',{textContent:n,className:m===mod?'v':'',onclick:()=>modra(m)}))),
+        el('div',{className:'cse-kartyak '+mod},...reszek().map(mezok)),el('div',{className:'cse-gombok'},mutatGomb,el('button',{textContent:api.egyedul?'← Vissza a főmenübe':'Vissza a menübe',onclick:()=>api.menu()})));
       allapot();api.mindenNezet()}
 
     // --- 2. az égbolt és a lapok
-    async function mutat(){const este=ertelmez(adat.este,true);if(!este||fazis==='tolt')return;fazis='tolt';
+    async function mutat(){let este=ertelmez(adat.este,true),szulEste='';const kik=mod==='egy'?['a',null]:['a','b'];if(fazis!=='urlap')return;
+      // ha nincs külön este megadva, az első beírt ember születésének estéjét mutatjuk
+      if(!este){szulEste=kik.find(r=>r&&ertelmez(adat[r]));if(!szulEste)return;este={...ertelmez(adat[szulEste]),o:21,p:0}}fazis='tolt';
       try{await asztro()}catch{fazis='urlap';api.bemond('A csillagászati rész nem töltődött be. Próbáljátok újra!');return}
-      if(!elo)return;const emberek=['a','b'].map(r=>{const d=ertelmez(adat[r]);return d&&{nev:adat[r].nev,sz:szuletes(d),r}});
-      g={este,emberek,eg:eg(este)};lapjai=null;uzenet='';
+      if(!elo)return;const emberek=kik.map(r=>{const d=r&&ertelmez(adat[r]);return d&&{nev:adat[r].nev,sz:szuletes(d),r}});
+      g={este,emberek,szulEste,eg:eg(este)};lapjai=null;uzenet='';
       // személyenként három lap: jegy, születésnapi csillag, a születés ideje
       lapok=['eg','latni',...emberek.filter(Boolean).flatMap(s=>[s.r,s.r+'-cs',s.r+'-ido']),...(emberek[0]&&emberek[1]?['par']:[]),'veg'];
       fazis='eg';gyoker.classList.remove('urlap');cv.hidden=false;anim=0;lapra(0);api.H.hang('cel')}
@@ -58,7 +64,7 @@ export default{azon:'csillag',nev:'Csillagos este',leiras:'Milyen volt az ég az
     const sajat=s=>{if(!api.sajatKep)return[];g.kepek??=new Map();if(!g.kepek.has(s.r))g.kepek.set(s.r,api.sajatKep({nev:adat[s.r].nev,sz:s.sz},g.emberek.filter(Boolean).length>1?`📣 ${nevvel(s.r)} csillaga – kép`:'📣 Az én csillagom – kép'));return[g.kepek.get(s.r)]};
     // a lap azonosítója: 'eg', 'latni', 'par', 'veg', vagy 'a' / 'a-cs' / 'a-ido' (ugyanígy 'b')
     const kie=a=>{const[r,t='jegy']=a.split('-');return r==='a'||r==='b'?{s:g.emberek[r==='a'?0:1],t}:null};
-    const lapCim=a=>{if(a==='eg')return'Az az este';if(a==='latni')return'Mit láthattatok még';if(a==='par')return'Ti ketten';if(a==='veg')return'Emléklap';const{s,t}=kie(a);return t==='cs'?nevvel(s.r)+' csillaga':t==='ido'?'Amikor '+(adat[s.r].nev||CIMEK[s.r].toLowerCase())+' született':nevvel(s.r)};
+    const lapCim=a=>{const te=mod==='egy'&&!adat.a.nev;if(a==='eg')return g.szulEste?te?'A születésed estéje':nevvel(g.szulEste)+' születésének estéje':'Az az este';if(a==='latni')return'Mi volt még az égen';if(a==='par')return'Ti ketten';if(a==='veg')return'Emléklap';const{s,t}=kie(a);if(te)return{jegy:'A csillagjegyed',cs:'A születésnapi csillagod',ido:'Amikor születtél'}[t];return t==='cs'?nevvel(s.r)+' csillaga':t==='ido'?'Amikor '+(adat[s.r].nev||CIMEK[s.r].toLowerCase())+' született':nevvel(s.r)};
     // a születés pillanata; ha nincs óra, este 9-cel számolunk
     const akkor=sz=>({...sz.datum,o:sz.datum.o??21,p:sz.datum.o==null?0:sz.datum.p,hely:sz.hely});
     const ma=i=>maiak.get(i)||maiak.set(i,maEste(i)).get(i);
@@ -70,7 +76,7 @@ export default{azon:'csillag',nev:'Csillagos este',leiras:'Milyen volt az ég az
           racs([['Milyen nap volt',nagybetu(az.nap)],['Napnyugta',k.nyugta?oraSzoveg(k.nyugta):'–'],['Holdkelte',k.holdkelte?oraSzoveg(k.holdkelte):'–'],['Azóta eltelt',`${ezres(az.napok)} nap · ${az.holdtolte} telihold`]]),
           ...esteMondatok(g.eg,magasKepek(g.eg)).map(s=>p(s))]}
       if(a==='latni'){const f=regiFenyek(g.eg,g.este),k=kincsek(g.eg),h=hullocsillag(g.este);
-        return[p('A fény, amit azon az estén láttatok, nem akkor indult:'),racs(f.slice(0,8).map(x=>[x.nev,x.mikor+' indult'])),
+        return[p('A csillagok fénye, ami azon az estén ideért, nem akkor indult:'),racs(f.slice(0,8).map(x=>[x.nev,x.mikor+' indult'])),
           ...(k.length?[el('h5',{textContent:'A zöld karikákban'}),...k.slice(0,3).map(x=>p(`${x.nev}: ${x.mi}.`))]:[]),...(h?[p(h,'cse-csillag')]:[]),p('Tudtad? '+TUDTAD[(g.este.n+g.este.h)%TUDTAD.length],'cse-tudtad')]}
       if(a==='par'){const[x,y]=g.emberek,pp=par(x.sz.nap[0],y.sz.nap[0]),j=s=>`${JEL[s.sz.nap[0]]}︎ ${JEGYEK[s.sz.nap[0]]} (${ELEM[s.sz.nap[0]]})`;
         const nap=s=>Date.UTC(s.sz.datum.e,s.sz.datum.h-1,s.sz.datum.n),kul=Math.round(Math.abs(nap(x)-nap(y))/864e5),egy=x.sz.csillag.i===y.sz.csillag.i;
@@ -84,7 +90,7 @@ export default{azon:'csillag',nev:'Csillagos este',leiras:'Milyen volt az ég az
           ...c.tortenet.map(x=>p(x)),el('div',{className:'cse-ma'},el('b',{textContent:'Hol keressétek?'}),p(m.szoveg),...(c.ut?[p(c.ut)]:[])),
           ...(c.kov?[p(`Kb. ${c.kov.kor} éves kortól már a ${c.kov.nev} lesz a születésnapi csillag.`,'cse-tudtad')]:[])]}
       if(t==='ido'){const m=amiota(s.sz),d=m.kerekDatum,latszott=eg(akkor(s.sz)).csillagok[s.sz.csillag.i][0]>0;
-        return[racs([['Milyen napon született',nagybetu(m.nap)],['Azóta eltelt',`${ezres(m.napok)} nap`],['Teliholdak azóta',ezres(m.holdtolte)],['A Hold akkor',`${HOLDFAZIS[Math.round(m.holdfazis/45)%8]}, ${Math.round(m.holdResz*100)}%`],
+        return[racs([[mod==='egy'?'A születés napja':'Milyen napon született',nagybetu(m.nap)],['Azóta eltelt',`${ezres(m.napok)} nap`],['Teliholdak azóta',ezres(m.holdtolte)],['A Hold akkor',`${HOLDFAZIS[Math.round(m.holdfazis/45)%8]}, ${Math.round(m.holdResz*100)}%`],
           ['A Mars körei azóta',m.mars],['A Jupiter körei',m.jupiter],['A Szaturnusz körei',m.szaturnusz],['Szívdobbanás, kb.',`${m.sziv} milliárd`]]),
           p(`A Földdel együtt azóta kb. ${m.milliard} milliárd kilométert utazott a Nap körül.`,'cse-nagy'),
           p(`A ${ezres(m.kerek)}. napja ${datumSzoveg(d)} lesz: lehet ünnepelni!`,'cse-csillag'),
@@ -172,6 +178,7 @@ export default{azon:'csillag',nev:'Csillagos este',leiras:'Milyen volt az ég az
         if(d.a==='cs-adat'&&fazis==='urlap'&&CIMEK[d.resz]){Object.assign(adat[d.resz],tisztit(d.resz,d.d));
           for(const i of oldal.querySelectorAll(`[data-m^="${d.resz}-"]`))i.value=adat[d.resz][i.dataset.m.split('-')[1]];
           const k=ertelmez(adat[d.resz],d.resz==='este');api.uzen(j,{mentve:d.resz,jo:!!k});if(k)api.H.hang('csipp');allapot()}
+        if(d.a==='cs-mod')modra(d.mod);
         if(d.a==='cs-mutat'&&fazis==='urlap')mutat();
         if(fazis!=='eg')return;
         if(d.a==='cs-lap'&&d.lap===lap)lapra(lap+(d.ir>0?1:-1));

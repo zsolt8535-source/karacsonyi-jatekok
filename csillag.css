@@ -17,6 +17,10 @@
 .cse.urlap h2{font-size:3em}
 .cse-al{color:#cdd9ff}
 .cse-kartyak{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em;width:100%;max-width:62em;text-align:left;margin:.6em 0}
+.cse-kartyak.egy{grid-template-columns:repeat(2,1fr);max-width:42em}
+.cse-mod{display:flex;gap:.5em;background:#ffffff14;border-radius:1em;padding:.35em}
+.cse .cse-mod button{min-width:7em;background:none}
+.cse .cse-mod button.v{background:#ffc83d;color:#0b1440}
 .cse-kartyak section{background:#1a2a6ecc;border:2px solid #ffffff26;border-radius:1em;padding:.8em 1.1em 1em;display:flex;flex-direction:column;gap:.55em}
 .cse-kartyak h3{margin:0;font-size:1.35em;color:#ffc83d}
 .cse-kartyak h3 i{font-style:normal;color:#7ee2a0}
@@ -49,7 +53,7 @@
 /* a tévés lap alatt ne takarjon rá a felirat */
 body.csillag #bemondo:not(.nev){display:none}
 /* telefon */
-.cset-fulek{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cset-fulek{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
 .cset-fulek button{min-height:46px;background:#ffffff1c;font-weight:800;padding:4px}
 .cset-fulek button.v{background:var(--arany,#ffc83d);color:var(--tinta,#1a2550)}
 .cset-urlap{display:flex;flex-direction:column;gap:10px}
@@ -76,7 +80,8 @@ body.csillag #bemondo:not(.nev){display:none}
 .cse-oldal,.cse.urlap .cse-oldal{position:static;width:auto;flex:none;margin:0 10px calc(14px + env(safe-area-inset-bottom))}
 .cse.urlap .cse-oldal{margin-top:calc(14px + env(safe-area-inset-top));justify-content:flex-start}
 .cse-test{flex:none;overflow:visible}
-.cse-kartyak{grid-template-columns:1fr}
+.cse-kartyak,.cse-kartyak.egy{grid-template-columns:1fr}
+.cse-mod{align-self:stretch}.cse .cse-mod button{flex:1;min-width:0}
 .cse button{min-height:48px}
 .cse-gombok{position:sticky;bottom:0;background:#0d1b45;padding:.5em 0;z-index:1}
 .cse.urlap .cse-gombok{position:static;flex-direction:column;align-items:stretch;background:none}

@@ -1,0 +1,24 @@
+/* Zenefelismerő (csak telefonos): a többi elem a megyecsata telefonos stílusából jön */
+.zn-szol{display:flex;align-items:flex-end;justify-content:center;gap:7px;height:44px}
+.zn-szol i{width:11px;height:100%;border-radius:6px;background:var(--arany);transform-origin:bottom;animation:zn-ugral .7s ease-in-out infinite alternate}
+.zn-szol i:nth-child(2n){animation-duration:.48s;background:#ff5f7a}.zn-szol i:nth-child(3n){animation-duration:.9s;background:#5dd0ff}
+.zn-szol.all i{animation:none;transform:scaleY(.18)}
+@keyframes zn-ugral{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.zn-sorszam{text-align:center;font-size:15px;font-weight:800;opacity:.85}
+.zn-dal{text-align:center;display:grid;gap:2px}
+.zn-dal b{font-size:24px;font-weight:900;color:var(--arany);line-height:1.15;text-wrap:balance}
+.zn-dal span{font-size:18px;font-weight:800}
+.zn-lista{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zn-lista button{min-height:48px;padding:4px 6px;background:#ffffff26;font-size:16px;font-weight:900}
+.zn-lista button.v{background:var(--arany);color:var(--tinta)}
+.zn-koppints{min-height:120px;font-size:24px}
+.zn-dalok{display:grid;gap:4px;list-style:none;padding:0}
+.zn-dalok a{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border-radius:12px;background:#ffffff17;color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.zn-dalok a::after{content:"▶";margin-left:auto;opacity:.7}
+.zn-allas{list-style:none;padding:0;display:grid;gap:4px}
+@media(prefers-reduced-motion:reduce){.zn-szol i{animation:none;transform:scaleY(.6)}}
+.zn-v span{display:grid;line-height:1.15;min-width:0}
+.zn-v span b{all:unset;font-weight:900;overflow-wrap:anywhere}
+.zn-v span small{font-size:14px;font-weight:700;opacity:.8}
+.zn-tobben{background:#1f9d5c}
+.zn-jo{color:#7ff0ae}

@@ -27,7 +27,7 @@ const nemitGomb=()=>{const g=el('button',{type:'button',className:'mcs-nemit'}),
 const lapos=(...gy)=>rajzol([fejlec(),...gy]);
 const nezetek=megyecsataNezetek({el,rajzol,fejlec,be:(a,d={})=>kuld({t:'i',a,z:nez?.azon,...d}),rezeg,idozit,veg,ebren,tevetlen:true});
 function idosav(maradt,ossz){const i=el('i'),e=el('div',{className:'mct-ora'},i);let t=maradt,m=performance.now();
-  const kiir=()=>{i.style.transform=`scaleX(${Math.max(0,Math.min(1,(t-Math.min(1500,performance.now()-m))/ossz))})`};idozit(kiir,100);kiir();return{e,igazit:x=>{t=x;m=performance.now()}}}
+  const kiir=()=>{i.style.transform=`scaleX(${Math.max(0,Math.min(1,(t-Math.min(1500,performance.now()-m))/ossz))})`};queueMicrotask(()=>idozit(kiir,100));kiir();return{e,igazit:x=>{t=x;m=performance.now()}}}
 const svg=(t,a={})=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);return e};
 function terkep(gazda,{harc=null,uj=null}={}){const s=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'mct-terkep mcs-terkep',role:'img','aria-label':'Magyarország megyéi a csapatok színeivel'});
   const utak=MEGYEK.map((m,i)=>{const p=svg('path',{d:m.d,'fill-rule':'evenodd'});if(gazda[i]>=0)p.style.fill=CSAPATOK[gazda[i]].szin;if(i===harc)p.classList.add('harc');if(i===uj)p.classList.add('uj');return p});

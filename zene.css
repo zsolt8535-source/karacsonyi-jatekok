@@ -22,3 +22,5 @@
 .zn-v span small{font-size:14px;font-weight:700;opacity:.8}
 .zn-tobben{background:#1f9d5c}
 .zn-jo{color:#7ff0ae}
+.zn-mind{margin:0;padding:6px 10px;border-radius:12px;background:var(--arany);color:var(--tinta);font-size:16px;font-weight:900;text-align:center;line-height:1.25;white-space:pre-line}
+.zn-hany{margin:0;font-weight:800}

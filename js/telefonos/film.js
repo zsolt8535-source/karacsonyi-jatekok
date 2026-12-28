@@ -1,7 +1,7 @@
 // Filmfelismerő: egy filmszereplő mondatonként meséli el a történetét, négy címből kell kitalálni, melyik film az. Aki először eltalálja, azé a pont.
 // Egyedül vagy többen (az egyik telefon indítja és vezeti, ő is játszik). A menete a Zenefelismerőé, zene nélkül.
 import {gazdaHalo,telefonHalo} from '../halo.js';import {arckep,SZINEK,FAJNEVEK} from '../allatok.js';import {qrVaszon} from '../qr.js';
-import {FILMEK} from './film-filmek.js';import {hang} from './megyecsata-hang.js';import {megosztoGomb} from './megosztas.js';
+import {FILMEK} from './film-filmek.js';import {mondd,elhallgat,elore,hangnev} from './mesel.js';import {hang} from './megyecsata-hang.js';import {megosztoGomb} from './megosztas.js';
 import {el,keveres,rezeg,ebren,kepernyo,ujra,varakozas,hibaLap,NINCSJATEK,NINCSNET,fomenu} from './alap.js';
 
 const MAX=8,MENTES='film-mentes',VOLT='film-volt',FAJTA='film-fajta',KOR=10,IDO={tolt:2500,film:30000,felfed:7000},MONDAT=8000;
@@ -13,9 +13,11 @@ const jelez=s=>{vonal.hidden=!s;vonal.textContent=s||''};
 
 // ═══ ami a képernyőn látszik ═══
 let en=null,nez=null,frissito=null,kuld=()=>{},vegeVolt=false,szolhat=true;
+const film_=s=>`film-hang/${hangnev(s)}.mp3`;let mondott='';// melyik mondatnál tart a mesélő
 const arc=j=>{try{return el('img',{src:arckep(j.faj,j.szin),alt:'',style:`background:${j.szin}`})}catch{return el('i',{className:'mcs-potty',style:`background:${j.szin}`})}};
 function hangGomb(){const g=el('button',{type:'button',className:'mcs-nemit'}),kiir=()=>{g.textContent=szolhat?'🔊':'🔇';g.ariaLabel=szolhat?'Szólnak a hangok. Koppints a némításhoz!':'A hangok ki vannak kapcsolva. Koppints a bekapcsoláshoz!'};
-  g.onclick=()=>{szolhat=!szolhat;kiir()};kiir();return g}
+  g.onclick=()=>{hangotValt();kiir()};kiir();return g}
+const hangotValt=()=>{szolhat=!szolhat;if(!szolhat)elhallgat()};
 const fejlec=()=>el('div',{className:'mcs-fej',style:en?`--c:${en.szin}`:''},en&&arc(en),el('b',{},el('span',{textContent:en?.nev||''})),en&&el('span',{className:'mcs-pont',textContent:`${en.pont} pont`}),hangGomb());
 const lapos=(...gy)=>rajzol([fejlec(),...gy]);
 function idosav(maradt,ossz){const i=el('i'),e=el('div',{className:'mct-ora'},i);let t=maradt,m=performance.now();
@@ -30,7 +32,7 @@ function mutat(m){
   if(m.t==='x'){frissito?.(m);return}
   if(m.t==='tele'){vegeVolt=true;jelez('');rajzol(hibaLap('Már nyolcan játszanak','Ebbe a játékba most nem fér be több ember.'));return}
   if(m.t==='bezar'){vegeVolt=true;jelez('');ules.ki('film-bent');rajzol([el('h1',{textContent:'Vége a játéknak'}),el('p',{textContent:'Az indító telefonon befejezték a játékot.'}),el('button',{className:'fo',textContent:'Rendben',onclick:ujra})]);return}
-  if(m.t!=='v')return;const uj=nez?.v+'|'+nez?.azon!==m.v+'|'+m.azon;nez=m;frissito=null;
+  if(m.t!=='v')return;const uj=nez?.v+'|'+nez?.azon!==m.v+'|'+m.azon;nez=m;frissito=null;if(m.v!=='film')elhallgat();
   if(m.v==='varo')return varoLap(m);
   const sav=m.ido&&idosav(m.maradt,m.ido);if(sav)frissito=x=>{if('mc'in x)sav.igazit(x.mc);if('db'in x)tippeltek?.(x.db)};let tippeltek=null;
   const sorszam=el('p',{className:'zn-sorszam',textContent:`${m.sor}. film a ${m.ossz}-ből`});
@@ -40,7 +42,9 @@ function mutat(m){
       allapot=el('p',{className:'mct-jel',role:'status'}),szamlalo=!m.solo&&el('p',{className:'mct-jel zn-hany'}),mondatok=m.s.map(s=>el('p',{textContent:s})),kezdet=performance.now()-(m.ido-m.maradt);let db=m.db;
     const kiir=()=>{allapot.textContent=m.en===null?'Csak egyszer tippelhetsz!':m.solo?'':'Ez nem jött be. Jöhetnek a többiek!';if(szamlalo)szamlalo.textContent=db?`Eddig ${db} játékos tippelt, még senkinek sem jött be`:'Még senki sem tippelt'};tippeltek=x=>{db=x;kiir()};kiir();
     // a mondatok egymás után jelennek meg, mindegyik könnyebb az előzőnél; a helyük előre megvan, hogy a gombok ne ugráljanak
-    const mutasd=()=>mondatok.forEach((p,i)=>p.classList.toggle('lat',performance.now()-kezdet>=i*MONDAT));mutasd();queueMicrotask(()=>idozit(mutasd,200));
+    const mutasd=()=>{let hol=-1;mondatok.forEach((p,i)=>{const lat=performance.now()-kezdet>=i*MONDAT;p.classList.toggle('lat',lat);if(lat)hol=i});
+      // a mesélő a mondat megjelenésekor szólal meg; aki később kapcsolja be a hangot, a következő mondattól hallja
+      const jel=m.s[0]+hol;if(hol<0||mondott===jel)return;mondott=jel;if(!szolhat)return;if(performance.now()-kezdet-hol*MONDAT<2000)mondd(film_(m.s[hol]));if(m.s[hol+1])elore(film_(m.s[hol+1]))};mutasd();queueMicrotask(()=>idozit(mutasd,200));
     lapos(sorszam,el('div',{className:'fm-szoveg'},...mondatok),m.solo?el('h2',{className:'mct-k',textContent:'Melyik film ez?'}):mindenki(),sav.e,el('div',{className:'mct-valaszok fm-valaszok'},...gombok),allapot,szamlalo)}
   else if(m.v==='felfed'){lapos(sorszam,el('h2',{className:'mct-k '+(m.nyert?'zn-jo':''),textContent:m.nyert?(m.solo?'Eltaláltad!':'Te voltál az első! +1 pont'):m.nyertes?`${m.nyertes} találta el először!`:m.solo?(m.valasz===null?'Most nem válaszoltál.':'Ez most nem jött be.'):'Ezt senki sem találta el.'}),
       el('div',{className:'zn-dal'},el('span',{textContent:'Ez volt a film:'}),el('b',{textContent:m.film})),!m.solo&&allasLista(m.allas,m.enK),sav.e,m.host&&el('button',{className:'fo',textContent:m.sor===m.ossz?'Lássuk az eredményt!':'Következő film',onclick(){ebren();rezeg(20);kuld({t:'i',a:'tovabb',z:m.azon})}}),kilepo(m.host,m.solo));
@@ -58,7 +62,7 @@ function vegeLap(m){const cim=m.solo?`${m.allas[0].pont} eltalált film a ${m.os
 function varoLap(m){const db=m.sorok.filter(s=>s.el).length;
   const sorok=el('ol',{className:'allasl mcs-varok'},...m.sorok.map(s=>el('li',{className:s.k===m.enK?'en-sor':''},arc(s),el('b',{textContent:s.nev}),!s.el&&el('small',{textContent:'nincs vonalban'}))));
   if(!m.host){lapos(el('h1',{textContent:'Bent vagy!'}),el('p',{textContent:`Várjuk, hogy ${m.indito} elindítsa a játékot.`}),mindenki(),sorok,
-      kilepo(false));return}
+      el('button',{className:'alacsony',textContent:szolhat?'🔊 Itt is szól a mesélő':'🔇 Szóljon itt is a mesélő',onclick(){hangotValt();varoLap(m)}}),kilepo(false));return}
   const fajta=el('div',{className:'zn-lista',role:'group',ariaLabel:'Milyen filmek legyenek?'},...FAJTAK.map(([k,f])=>el('button',{type:'button',className:k===m.fajta?'v':'','aria-pressed':String(k===m.fajta),textContent:f,onclick(){rezeg(15);kuld({t:'i',a:'fajta',v:k})}})));
   const indit=(f,le)=>el('button',{className:le||m.solo?'fo':'fo ragad',disabled:!!le,textContent:f,onclick(){ebren();rezeg(20);kuld({t:'i',a:'indit'})}});
   const g=lap.scrollTop;
@@ -144,6 +148,7 @@ async function gazda(nev,{solo=false,mentes=null}={}){
 // ═══ a csatlakozó telefon ═══
 async function csatlakozo(nev){
   rajzol([el('p',{className:'kozep',textContent:'Csatlakozom… Ha sokáig tart, nézd meg, nyitva van-e a játék az indító telefonján.'})]);
+  szolhat=false;// egy szobában elég, ha az indító telefonja mesél
   const kod=location.hash.slice(1).toUpperCase();let volt=false;const megall=varakozas(()=>rajzol(hibaLap(...NINCSJATEK)));
   const halo=await telefonHalo({allapot(ok){if(vegeVolt)return;jelez(ok?'':'Újracsatlakozom…');if(ok){megall();setTimeout(()=>kuld({t:'be',k:tok,nev}),0)}},
     uz(m){if(m.t==='v'&&!volt){volt=true;ules.be('film-bent',kod)}mutat(m)},hiba:s=>rajzol([el('p',{className:'kozep',textContent:s})])},{peer:true});

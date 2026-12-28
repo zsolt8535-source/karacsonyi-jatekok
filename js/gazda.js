@@ -260,7 +260,7 @@ for(const g of JATEKOK)if(g.elokeszit&&!(konnyu&&g.azon==='kigyo'))try{const s=g
 try{await R.compileAsync(szin.sc,szin.cam);R.render(szin.sc,szin.cam);nyito=new Nyito();meret();await R.compileAsync(nyito.sc,nyito.cam)}catch(e){console.error(e);nyito=null}
 ut=performance.now();requestAnimationFrame(kocka);
 bill=billentyus({kez,J,torol,jatek:()=>jatek,csatlakozva:id=>NET.has(id)});
-halo=await gazdaHalo(kez);$('indul').disabled=false;$('indul').textContent='Kezdjük!';cimMutat();elerProba();
+halo=await gazdaHalo(kez);for(const x of document.querySelectorAll('.teveszam'))x.textContent=JATEKOK.length;$('indul').disabled=false;$('indul').textContent='Kezdjük!';cimMutat();elerProba();
 // Fejlesztői ablak a próbákhoz, csak ezen a gépen
 window.__kupa={dij:dijIndul,get kartyak(){return kartyak},get szin(){return szin},get ebren(){return !!zar&&!zar.released},get nyito(){return nyito},minoseg:MIN,ora:ORA,konnyuBe,api,J,fotok,get jatek(){return jatek},indit:(a,o)=>indit(JATEKOK.find(g=>g.azon===a),o),vissza,get fps(){const a=[...fps].sort((x,y)=>x-y);return{median:1/a[a.length>>1],p95:1/a[Math.floor(a.length*.95)]}}};
 

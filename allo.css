@@ -1,6 +1,7 @@
 /* A főoldal álló telefonon: nem a tévés kép kicsinyítve, hanem telefonra rendezve, görgethető. Fektetve (és tévén) minden a régi.
    A tv.css, nyito.css és mozi.css után töltődik be. */
 #csaktelefon,#tevehez,#tevesnyito,#teveresz{display:none}
+#teveresz small{display:block;font-size:13px;font-weight:700;opacity:.85}
 @media (orientation:portrait) and (max-width:700px){
   html,body{font-size:15px}
   /* ── nyitókép ── */
@@ -79,4 +80,5 @@
 }
 /* fektetett telefon: a két rész ne érjen össze */
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#kezdo #telefonos{top:22%}
-  #kezdo #teveresz{display:block;position:absolute;left:0;right:0;top:61%;text-align:center;font:900 15px/1.3 'Avenir Next',Roboto,system-ui,sans-serif;color:#fff;text-shadow:0 1px 4px #000}}
+  #kezdo #teveresz{display:block;position:absolute;left:0;right:0;top:74%;text-align:center;font:900 15px/1.3 'Avenir Next',Roboto,system-ui,sans-serif;color:#fff;text-shadow:0 1px 4px #000}
+  #kezdo #teveresz small{display:inline;margin-left:6px}}

@@ -26,7 +26,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)elhallgat()
 
 // ═══ a Megyecsata mondatai: a tévés játék felvételei; egy csoportból egy mondat csak akkor jön újra, ha a többi már elhangzott ═══
 const MC={kerdes:12,mindenki:6,'sok-jo':8,'keves-jo':8,senki:6,foglal:8,budapest:3,'senki-nem-foglal':4,csata:5,tamad:8,elesett:7,megvedte:7,tipp:5,lassu:4,gyoztes:4};
-const zsak={};
-export function mcMondd(csoport,{esely=1,fontos=false}={}){if(!fontos&&(beszel()||Math.random()>=esely))return;
-  if(!zsak[csoport]?.length)zsak[csoport]=Array.from({length:MC[csoport]},(_,i)=>i+1).sort(()=>Math.random()-.5);
-  mondd(`hangok/narracio/n-mc-${csoport}-${zsak[csoport].pop()}.mp3`)}
+const mondatos=(elotag,DB,KI={})=>{const zsak={};return(csoport,{esely=1,fontos=false}={})=>{if(!fontos&&(beszel()||Math.random()>=esely))return;
+  if(!zsak[csoport]?.length)zsak[csoport]=Array.from({length:DB[csoport]},(_,i)=>i+1).filter(i=>!KI[csoport]?.includes(i)).sort(()=>Math.random()-.5);
+  mondd(`hangok/narracio/n-${elotag}-${csoport}-${zsak[csoport].pop()}.mp3`)}};
+export const mcMondd=mondatos('mc',MC);
+// ═══ a Szókereső mondatai szintén a tévés játékéi; a második lista a kihagyottak: ezek az autókról vagy a tévéről szólnak, telefonon nincs értelmük (teszt/szokereso-hang.mjs lista) ═══
+export const SZ={rajt:17,fordulo:15,utolso:12,felido:7,tiz:8,kozben:18,lejart:18,szavaz:13,jo:34,nem:44,hosszu:17,kozte:16,vege:11,senki:6},SZKI={jo:[8,15],nem:[8,37],kozte:[8,11],vege:[4,8]};
+export const szMondd=mondatos('sz',SZ,SZKI);

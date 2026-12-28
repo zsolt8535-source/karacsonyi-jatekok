@@ -66,3 +66,5 @@
 #lap .szunetg{width:auto;min-height:44px;padding:0 12px;font-size:16px;display:flex;align-items:center;gap:8px}
 #szunlap{background:#0d1b45}#szunlap[hidden]{display:none}#szunlap .alacsony{width:min(100%,340px);margin:0}
 #vonal{z-index:60}
+/* hang ki-be a fejlécben (Szókereső) */
+.hangg{flex:none;width:40px;height:44px;border-radius:14px;background:#ffffff26;font-size:17px;padding:0}

@@ -12,5 +12,11 @@ const E={
   rossz:()=>{hangj(240,170,.22,.22,'sawtooth');hangj(180,110,.3,.2,'sawtooth',.18)},
   foglal:()=>{hangj(130,60,.2,.45);dallam([523,784],.1,.22,.18,'triangle')},
   tejossz:()=>dallam([880,880,1175],.14,.16,.28,'square'),
+  // Szókereső: a betűk koppanása a szó hosszával egyre magasabb
+  betu:n=>{const f=392*2**([0,2,4,5,7,9,11,12][Math.min(n,8)-1]/12||0);hangj(f,f*1.01,.1,.16,'triangle')},
+  torol:()=>hangj(420,260,.09,.12,'triangle'),
+  kever:()=>dallam([500,620,540,700],.045,.07,.1,'triangle'),
+  tik:n=>hangj(n<4?1050:800,n<4?1050:800,.06,.13,'square'),
+  lejart:()=>dallam([784,622,523],.17,.3,.22,'triangle'),
   gyoz:()=>{dallam([523,659,784,1047],.14,.3,.22,'triangle');for(const f of [1047,1319,1568])hangj(f,f,.9,.12,'triangle',.62)}};
-export const hang=n=>{if(nema||!ac)return;try{if(ac.state!=='running')ac.resume();E[n]?.()}catch{}};
+export const hang=(n,x)=>{if(nema||!ac)return;try{if(ac.state!=='running')ac.resume();E[n]?.(x)}catch{}};

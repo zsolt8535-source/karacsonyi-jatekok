@@ -5,7 +5,7 @@
 @media (orientation:portrait) and (max-width:700px){
   html,body{font-size:15px}
   /* ── nyitókép ── */
-  #kezdo#kezdo{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:9px;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(62px + env(safe-area-inset-bottom))}
+  #kezdo#kezdo{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:9px;overflow-y:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
   #kezdo#kezdo>*{position:static;transform:none;flex:none;max-width:100%}
   #kezdo#kezdo h1{font-size:clamp(26px,8.4vw,36px);line-height:1.12;margin-bottom:auto;order:1}
   #kezdo#kezdo #telefonos{display:flex;flex-direction:column;align-self:stretch;gap:8px;order:2;text-align:center;color:#fff;font-weight:900;font-size:16px;text-shadow:0 1px 5px #000}
@@ -15,6 +15,8 @@
   #kezdo#kezdo #indul{order:4;font-size:24px;min-height:52px;padding:8px 40px;border-width:3px}
   #kezdo#kezdo p{order:5;font-size:12px;line-height:1.35}
   #kezdo#kezdo>a{order:7;font-size:12px;border-radius:10px;padding:6px 12px;text-align:center}
+  /* a nyitóképen nincs alsó gombsor: kis telefonon ráült a „Kezdjük!” gombra */
+  body:has(#kezdo:not([hidden])) #eszkoz#eszkoz{display:none}
   /* ── játékválasztó ── */
   #menu#menu:not([hidden]){position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;gap:12px;overflow-y:auto;overscroll-behavior:contain;padding:calc(12px + env(safe-area-inset-top)) 10px calc(70px + env(safe-area-inset-bottom));background:linear-gradient(#0d1b45b0,#0d1b45e6 40%)}
   #menu#menu>*{flex:none}
@@ -64,6 +66,8 @@
   #eszkoz#eszkoz button{flex:1;min-height:42px;font-size:13px;padding:4px;border-radius:10px;background:#16296a}
   body:has(#menu:not([hidden])) #eszkoz#eszkoz{left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0d1b45}
   #bemondo#bemondo{font-size:16px;max-width:94vw;border-radius:16px}
+  /* a menü fölött jelenjen meg, ne a menü alatt: ez mondja meg, hogy ehhez tévé kell */
+  body:has(#menu:not([hidden])) #bemondo#bemondo:not(.nev){z-index:20;top:auto;bottom:calc(66px + env(safe-area-inset-bottom))}
   #uzenet{font-size:13px;width:max-content;max-width:94vw}
   /* a laptopos, „dugd be a töltőt” jellegű figyelmeztetés telefonon félrevezető */
   #utem#utem{display:none}
@@ -78,6 +82,8 @@
   #eredmeny#eredmeny .gombok button{font-size:16px;min-height:44px}
   body:has(#menu[hidden]):not(:has(#kezdo:not([hidden])))::after{content:'↻ Fordítsd fektetve a telefont, úgy jobban látszik';position:fixed;left:8px;right:8px;bottom:calc(56px + env(safe-area-inset-bottom));padding:6px 10px;border-radius:10px;background:#0d1b45e0;color:#fff;font-size:13px;font-weight:800;text-align:center;pointer-events:none;z-index:29}
 }
+/* alacsony telefon: a „Kezdjük!” is férjen ki görgetés nélkül */
+@media (orientation:portrait) and (max-width:700px) and (max-height:600px){#kezdo#kezdo{gap:6px;padding-top:calc(8px + env(safe-area-inset-top))}#kezdo#kezdo #telefonos{gap:6px}#kezdo#kezdo #telefonos a{padding:8px 10px}}
 /* fektetett telefon: a két rész ne érjen össze */
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#kezdo #telefonos{top:22%}
   #kezdo #teveresz{display:block;position:absolute;left:0;right:0;top:74%;text-align:center;font:900 15px/1.3 'Avenir Next',Roboto,system-ui,sans-serif;color:#fff;text-shadow:0 1px 4px #000}

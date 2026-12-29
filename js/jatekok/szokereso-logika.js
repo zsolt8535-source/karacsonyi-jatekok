@@ -1,5 +1,5 @@
 // A Karácsonyi Szókereső szabályai, rajzolás és hálózat nélkül. Egy elfogadott szó annyi pont, ahány betűlapkából áll (a leszavazott 0), és az autó is ennyit halad.
-export const FORDULOK=3,IDO=90,LEGALABB=3,LEGFELJEBB=12,JATEKOS=4,SZAVAZIDO=12;
+export const FORDULOK=3,IDO=90,LEGALABB=3,LEGFELJEBB=12,JATEKOS=8,SZAVAZIDO=12;
 export const rendbe=s=>String(s??'').normalize('NFC').toLocaleLowerCase('hu').replace(/[^a-záéíóöőúüű]/g,'').slice(0,LEGFELJEBB+1);
 // Egy lapka egy szóban többször is használható: elég, ha a szó minden betűje ott van a nyolc között
 export const kirakhato=(szo,betuk)=>[...szo].every(c=>betuk.includes(c));

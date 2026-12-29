@@ -14,6 +14,7 @@ import csillag from './csillag.js';
 
 
 
+import zene from './zene.js';import film from './film.js';
 // A menüben az első 9 az „Ügyességi” sor, a többi a „Nevetős, fejtörős” sor; a több körös játékok a harmadik sorba
 // kerülnek (gazda.js, HOSSZU). Új játék a végére.
-export const JATEKOK=[verseny,kigyo,hogolyo,leghoki,renszarvas,hovar,torony,minigolf,manocsuzli,kiaz,rajz,szokereso,hobuli,mikulas,grincs,megyecsata,bujocska,hatproba,aknakereso,gombfoci,csillag];
+export const JATEKOK=[verseny,kigyo,hogolyo,leghoki,renszarvas,hovar,torony,minigolf,manocsuzli,kiaz,rajz,szokereso,hobuli,mikulas,grincs,megyecsata,bujocska,hatproba,aknakereso,gombfoci,csillag,zene,film];

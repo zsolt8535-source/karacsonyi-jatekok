@@ -1,0 +1,48 @@
+/* Zenefelismerő és Filmfelismerő – tévé */
+.fl{position:absolute;inset:0;background:radial-gradient(circle at 38% 45%,#3a2a7d,#0d1b45 75%);pointer-events:auto}
+.fl-fej{position:absolute;left:calc(2*var(--u));top:calc(1.2*var(--u));display:flex;flex-direction:column}
+.fl-fej b{font-size:calc(2.6*var(--u));font-weight:900;line-height:1.1}.fl-fej span{font-size:calc(1.35*var(--u));color:var(--arany)}
+.fl-lap{position:absolute;left:calc(2*var(--u));width:calc(68*var(--u));top:calc(7*var(--u));background:var(--krem);color:var(--tinta);border-radius:calc(1.6*var(--u));padding:calc(1.4*var(--u)) calc(2*var(--u));box-shadow:0 1em 3em #000b;text-align:center;z-index:2}
+.fl-lap h2{font-size:calc(2.9*var(--u));font-weight:900;line-height:1.15;margin:calc(.2*var(--u)) 0 calc(1.1*var(--u));text-wrap:balance}.fl-lap h2.fl-jon{font-size:calc(3.6*var(--u));padding:calc(2.4*var(--u)) 0 calc(.8*var(--u))}
+.fl-fajtak{display:grid;grid-template-columns:1fr 1fr;gap:calc(.9*var(--u))}
+.fl-fajtak button{min-height:calc(4.4*var(--u));background:#e9e0cd;color:var(--tinta);font-size:calc(1.9*var(--u));font-weight:900;border-radius:calc(1.1*var(--u))}.fl-fajtak button.v{background:var(--arany);box-shadow:0 0 0 calc(.3*var(--u)) var(--tinta)}
+.fl-szabaly{font-size:calc(1.5*var(--u));font-weight:700;margin:calc(.8*var(--u)) 0 0}
+.fl-kezd{background:var(--piros);color:#fff;font-size:calc(1.9*var(--u));font-weight:900;padding:.5em 1.8em;margin-top:calc(1.1*var(--u))}
+.fl-mind,.fl-kik{display:inline-block;margin:calc(1*var(--u)) 0 0;padding:.3em 1.1em;border-radius:9em;background:var(--arany);color:var(--tinta);font-size:calc(1.65*var(--u));font-weight:900;line-height:1.25}
+.fl-kik{background:var(--tinta);color:#fff}
+.fl-valaszok{display:grid;grid-template-columns:1fr 1fr;gap:calc(.9*var(--u))}
+.fl-v{display:flex;align-items:center;gap:calc(.9*var(--u));min-height:calc(6.2*var(--u));padding:calc(.4*var(--u)) calc(1*var(--u));border-radius:calc(1.1*var(--u));background:#e9e0cd;text-align:left;transition:opacity .3s,background .3s}
+.fl-v>b{flex:none;display:grid;place-items:center;width:calc(3*var(--u));height:calc(3*var(--u));border-radius:50%;background:var(--tinta);color:#fff;font-size:calc(1.8*var(--u))}
+.fl-v>span{flex:1;min-width:0;display:grid;line-height:1.12}.fl-v strong{font-size:calc(1.9*var(--u));font-weight:900;overflow-wrap:anywhere}.fl-v small{font-size:calc(1.35*var(--u));font-weight:700;opacity:.75}
+.fl-v.jo{background:#34b36a;color:#fff}.fl-v.nem{opacity:.5}
+.fl-v em{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:calc(.2*var(--u));max-width:calc(9.9*var(--u))}.fl-v em>*{width:calc(2.2*var(--u));height:calc(2.2*var(--u));font-size:calc(1.35*var(--u))}
+.fl-ora{height:calc(1*var(--u));margin-top:calc(1.1*var(--u));border-radius:9em;background:#1a25501f;overflow:hidden}.fl-ora i{display:block;height:100%;background:var(--piros);transform-origin:left}
+.fl-meg{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 .35em}.fl-meg small{font-size:.55em}.fl-meg strong{color:#c01530;font-weight:900}.fl-meg span{font-size:.72em}
+.fl-voltak{columns:2;column-gap:calc(2*var(--u));list-style:none;padding:0;margin:0;text-align:left;font-size:calc(1.5*var(--u));font-weight:700}.fl-voltak li{break-inside:avoid;padding:.25em 0;line-height:1.2}
+/* az éneklő figura a lap alatt; csak akkor mozog, ha szól valami */
+.fl-szinpad{position:absolute;left:calc(2*var(--u));width:calc(68*var(--u));bottom:0;height:calc(17.5*var(--u))}
+.fl-szinpad .en-hely{height:100%;pointer-events:none}
+.fl[data-f="tolt"] .en-hely *,.fl[data-f="nincs"] .en-hely *,.fl[data-f="koppints"] .en-hely *{animation-play-state:paused}
+.fl[data-f="vege"] .fl-szinpad{display:none}
+.fl-oldal{position:absolute;right:calc(1.5*var(--u));top:calc(1.6*var(--u));width:calc(26*var(--u));display:grid;gap:calc(.55*var(--u))}
+.fl-oldal h3{font-size:calc(1.6*var(--u));font-weight:900;color:var(--arany);margin:0}
+.fl-j{display:flex;align-items:center;gap:calc(.7*var(--u));height:calc(4.7*var(--u));padding:0 calc(1*var(--u)) 0 calc(.6*var(--u));background:#0d1b45cc;border-radius:calc(1*var(--u));border-left:calc(.6*var(--u)) solid var(--sz);font-size:calc(1.7*var(--u));font-weight:800;transition:background .2s}
+.fl-j>:first-child{flex:none;width:calc(3.4*var(--u));height:calc(3.4*var(--u));font-size:calc(2*var(--u))}
+.fl-j span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fl-j b{font-size:calc(2.2*var(--u));font-weight:900}.fl-j em{font-style:normal;font-weight:900;color:#7ff0ae}
+.fl-j.kesz{background:#2b4a9acc}.fl-j.ki{opacity:.4}
+.fl-oldal.sok{gap:calc(.3*var(--u))}.sok .fl-j{height:calc(2.9*var(--u));font-size:calc(1.4*var(--u))}.sok .fl-j>:first-child{width:calc(2.3*var(--u));height:calc(2.3*var(--u));font-size:calc(1.4*var(--u))}.sok .fl-j b{font-size:calc(1.7*var(--u))}
+
+/* a telefonon */
+.flt-pont{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flt-pont div{display:grid;justify-items:center;gap:2px;padding:12px 6px;border-radius:16px;background:#ffffff1c}.flt-pont div.jo{background:#1f9d5c}
+.flt-pont b{font-size:38px;font-weight:900;line-height:1}.flt-pont span{font-size:15px;font-weight:800;text-align:center}
+
+/* Filmfelismerő – tévé */
+.fl-film{background:radial-gradient(circle at 38% 45%,#7a2036,#0d1b45 75%)}
+.fl-szoveg{text-align:left;display:grid;gap:calc(.45*var(--u))}.fl-szoveg p{margin:0;font-size:calc(1.55*var(--u));font-weight:800;line-height:1.22;min-height:1.22em;opacity:0;transition:opacity .5s}.fl-szoveg p.lat{opacity:1}
+.fl-film .fl-lap h2.fl-k{font-size:calc(2.3*var(--u));margin:calc(.7*var(--u)) 0}
+.fl-film .fl-v{min-height:calc(5.2*var(--u))}
+.fl-film .en-kotta{display:none}
+.fl-film .fl-szinpad{height:calc(15.5*var(--u))}
+.flt-mese{flex:none;display:grid;gap:6px;padding:10px 12px;border-radius:14px;background:#ffffff1c}.flt-mese p{margin:0;font-size:17px;font-weight:700;line-height:1.25;text-align:left}
+@media(max-height:620px){.flt-mese{gap:3px;padding:6px 10px}.flt-mese p{font-size:15px;line-height:1.2}.flt-mese~.mct-k{font-size:18px;margin:0}.flt-mese~.mct-valaszok{gap:5px}#lap .flt-mese~.mct-valaszok .zn-v{min-height:42px;padding:3px 10px}.flt-mese~.mct-jel{font-size:14px;margin:0}}

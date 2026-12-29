@@ -88,7 +88,7 @@ const N={
   // választás játékosok (vagy bármi más) közül: tipp, szavazás, célzás, később kvíz
   palyaval(v){const pal=v.palyak[v.pi],md=v.modok.find(m=>m.id===v.mod),bj=v.bajn&&v.bajnok?.find(b=>b.n===v.bajn),tobb=el('div',{className:'ptobb',hidden:palyaNyit!==v.azon}),tg=el('button',{className:'tobbgomb',onclick(){rezeg(15);ebren();palyaNyit=tobb.hidden?v.azon:'';allit()}}),allit=()=>{tobb.hidden=palyaNyit!==v.azon;rovid.hidden=!tobb.hidden;tg.textContent=tobb.hidden?'Több választás':'Kész, ez jó lesz'},rovid=el('div',{className:'provid'},el('img',{alt:'',draggable:false,src:new URL('../videok/palya-'+pal.kep+'.jpg',import.meta.url).href}),el('b',{textContent:bj?bj.cim:pal.nev}),el('small',{textContent:md.cim+' mód'}));
     const gomb=(valt,oszt,t,...gy)=>el('button',{className:oszt+(valt?' v':''),onclick(){rezeg(20);ebren();t()}},...gy);
-    rajzol([fejlec(),el('div',{className:'palyaval'},el('h2',{textContent:'Te jössz! Ha mindenki kész, nyomd meg: Mehet!'}),rovid,tg,tobb)]);tobb.append(...[
+    rajzol([fejlec(),el('div',{className:'palyaval'},el('h2',{textContent:'Te jössz! Ha mindenki kész, nyomd meg: Kezdjük!'}),rovid,tg,tobb)]);tobb.append(...[
       v.bajnok&&el('div',{className:'bajn'},...v.bajnok.map(b=>gomb(b.n===v.bajn,'',()=>be('bajn',{v:b.n}),el('b',{textContent:b.cim}),el('small',{textContent:b.mi})))),
       el('div',{className:'modok'},...v.modok.map(m=>gomb(m.id===v.mod,'',()=>be('mod',{v:m.id}),el('b',{textContent:m.cim}),el('small',{textContent:m.mi})))),
       v.utvonal&&el('ol',{},...v.utvonal.map(t=>el('li',{textContent:t}))),
@@ -134,9 +134,11 @@ let bk=null;
 function bekiabalo(kell){
   if(!kell||!en?.bk){bk?.remove();bk=null;lap.style.paddingBottom='';document.body.classList.remove('bkvan');return}
   document.body.classList.add('bkvan');
-  if(!bk){let var_=0;const kuldd=m=>{if(Date.now()<var_)return false;var_=Date.now()+3000;kuld({t:'bk',...m});rezeg(20);bk.classList.add('var');setTimeout(()=>bk?.classList.remove('var'),3000);return true};
+  if(!bk){let var_=0;const kuldd=m=>{if(Date.now()<var_)return false;var_=Date.now()+3000;kuld({t:'bk',...m});rezeg(20);bk.classList.add('var');nyit(false,'Elküldve ✓');setTimeout(()=>{if(!bk)return;bk.classList.remove('var');nyito.textContent=BKFEL},3000);return true},
+      // alapból csak egy gomb van kint; küldés után magától becsukódik
+      BKFEL='💬 Üzenj a tévére',nyito=el('button',{type:'button',className:'bknyit',textContent:BKFEL,onclick(){rezeg(15);nyit(true)}}),nyit=(ki,f=BKFEL)=>{bk.classList.toggle('nyitva',ki);nyito.textContent=f;if(!ki)irj.blur();bkHely()};
     const irj=el('input',{maxLength:40,placeholder:'Írj a tévére…',autocomplete:'off',enterKeyHint:'send'});
-    bk=el('form',{id:'bk',onsubmit(e){e.preventDefault();const sz=irj.value.trim();if(sz&&kuldd({sz})){irj.value='';irj.blur()}}},el('div',{},...en.bk.map((f,n)=>el('button',{type:'button',className:f.length>3?'szo':'',textContent:f,onclick:()=>kuldd({n})}))),el('div',{},irj,el('button',{textContent:'Küldés'})));
+    bk=el('form',{id:'bk',onsubmit(e){e.preventDefault();const sz=irj.value.trim();if(sz&&kuldd({sz}))irj.value=''}},nyito,el('div',{},...en.bk.map((f,n)=>el('button',{type:'button',className:f.length>3?'szo':'',textContent:f,onclick:()=>kuldd({n})}))),el('div',{},irj,el('button',{textContent:'Küldés'}),el('button',{type:'button',className:'bkcsuk',ariaLabel:'Bezárás',textContent:'✕',onclick:()=>nyit(false)})));
     document.body.append(bk)}
   bkHely()}
 const bkHely=()=>{if(bk)lap.style.paddingBottom=bk.offsetHeight+8+'px'};addEventListener('resize',bkHely);// elforgatáskor a sáv magassága változik

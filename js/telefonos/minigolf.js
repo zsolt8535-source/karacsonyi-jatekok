@@ -6,7 +6,7 @@ import {gazdaHalo,telefonHalo} from '../halo.js';import {qrVaszon} from '../qr.j
 import {Golf,PALYAK,SORREND,CSAPDAK,CSAPDAPONT,HARAP,veletlenHely,legkozelebbi} from '../jatekok/minigolf-logika.js';import {Szin} from '../jatekok/minigolf-szin.js';
 import {minigolf as nezetek} from '../jatekok/minigolf-telefon.js';import * as HG from '../jatekok/minigolf-hang.js';
 import {el,keveres,rezeg,ebren,kepernyo,ujra,kilep,varakozas,hibaLap,NINCSJATEK,NINCSNET,mentes,felbehagyott,folytatasJelzo,TARTAS,fomenu,szunetLap} from './alap.js';
-import {megosztoGomb} from './megosztas.js';
+import {megosztoGomb} from './megosztas.js';import {pontMezok,pontOszlop} from './pontok.js';
 const tarolo=mentes('minigolf','golfkod');
 
 const $=id=>document.getElementById(id),lap=$('lap'),ter=$('ter'),vaszon=$('vaszon'),lapozo=$('lapozo');
@@ -91,14 +91,14 @@ function eredmenyNezet(m){fazis='eredm';vegeVan=!!m.vege;$('szunet').hidden=vege
   $('allas').textContent=`${en?.ossz||0} pont`;$('ido').textContent='';szin.nyil(enId,0,0,0);$('enjel').hidden=true;$('hir').hidden=true;H.zeneAll();
   if(vegso){H.hang('cel');H.hang('taps')}if(gazdaVagyok){if(vegso)HG.mond(api,l.find(a=>a.hely===1&&!a.robot)?'gyoztes':'gepnyert',{fontos:true});else HG.mond(api,'allas',{fontos:true,felirat:false});H.zene('diszitsd')}
   const elso=l.filter(a=>a.hely===1),cim=!en?(vegso?'Vége a tornának!':'A következő pályán te is játszol!'):vegso?(en.hely===1?(elso.length>1?'Döntetlen az élen!':'Te vagy a téli minigolf bajnoka!'):tobben?`${elso[0].nev} nyert!`:`Vége! ${en.hely}. lettél.`):en.bent?`${en.bent}. helyen értél be`:'Most nem értél célba';
-  const sorok=l.map(a=>el('li',{className:a.id===enId?'en-sor':'',stilus:`--sz:${a.szin}`},el('span',{textContent:a.hely+'.'}),arc(a),el('b',{textContent:a.nev}),el('small',{textContent:`${a.ossz} pont (+${a.most})`})));
+  const sorok=l.map(a=>el('li',{className:a.id===enId?'en-sor':'',stilus:`--sz:${a.szin}`},el('span',{textContent:a.hely+'.'}),arc(a),el('b',{textContent:a.nev}),...pontOszlop(a.most,a.ossz)));
   const felirat=vegso?'Új torna':m.utolso?'Jöhet az utolsó pálya!':'Következő pálya';
   // a gombok egy pillanatig nem nyomhatók: aki épp hógolyót dobált, ne ugorja át véletlenül az eredményt
   const gombok=gazdaVagyok?[el('button',{className:'fo',disabled:true,textContent:felirat,onclick(){ebren();tovabb()}}),!tobben&&!vegso&&el('button',{disabled:true,textContent:'Vissza az elejére',onclick:menu})].filter(Boolean):[];
   setTimeout(()=>gombok.forEach(b=>b.disabled=false),1800);
   // többen: a következő pálya magától is elindul
   autoGomb=gazdaVagyok&&tobben&&!vegso?gombok[0]:null;if(autoGomb){autoIg=Date.now()+15000;autoGomb.dataset.felirat=felirat}
-  lapozas(el('h1',{textContent:cim}),el('ol',{},...sorok),!gazdaVagyok&&el('p',{textContent:vegso?'Köszönjük a játékot!':'A következő pálya mindjárt indul.'}),...gombok,
+  lapozas(el('h1',{textContent:cim}),en&&pontMezok(en.most,en.ossz),el('ol',{},...sorok),!gazdaVagyok&&el('p',{textContent:vegso?'Köszönjük a játékot!':'A következő pálya mindjárt indul.'}),...gombok,
     ...(vegso&&elso.length?[megosztoGomb({jatek:'Minigolf',cim:`Győzött: ${elso.map(a=>a.nev).join(' és ')}`,sorok:l.map(a=>[a.nev,`${a.ossz} pont`])})]:[]),vegso&&fomenu())}
 
 // --- a váróterem
@@ -115,7 +115,7 @@ function varoNezet(m){const volt=fazis==='varo';fazis='varo';nevsor=m.sorok;indi
   const kuldes=el('button',{textContent:'📨 Vagy küldd el üzenetben',async onclick(){try{if(navigator.share)await navigator.share({title:'Szabotázs minigolf',text:`Gyere minigolfozni! Kód: ${m.kod}`,url:m.cim});else{await navigator.clipboard.writeText(m.cim);kuldes.textContent='Kimásoltam, illeszd be egy üzenetbe!'}}catch{}}}),gorg=lapozo.scrollTop;
   lapozas(el('h2',{textContent:'1. Hívd meg a többieket'}),el('p',{textContent:'Nyissák meg a telefonjukon a kamerát, és tartsák erre a képre:'}),el('div',{className:'qrh'},qrVaszon(m.cim,600)),kuldes,el('p',{className:'kicsiszoveg',textContent:`Kód, ha kérdezik: ${m.kod}`,'data-kod':m.kod}),
     el('h2',{textContent:'2. Ha mindenki itt van, indítsd el'}),lista,db===2&&el('p',{className:'kicsiszoveg',textContent:'Kettesben Döme, a gépi játékos is beszáll.'}),el('p',{textContent:'Hányadik pályától indultok?'}),kezdovalaszto(),
-    el('button',{className:db<2?'fo':'fo ragad',disabled:db<2,textContent:db<2?'Várunk még egy játékost':`Indítás (${db} játékos)`,onclick(){ebren();kuld({a:'indit'})}}),el('p',{className:'kicsiszoveg',textContent:'Ezt az oldalt ne zárd be, amíg játszotok!'}),ki);
+    el('button',{className:db<2?'fo':'fo ragad',disabled:db<2,textContent:db<2?'Várunk még egy játékost':`Kezdjük! (${db} játékos)`,onclick(){ebren();kuld({a:'indit'})}}),el('p',{className:'kicsiszoveg',textContent:'Ezt az oldalt ne zárd be, amíg játszotok!'}),ki);
   if(volt)lapozo.scrollTop=gorg}
 
 // --- szünet: áll a pálya, és elhallgat a hang; bárki folytathatja
@@ -280,7 +280,7 @@ function menu(){if(szun||szunAll){szun=null;szunetNezet({ki:null})}fazis='menu';
     el('button',{className:'fo',textContent:'Egyedül játszom',onclick:egyeniLap}),
     el('button',{className:'fo masik',textContent:'Többen játszunk (2–4)',onclick(){nevLap(false)}}),fomenu())}
 function egyeniLap(){lapozas(el('h2',{textContent:'Melyik figura leszel?'}),figurak(),el('h2',{textContent:'Hányadik pályától indulsz?'}),kezdovalaszto(),
-    el('button',{className:'fo ragad',textContent:'Indulhat!',onclick(){inditas();egyedul()}}),el('button',{textContent:'← Vissza',onclick:menu}))}
+    el('button',{className:'fo ragad',textContent:'Kezdjük!',onclick(){inditas();egyedul()}}),el('button',{textContent:'← Vissza',onclick:menu}))}
 // többen: egy név és egy nagy gomb; a kód beírása csak kérésre jön elő
 function nevLap(linkkel,kodot=false){const nevM=el('input',{placeholder:'Ide írd a neved',maxLength:14,value:tar.ad('golfnev')||tar.ad('szonev')||'',autocomplete:'off',enterKeyHint:'go',ariaLabel:'A neved'}),
     kodM=kodot&&el('input',{placeholder:'Ide írd a 6 betűs kódot',maxLength:6,autocomplete:'off',autocapitalize:'characters',enterKeyHint:'go',ariaLabel:'Kód'}),

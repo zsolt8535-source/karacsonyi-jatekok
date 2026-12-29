@@ -63,19 +63,3 @@
 .en-u{animation:en-u .5s ease-in-out infinite alternate}@keyframes en-u{from{transform:scale(.8,.5)}to{transform:scale(1.2)}}
 .en-kotta{font:900 26px/1 system-ui,sans-serif;text-anchor:middle;animation:en-kotta 2.6s linear infinite}@keyframes en-kotta{0%{opacity:0;transform:translateY(14px)}20%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),-34px)}}
 @media(prefers-reduced-motion:reduce){.en-hely *{animation:none!important}}
-/* megoldólap: most szerzett és összes pont (js/telefonos/pontok.js) */
-.pt-mezok{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
-.pt-mezok div{background:#ffffff1f;border-radius:14px;padding:7px 6px}
-.pt-mezok span{display:block;font-size:14px;font-weight:800;opacity:.9}
-.pt-mezok b{display:block;font-size:25px;line-height:1.15;font-weight:900;white-space:nowrap}
-.pt-mezok .pt-jo{background:#1f8a55}
-.pt-ket small,.pt-ket span{width:4.6em;min-width:0;text-align:center;font-size:15px;font-weight:900;opacity:1}
-.pt-ket small{width:3.4em}.pt-ket small.pt-jo{color:#7ff0ae}
-#lap .pt-ket .pt-fej{background:none;border-left-color:transparent;min-height:0;padding-top:0;padding-bottom:0}
-#lap .pt-fej :is(b,small,span){font-size:13px;font-weight:800;opacity:.85}
-@media (max-height:600px){.pt-mezok div{padding:4px 6px}.pt-mezok b{font-size:21px}}
-/* hat–nyolc játékosnál sűrűbb, hogy görgetés nélkül kiférjen */
-#lap .pt-sok{gap:3px}#lap .pt-sok li:not(.pt-fej){min-height:24px;padding-top:0;padding-bottom:0;font-size:14px}
-:has(>.pt-sok)>.pt-mezok div{padding:4px 6px;display:flex;justify-content:center;align-items:baseline;gap:6px}:has(>.pt-sok)>.pt-mezok b{font-size:18px}:has(>.pt-sok)>.pt-mezok span{font-size:12px}
-@media (max-height:600px){#lap .pt-sok{gap:2px}#lap .pt-sok li:not(.pt-fej){min-height:21px}}
-.pt-mezok i{font-style:normal}:has(>.pt-sok)>.pt-mezok i{display:none}

@@ -95,12 +95,12 @@ function varoLap(m){elhallgat();const db=m.sorok.filter(s=>s.el).length;
   const fajta=el('div',{className:'zn-lista',role:'group',ariaLabel:'Milyen zenék szóljanak?'},...FAJTAK.map(([k,f])=>el('button',{type:'button',className:k===m.fajta?'v':'','aria-pressed':String(k===m.fajta),textContent:f,onclick(){rezeg(15);kuld({t:'i',a:'fajta',v:k})}})));
   const indit=(f,le)=>el('button',{className:le||m.solo?'fo':'fo ragad',disabled:!!le,textContent:f,onclick(){felold();ebren();rezeg(20);kuld({t:'i',a:'indit'})}});
   const g=lap.scrollTop;
-  if(m.solo)return lapos(el('h1',{textContent:'Milyen zenék szóljanak?'}),fajta,indit('Indítás'),el('p',{className:'kicsiszoveg',textContent:'Tíz dal részlete szól. Van, amikor a dal címét, van, amikor az előadót kell kitalálni. Hangosítsd fel a telefont!'}),kilepo(true,true));
+  if(m.solo)return lapos(el('h1',{textContent:'Milyen zenék szóljanak?'}),fajta,indit('Kezdjük!'),el('p',{className:'kicsiszoveg',textContent:'Tíz dal részlete szól. Van, amikor a dal címét, van, amikor az előadót kell kitalálni. Hangosítsd fel a telefont!'}),kilepo(true,true));
   const q=el('img',{src:qrVaszon(m.cim,600).toDataURL(),alt:'QR-kód a csatlakozáshoz'});
   const kuldes=el('button',{className:'alacsony',textContent:'📨 Vagy küldd el üzenetben',async onclick(){try{if(navigator.share)await navigator.share({title:'Zenefelismerő',text:`Gyere zenét felismerni! Kód: ${m.kod}`,url:m.cim});else{await navigator.clipboard.writeText(m.cim);kuldes.textContent='Kimásoltam, illeszd be egy üzenetbe!'}}catch{}}});
   lapos(el('h2',{textContent:'1. Milyen zenék szóljanak?'}),fajta,el('h2',{textContent:'2. Hívd meg a többieket'}),el('p',{textContent:'Nyissák meg a telefonjukon a kamerát, és tartsák erre a képre:'}),el('div',{className:'qrh mcs-qr'},q),kuldes,el('p',{className:'kicsiszoveg',textContent:`Kód, ha kérdezik: ${m.kod}`,'data-kod':m.kod}),
     el('h2',{textContent:'3. Ha mindenki itt van, indítsd el'}),mindenki(),sorok,
-    indit(db<2?'Várunk még egy játékost':`Indítás (${db} játékos)`,db<2),el('p',{className:'kicsiszoveg',textContent:'A zene ezen a telefonon szól, hangosítsd fel! Ezt az oldalt ne zárd be, amíg játszotok.'}),kilepo(true));lap.scrollTop=g}
+    indit(db<2?'Várunk még egy játékost':`Kezdjük! (${db} játékos)`,db<2),el('p',{className:'kicsiszoveg',textContent:'A zene ezen a telefonon szól, hangosítsd fel! Ezt az oldalt ne zárd be, amíg játszotok.'}),kilepo(true));lap.scrollTop=g}
 
 // ═══ az indító telefon: a játék menete ═══
 async function gazda(nev,{solo=false,mentes=null}={}){

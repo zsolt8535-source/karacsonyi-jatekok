@@ -1,6 +1,9 @@
-// Egyértelmű pontozás a zene- és a filmjáték megoldólapján.
+// Egyértelmű pontozás a telefonos játékok eredménylapján.
 const el=(t,c,s,...g)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;e.append(...g);return e};
-export const pontMezok=(most,ossz)=>el('div','pt-mezok',null,el('div',most?'pt-jo':'',null,el('span','','Most',el('i','',' szereztél')),el('b','',most?`+${most} pont`:'0 pont')),el('div','',null,el('span','','Összesen'),el('b','',`${ossz} pont`)));
+// tobben: csapatban többes szám; a Megyecsatában egy elvett megye mínusz pont
+export const pontMezok=(most,ossz,tobben=false)=>el('div','pt-mezok',null,el('div',most>0?'pt-jo':most<0?'pt-rossz':'',null,el('span','','Most',el('i','',most<0?(tobben?' vesztettetek':' vesztettél'):tobben?' szereztetek':' szereztél')),el('b','',most>0?`+${most} pont`:most<0?`−${-most} pont`:'0 pont')),el('div','',null,el('span','','Összesen'),el('b','',`${ossz} pont`)));
+// a sorok végén: mennyi jött most, és mennyi az összes
+export const pontOszlop=(most,ossz)=>[el('small','pt-m'+(most>0?' pt-jo':''),most>0?`+${most}`:'0'),el('span','pt-o',`${ossz} pont`)];
 // a megoldólapon két oszlop van, fejléccel; a végeredményen (ott nincs plusz) csak az összes pont
 export function allasLista(sorok,enK){const ket=sorok.some(s=>s.plusz!==undefined),l=el('ol','mcs-allas'+(ket?' pt-ket'+(sorok.length>5?' pt-sok':''):''));
   if(ket)l.append(el('li','pt-fej',null,el('b','','Állás'),el('small','','most'),el('span','','összesen')));

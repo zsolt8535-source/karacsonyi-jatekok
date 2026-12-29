@@ -3,10 +3,10 @@
 import {gazdaHalo,telefonHalo} from '../halo.js';import {arckep,SZINEK,FAJNEVEK} from '../allatok.js';import {qrVaszon} from '../qr.js';
 import {Szokereso,FORDULOK,IDO,SZAVAZIDO} from '../jatekok/szokereso-logika.js';import {KILENCESEK} from '../jatekok/szokereso-betuk.js';import {szokeresoNezetek} from '../jatekok/szokereso-telefon.js';
 import {el,keveres,rezeg,ebren,kepernyo,ujra,kilep,varakozas,hibaLap,NINCSJATEK,NINCSNET,mentes,felbehagyott,folytatasJelzo,TARTAS,fomenu,szunetLap,kisGombok} from './alap.js';
-import {megosztoGomb} from './megosztas.js';import {hang,nema,nemit} from './megyecsata-hang.js';import {szMondd,elhallgat,megallit,folytat} from './mesel.js';
+import {megosztoGomb} from './megosztas.js';import {pontMezok,pontOszlop} from './pontok.js';import {hang,nema,nemit} from './megyecsata-hang.js';import {szMondd,elhallgat,megallit,folytat} from './mesel.js';
 let megoszto=null,megosztoKulcs='';
 // ugyanahhoz a végeredményhez egyszer készül kép, az újrarajzolás a meglévő gombot teszi vissza
-const megosztas=l=>{const k=JSON.stringify(l.map(s=>[s.nev,s.hely,s.jobb]));if(k!==megosztoKulcs){megosztoKulcs=k;megoszto=megosztoGomb({jatek:'Szókereső',cim:`Győzött: ${l.filter(s=>s.hely===1).map(s=>s.nev).join(' és ')}`,sorok:l.map(s=>[s.nev,s.jobb.split(' (')[0]])})}return megoszto};
+const megosztas=l=>{const k=JSON.stringify(l.map(s=>[s.nev,s.hely,s.jobb]));if(k!==megosztoKulcs){megosztoKulcs=k;megoszto=megosztoGomb({jatek:'Szókereső',cim:`Győzött: ${l.filter(s=>s.hely===1).map(s=>s.nev).join(' és ')}`,sorok:l.map(s=>[s.nev,s.jobb])})}return megoszto};
 const tarolo=mentes('szokereso','szokod');
 const VARAS=Math.min(8,SZAVAZIDO);// telefonokon rövidebb a szavazás, mint tévével
 
@@ -28,7 +28,8 @@ const mesel=(cs,o,ms=350)=>{if(nez?.host&&!nema)setTimeout(()=>{if(!nema&&!vegeV
 const jatekHang=(n,x)=>{if(n==='mp'){if(x===65||x===25)mesel('kozben',{esely:.7},0);else if(x===45)mesel('felido',{},0);else if(x===11)mesel('tiz',{},0);return}
   hang(n,x);if(n==='lejart')mesel('lejart',{fontos:true},600)};
 const nezetek=szokeresoNezetek({hang:jatekHang,el,rajzol,fejlec,be:(a,d={})=>kuld({t:'i',a,z:nez?.azon,...d}),rezeg,idozit,veg,ebren,tevetlen:true});
-const sorLista=sorok=>el('ol',{className:'allasl'},...sorok.map(s=>el('li',{className:s.k===(en?.k||tok)?'en-sor':'',stilus:`--sz:${s.szin}`},s.hely&&el('span',{textContent:s.hely+'.'}),arc(s),el('b',{textContent:s.nev}),s.jobb&&el('small',{textContent:s.jobb}))));
+const sorLista=sorok=>el('ol',{className:'allasl'},...sorok.map(s=>el('li',{className:s.k===(en?.k||tok)?'en-sor':'',stilus:`--sz:${s.szin}`},s.hely&&el('span',{textContent:s.hely+'.'}),arc(s),el('b',{textContent:s.nev}),...(s.pont!==undefined?pontOszlop(s.most,s.pont):[s.jobb&&el('small',{textContent:s.jobb})]))));
+const enPont=sorok=>{const s=sorok.find(s=>s.k===(en?.k||tok));return s?.pont!==undefined&&pontMezok(s.most,s.pont)};
 function kilepes(gazdaE){if(!confirm(gazdaE?'Ha kilépsz, mindenkinek vége a játéknak. Kilépsz?':'Biztosan kilépsz a játékból?'))return;kuld({t:'i',a:'kilep'});setTimeout(ujra,gazdaE?400:0)}
 const kilepo=gazdaE=>el('button',{className:'alacsony',textContent:'← Kilépek',onclick:()=>kilepes(gazdaE)});
 const gomb=(f,a,fo=true)=>el('button',{className:fo?'fo':'alacsony',textContent:f,onclick(){ebren();rezeg(20);kuld({t:'i',a})}});
@@ -46,13 +47,13 @@ function mutat(m){
   if(m.v==='szorako')frissito=nezetek.szorako(m);
   else if(m.v==='szoszavaz'){frissito=nezetek.szoszavaz(m);}
   else if(m.v==='indul')rajzol([fejlec(),el('div',{className:'kozep'},el('h1',{textContent:`${m.f}. forduló`}),el('p',{textContent:'Kilenc betű jön. Egy betűt többször is használhatsz!'}))]);
-  else if(m.v==='allas')rajzol([fejlec(),el('h1',{textContent:m.cim}),m.szoveg&&el('p',{textContent:m.szoveg}),sorLista(m.sorok),m.vege&&m.sorok.length?megosztas(m.sorok):false,m.gomb?gomb(m.gomb,'tovabb'):el('p',{className:'kicsiszoveg',textContent:m.var}),kilepo(m.host),m.vege&&fomenu()]);
+  else if(m.v==='allas')rajzol([fejlec(),el('h1',{textContent:m.cim}),m.szoveg&&el('p',{textContent:m.szoveg}),enPont(m.sorok),sorLista(m.sorok),m.vege&&m.sorok.length?megosztas(m.sorok):false,m.gomb?gomb(m.gomb,'tovabb'):el('p',{className:'kicsiszoveg',textContent:m.var}),kilepo(m.host),m.vege&&fomenu()]);
   else if(m.v==='varo')varoLap(m)}
 function varoLap(m){const db=m.sorok.length;
   if(!m.gazda){rajzol([fejlec(),el('h1',{textContent:'Bent vagy!'}),el('p',{textContent:`Várjuk, hogy ${m.indito} elindítsa a játékot.`}),sorLista(m.sorok),kilepo(false)]);return}
   const q=qrVaszon(m.cim,600),kuldes=el('button',{className:'alacsony',textContent:'📨 Vagy küldd el üzenetben',async onclick(){try{if(navigator.share)await navigator.share({title:'Karácsonyi Szókereső',text:`Gyere szókeresőzni! Kód: ${m.kod}`,url:m.cim});else{await navigator.clipboard.writeText(m.cim);kuldes.textContent='Kimásoltam, illeszd be egy üzenetbe!'}}catch{}}});
   const g=lap.scrollTop;rajzol([fejlec(),el('h2',{textContent:'1. Hívd meg a többieket'}),el('p',{textContent:'Nyissák meg a telefonjukon a kamerát, és tartsák erre a képre:'}),el('div',{className:'qrh'},q),kuldes,el('p',{className:'kicsiszoveg',textContent:`Kód, ha kérdezik: ${m.kod}`,'data-kod':m.kod}),el('h2',{textContent:'2. Ha mindenki itt van, indítsd el'}),sorLista(m.sorok),
-    el('button',{className:db<2?'fo':'fo ragad',disabled:db<2,textContent:db<2?'Várunk még egy játékost':`Indítás (${db} játékos)`,onclick(){ebren();kuld({t:'i',a:'indit'})}}),el('p',{className:'kicsiszoveg',textContent:'Ezt az oldalt ne zárd be, amíg játszotok!'}),kilepo(true)]);lap.scrollTop=g}
+    el('button',{className:db<2?'fo':'fo ragad',disabled:db<2,textContent:db<2?'Várunk még egy játékost':`Kezdjük! (${db} játékos)`,onclick(){ebren();kuld({t:'i',a:'indit'})}}),el('p',{className:'kicsiszoveg',textContent:'Ezt az oldalt ne zárd be, amíg játszotok!'}),kilepo(true)]);lap.scrollTop=g}
 
 // ═══ az indító telefon: a játék menete ═══
 async function gazda(nev,mentett){
@@ -75,7 +76,7 @@ async function gazda(nev,mentett){
     if(L&&!L.j.has(k))L.j.set(k,{k,kor:Array(FORDULOK).fill(0),szavak:[]});return j};
   const pontja=j=>L?L.pont(j.k):0;
   const sorok=()=>K().map(j=>({k:j.k,nev:j.nev,faj:j.faj,szin:j.szin,jobb:j.el?'':'nincs vonalban'}));
-  const allasSorok=()=>L.eredmeny().filter(s=>jatekosok.has(s.k)).map(s=>{const j=jatekosok.get(s.k);return{k:j.k,nev:j.nev,faj:j.faj,szin:j.szin,hely:s.hely,jobb:`${s.pont} pont (+${s.kor[L.f-1]})`}});
+  const allasSorok=()=>L.eredmeny().filter(s=>jatekosok.has(s.k)).map(s=>{const j=jatekosok.get(s.k);return{k:j.k,nev:j.nev,faj:j.faj,szin:j.szin,hely:s.hely,pont:s.pont,most:s.kor[L.f-1]||0,jobb:`${s.pont} pont`}});
   const nezet=j=>{const gz=j.k===tok;
     if(f==='varo')return{v:'varo',sorok:sorok(),gazda:gz,indito:jatekosok.get(tok).nev,...(gz?{kod:halo.kod,cim:halo.cim}:{})};
     if(f==='indul')return{v:'indul',f:L.f};
@@ -164,6 +165,6 @@ addEventListener('hashchange',()=>location.reload());
   if(itt)gazda(itt.nev,itt);
   else if(regi)rajzol(felbehagyott(()=>{ebren();gazda(regi.nev,regi)},()=>{tarolo.torol();kezdo()}));
   else kezdo()}
-window.__megy=true;
+window.__megy=true;window.__mutat=mutat;
 
 import {meresMegnyitas} from '../meres.js';meresMegnyitas('/telefonos-szokereso');

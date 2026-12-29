@@ -28,7 +28,7 @@ export default{azon:'leghoki',nev:'Léghoki',leiras:'Két csapat, két kapu. Hú
       const sok=Math.max(n[0].length,n[1].length)>4;
       api.ui.replaceChildren(el('div',{className:'llap'},el('h2',{textContent:'Léghoki'}),el('p',{className:'cel',textContent:CEL.join(' ')}),el('div',{className:'lcsapatok'},osz(0),osz(1)),
         el('p',{textContent:`Telefonon húzd az ujjad bárhol: az ütőd ugyanúgy mozog.${sok?` Egyszerre négyen játszanak csapatonként, ${CSERE} másodpercenként cseréltek.`:' Kattints egy névre, ha átraknád a másik csapatba.'}`}),
-        el('div',{className:'gombok'},el('button',{className:'fo',textContent:'Indulhat!',onclick:()=>kezd()}),el('button',{textContent:'Csapatok keverése',onclick(){api.keveres(js).forEach((j,i)=>csap[j.nev]=i%2);ir('leghokicsapat',csap);lap();api.mindenNezet()}}))))}
+        el('div',{className:'gombok'},el('button',{className:'fo',textContent:'Kezdjük!',onclick:()=>kezd()}),el('button',{textContent:'Csapatok keverése',onclick(){api.keveres(js).forEach((j,i)=>csap[j.nev]=i%2);ir('leghokicsapat',csap);lap();api.mindenNezet()}}))))}
     async function kezd(){if(fazis!=='tipp')return;if(!api.bent().length){api.bemond('Előbb lépjen be valaki a telefonjával!');return}fazis='rajt';api.ismertetoVege();epit();api.ui.replaceChildren(hud);hud.hidden=false;hudKi(true);api.mindenNezet();api.H.zeneAll();if(!(await api.varj(600,()=>elo)))return;await api.szamol(()=>elo);if(!elo)return;fazis='megy';api.H.zene('csengo');api.narr('leghoki-rajt',{varva:true})}
     // --- telefonok
     const nezet=j=>{const p=v?.j(j.k);if(['rajt','megy','kifut'].includes(fazis)&&p)return{v:'leghoki',azon:'l',csapat:CSNEV[p.cs],csszin:SZIN[p.cs],all:v.all,be:p.be};

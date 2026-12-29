@@ -67,8 +67,9 @@ body.vezindit :is(.v-kesz,.hfo,.gt-kesz .gt-gomb),body.vezindit .gomb2:has(.v-ke
 #bk{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;gap:6px;padding:8px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));background:#0d1b45ee}
 #bk>div{display:flex;gap:6px}#bk button{flex:1;min-width:0;border:0;border-radius:14px;padding:8px 6px;font:900 24px/1.2 inherit;font-family:inherit;background:var(--krem);color:var(--tinta)}#bk button.szo{flex:1.8;font-size:15px}
 #bk input{flex:3;min-width:0;border:0;border-radius:14px;padding:9px 12px;font:600 16px inherit;font-family:inherit;background:#fff;color:var(--tinta);-webkit-user-select:text;user-select:text}#bk>div+div button{font-size:15px}#bk.var button{opacity:.4}
+#bk:not(.nyitva)>div,#bk.nyitva>.bknyit{display:none}#bk:not(.nyitva){background:none;pointer-events:none}#bk>.bknyit{pointer-events:auto;flex:none;align-self:center;font-size:17px;min-height:44px;padding:8px 20px;border-radius:99px;background:#2b3a78;color:#fff}#bk.var>.bknyit{opacity:1;pointer-events:none}#bk .bkcsuk{flex:none;width:46px;background:#2b3a78;color:#fff}
 body.vezsav #bk{bottom:var(--vs,0px);padding-bottom:6px}
-@media(orientation:landscape){#bk{flex-direction:row;padding-top:5px}#bk>div{flex:1;min-width:0}#bk button{font-size:19px;padding:5px 3px}#bk input{padding:6px 10px}}
+@media(orientation:landscape){#bk{flex-direction:row;justify-content:center;padding-top:5px}#bk>div{flex:1;min-width:0}#bk button{font-size:19px;padding:5px 3px}#bk input{padding:6px 10px}}
 @media(orientation:landscape){body.bkvan main .gomb2.hat{flex:none;height:52px;min-height:52px;grid-template-columns:repeat(6,1fr)}body.bkvan main .gomb2.hat button{font-size:26px;min-height:0}}
 
 /* autóverseny: mód- és pályaválasztó; gyerek módban csak a hógolyó gomb */

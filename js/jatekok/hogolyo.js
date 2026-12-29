@@ -29,7 +29,7 @@ export default{azon:'hogolyo',nev:'Hógolyócsata',leiras:'Bújj a hófal mögé
         csapat()?el('div',{className:'hcsapatok'},osz(0),osz(1)):el('div',{className:'arcok'},...js.map(j=>{const a=el('div',{className:'arc'},api.arc(j),el('div',{textContent:j.nev}));a.style.setProperty('--sz',j.szin);return a})),
         el('p',{textContent:csapat()?'Kattints egy névre, ha átraknád a másik csapatba. A telefonján is átállhat.':js.length<4?'Gépi ellenfelek is jönnek, hogy négyen legyetek.':'Három szív, három találat. Bújj a hófalak mögé!'}),
         el('p',{className:'hforgat',textContent:'📱 Fektessétek el a telefont: jobb oldalt mozogtok, bal oldalt dobtok!'}),
-        el('div',{className:'gombok'},el('button',{className:'fo',textContent:'Indulhat!',onclick:()=>kezd()}),csapat()?el('button',{textContent:'Csapatok keverése',onclick(){api.keveres(js).forEach((j,i)=>csap[j.nev]=i%2);ir('hogolyocsapat',csap);lap();api.mindenNezet()}}):null)))}
+        el('div',{className:'gombok'},el('button',{className:'fo',textContent:'Kezdjük!',onclick:()=>kezd()}),csapat()?el('button',{textContent:'Csapatok keverése',onclick(){api.keveres(js).forEach((j,i)=>csap[j.nev]=i%2);ir('hogolyocsapat',csap);lap();api.mindenNezet()}}):null)))}
     async function kezd(){if(fazis!=='tipp')return;if(!api.bent().length){api.bemond('Előbb lépjen be valaki a telefonjával!');return}fazis='rajt';api.ismertetoVege();epit();api.ui.replaceChildren(hud);hud.hidden=false;hudT=0;api.mindenNezet();api.H.zeneAll();if(!(await api.varj(600,()=>elo)))return;await api.szamol(()=>elo);if(!elo)return;fazis='megy';api.H.zene('csengo');api.narr('hogolyo-rajt',{varva:true})}
     // --- telefonok
     const nezet=j=>{const p=v?.j(j.k);if(['rajt','megy','kifut'].includes(fazis)&&p)return{v:'hogolyo',azon:'h',szivek:p.elet,hoe:p.hoe,vendeg:p.vendeg,csapat:p.cs===null?null:CSNEV[p.cs],csszin:p.cs===null?null:CSSZIN[p.cs]};
@@ -81,7 +81,7 @@ export default{azon:'hogolyo',nev:'Hógolyócsata',leiras:'Bújj a hófal mögé
       megszakadt(j){const p=v?.j(j.k);if(p){p.mx=p.my=0;p.tart=false}if(fazis==='tipp')lap()},
       kilepett(j){const p=v?.j(j.k);if(p){p.gep=p.robot=true;p.kilepett=j.nev;p.tart=false}if(fazis==='tipp')lap()},
       // a „Másik játékmód” után a telefonról is lehessen módot váltani
-      vezeto:()=>fazis!=='tipp'?null:[{f:'Indulhat!',t:()=>kezd()},{f:csapat()?'Inkább mindenki mindenki ellen':'Inkább két csapatban',t(){mod=csapat()?'egyeni':'csapat';ir('hogolyomod',mod);lap();api.mindenNezet()}}],
+      vezeto:()=>fazis!=='tipp'?null:[{f:'Kezdjük!',t:()=>kezd()},{f:csapat()?'Inkább mindenki mindenki ellen':'Inkább két csapatban',t(){mod=csapat()?'egyeni':'csapat';ir('hogolyomod',mod);lap();api.mindenNezet()}}],
       tovabb(){if(fazis==='tipp')kezd()},
       vege(){elo=false;ures();tabl.vege();document.body.classList.remove('hogolyo')}};
     if(opc.azonnal)Promise.resolve().then(()=>elo&&kezd());else{lap();api.H.zene('kivanunk');api.ismerteto('hogolyo')}

@@ -30,7 +30,7 @@ function forras(api){const{H,keveres}=api,h=new Audio();h.preload='auto';let mos
     csend(){mostani=szakasz=null;h.pause()}}}
 
 export default felismero({azon:'zene',nev:'Zenefelismerő',nevT:'Zenefelismerőt',leiras:'Szól egy dal, és mindenki a telefonján tippel.',mi:'dal',egy:'dal',kor:10,ido:20000,felfed:7500,toltes:1200,forras,
-  fajtak:[['m','🇭🇺 Magyar'],['k','🌍 Külföldi'],['c','🎄 Karácsonyi'],['v','🎲 Vegyes']],fajtaCim:'Milyen zenék szóljanak?',alcim:'Tíz dal, mindenki tippel',
+  fajtak:[['m','🇭🇺 Magyar'],['k','🌍 Külföldi'],['c','🎄 Karácsonyi'],['u','🪗 Mulatós'],['p','🌾 Népdal'],['v','🎲 Vegyes']],fajtaCim:'Milyen zenék szóljanak?',alcim:'Tíz dal, mindenki tippel',
   szabaly:['A tévén szól a zene, a telefonodon négy válasz közül választasz.','Jó válasz: 10 pont, gyorsan akár 20.'],telefonra:'A tévén szól a zene, te itt tippelsz. Jó válasz: 10 pont, gyorsan akár 20.',
   jon:'Figyelj, jön a zene!',biztat:'Jó válasz: 10 pont, gyorsan akár 20.',eztSzolt:'Ez szólt:',ezek:'Ezek szóltak',
   pont:ido=>10+Math.round(10*Math.max(0,1-ido/20000)),osszegzes:a=>`${a.jo} eltalált dal, ${a.pont} pont`});

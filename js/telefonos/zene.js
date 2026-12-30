@@ -5,7 +5,7 @@ import {DALOK} from './zene-dalok.js';import {hang} from './megyecsata-hang.js';
 import {el,keveres,rezeg,ebren,kepernyo,ujra,varakozas,hibaLap,NINCSJATEK,NINCSNET,fomenu,szunetLap,szunetGomb} from './alap.js';import {enekes} from './enekes.js';
 
 const MAX=8,MENTES='zene-mentes',VOLT='zene-volt',FAJTA='zene-fajta',KOR=10,IDO={zene:20000,felfed:4500};
-const FAJTAK=[['m','🇭🇺 Magyar'],['k','🌍 Külföldi'],['c','🎄 Karácsonyi'],['v','🎲 Vegyes']];
+const FAJTAK=[['m','🇭🇺 Magyar'],['k','🌍 Külföldi'],['c','🎄 Karácsonyi'],['u','🪗 Mulatós'],['p','🌾 Népdal'],['v','🎲 Vegyes']];
 const lap=document.getElementById('lap'),vonal=document.getElementById('vonal'),{rajzol,idozit}=kepernyo(lap);
 const tarol=t=>({ad(k){try{return t().getItem(k)}catch{return null}},be(k,v){try{t().setItem(k,v)}catch{}},ki(k){try{t().removeItem(k)}catch{}}}),tar=tarol(()=>localStorage),ules=tarol(()=>sessionStorage);
 let tok=tar.ad('szotok');if(!tok){tok=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(36).padStart(2,'0')).join('');tar.be('szotok',tok)}

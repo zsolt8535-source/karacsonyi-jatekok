@@ -16,7 +16,7 @@
 #lap .mcs-terkep path.uj{stroke:var(--arany);stroke-width:11}
 #lap .mcs-terkep path.harc{stroke:var(--arany);stroke-width:12;animation:mc-villog .6s ease-in-out infinite}
 #lap .mcs-terkep text{fill:#fff;font-size:36px;text-anchor:middle;paint-order:stroke;stroke:#0d1b45;stroke-width:6;pointer-events:none}
-.mcs-allas{list-style:none;padding:0;display:grid;gap:4px}
+.mcs-allas{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .mcs-allas li{display:flex;align-items:center;gap:7px;min-height:32px;padding:3px 9px;border-radius:10px;background:#ffffff17;border-left:7px solid var(--c);font-size:15px}
 .mcs-allas li.v{background:#ffffff38;box-shadow:0 0 0 2px var(--c)}
 .mcs-allas i{font-style:normal;flex:none}
@@ -67,6 +67,12 @@
   .mcs-v{min-height:40px;padding:4px 10px;font-size:15px}.mcs-mondat{font-size:16px}.mcs-mondat b{font-size:17px}
   .mcs-allas li{min-height:28px;padding:2px 8px;font-size:14px}
   .mcs-gyoz~.mcs-terkep{width:50%;align-self:center}
+  .mcs-gyoz~.mcs-terkep:has(~.mcs-allas li:nth-child(4)){width:36%}/* négy csapatnál hosszabb a lista */
+  .mcs-gyoz~.mct-jel{font-size:14px;line-height:1.2}
   .mcs-nemit{width:34px;height:34px}
   #lap .mct-v{min-height:54px}
+}
+/* keskeny telefonon, négy sornál a megyék száma elmarad (a térképen látszik), így a nevekből több fér ki */
+@media(max-width:400px){
+  .mcs-allas:has(li:nth-child(4)) small{display:none}
 }
